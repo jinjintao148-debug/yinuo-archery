@@ -1,0 +1,8 @@
+{"ts": "2026-12-01T05:49:48.239552+00:00", "event": "seed", "detail": "initialized data/content.json from kb.json"}
+{"ts": "2026-12-01T05:55:16.474481+00:00", "event": "lead", "detail": {"why": "moq", "score": 75, "status": "PUSH_TO_SALES"}}
+{"ts": "2026-12-01T05:56:06.540650+00:00", "event": "queue_review", "detail": {"id": "3ab96ac254b3", "actor": "admin", "field": "price_range"}}
+{"ts": "2026-12-01T05:58:46.923539+00:00", "event": "apply_direct", "detail": {"actor": "admin", "kind": "product", "product_id": "m99", "field": "keywords"}}
+{"ts": "2026-12-01T05:58:47.023052+00:00", "event": "queue_review", "detail": {"id": "208f241e8a01", "actor": "admin", "field": "price_range"}}
+{"ts": "2026-12-01T05:58:47.836629+00:00", "event": "review", "detail": {"id": "3ab96ac254b3", "approve": true, "reviewer": "admin"}}
+{"ts": "2026-12-01T05:59:09.167564+00:00", "event": "apply_direct", "detail": {"actor": "admin", "kind": "site", "product_id": null, "field": "description"}}
+{"ts": "2026-12-01T06:42:10.444639+00:00", "event": "lead", "detail": {"why": null, "score": null, "status": "pending"}}

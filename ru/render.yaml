@@ -1,0 +1,15 @@
+# Yinuo Archery — PaaS blueprint (Render)
+# Deploy: render.com → New → Blueprint → connect this repo
+services:
+  - type: web
+    name: yinuo-archery
+    runtime: python
+    plan: free
+    buildCommand: ""
+    startCommand: python server.py
+    healthCheckPath: /
+    # Render injects PORT; server.py reads os.environ["PORT"]
+    disk:
+      name: site-data
+      mountPath: /opt/render/project/src/data
+      sizeGB: 1

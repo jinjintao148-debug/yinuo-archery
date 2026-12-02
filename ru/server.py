@@ -1,0 +1,372 @@
+#!/usr/bin/env python3
+"""Yinuo Archery — local B2B site server (P0 + 后台).
+Replaces bare `python http.server` so the static build can also:
+  - POST /lead          -> append to leads.jsonl (lead-escalator reads this)
+  - POST /subscribe     -> append to subscribers.jsonl (EDM)
+  - GET  /admin         -> B2B content dashboard (HTML)
+  - POST /api/update    -> write content change
+  - GET  /api/review    -> pending review queue
+  - POST /api/review    -> approve / reject a pending change
+  - 404                  -> serve 404.html for unknown paths
+Run:  python server.py [port]      (default 8000)
+Content store:  data/content.json   (copyable overrides, seeded from kb.json)
+Audit store:    data/audit.jsonl    (every write, for traceability)
+"""
+import json, os, sys, datetime, hashlib
+
+BASE = os.path.dirname(os.path.abspath(__file__))
+DATA = os.path.join(BASE, "data")
+os.makedirs(DATA, exist_ok=True)
+LEADS = os.path.join(DATA, "leads.jsonl")
+SUBS = os.path.join(DATA, "subscribers.jsonl")
+AUDIT = os.path.join(DATA, "audit.jsonl")
+CONTENT = os.path.join(DATA, "content.json")
+PENDING = os.path.join(DATA, "pending.json")
+KB = os.path.join(BASE, "assets", "kb.json")
+
+PORT = int(os.environ.get("PORT") or (sys.argv[1] if len(sys.argv) > 1 else 8000))
+
+# ---- change classification ----
+# direct = 文案/标签 (immediate apply)
+# review = 结构/售价/库存 (manual approval required)
+DIRECT_KEYS = {"description", "meta_description", "og_description", "hero_sub",
+               "tags", "keywords", "labels", "name_display", "copy"}
+REVIEW_KEYS = {"price", "price_range", "moq", "inventory", "stock",
+               "lead_time", "category", "structure", "variants", "order"}
+
+
+def now():
+    return datetime.datetime.now(datetime.timezone.utc).isoformat()
+
+
+def load_json(path, default):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return default
+
+
+def save_json(path, obj):
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(obj, f, ensure_ascii=False, indent=2)
+    os.replace(tmp, path)
+
+
+def append_jsonl(path, obj):
+    with open(path, "a", encoding="utf-8") as f:
+        f.write(json.dumps(obj, ensure_ascii=False) + "\n")
+
+
+def audit(event, detail):
+    append_jsonl(AUDIT, {"ts": now(), "event": event, "detail": detail})
+
+
+# ---- content store ----
+def seed_content():
+    if not os.path.exists(CONTENT):
+        kb = load_json(KB, {})
+        prods = kb.get("products", [])
+        content = {
+            "site": {
+                "description": (kb.get("company") or {}).get("tagline", ""),
+                "tags": []
+            },
+            "products": {}
+        }
+        for p in prods:
+            content["products"][p.get("id") or p.get("slug")] = {
+                "name_display": p.get("name", ""),
+                "keywords": p.get("keywords", []),
+                "tags": [],
+                "copy": ""
+            }
+        save_json(CONTENT, content)
+        audit("seed", "initialized data/content.json from kb.json")
+        return content
+    return load_json(CONTENT, {"site": {}, "products": {}})
+
+
+def apply_change(change):
+    """Validate + route a content change. Returns (status, message)."""
+    kind = change.get("kind")          # "site" | "product"
+    field = change.get("field")
+    value = change.get("value")
+    pid = change.get("product_id")
+    actor = change.get("actor", "admin")
+
+    if field not in DIRECT_KEYS and field not in REVIEW_KEYS:
+        return "error", f"unknown field: {field}"
+
+    if field in DIRECT_KEYS:
+        c = seed_content()
+        if kind == "site":
+            c.setdefault("site", {})[field] = value
+        else:
+            c.setdefault("products", {}).setdefault(pid, {})[field] = value
+        save_json(CONTENT, c)
+        audit("apply_direct", {"actor": actor, "kind": kind, "product_id": pid, "field": field})
+        # write-through: also patch the live kb.json copy for keywords/tags/name_display
+        if kind == "product" and field in ("keywords", "name_display"):
+            write_through_kb(pid, field, value)
+        return "applied", "change applied (direct edit)"
+
+    # review path: queue it
+    q = load_json(PENDING, [])
+    item = {
+        "id": hashlib.sha1((now() + str(change)).encode()).hexdigest()[:12],
+        "ts": now(), "actor": actor, "kind": kind, "product_id": pid,
+        "field": field, "value": value, "status": "pending"
+    }
+    q.append(item)
+    save_json(PENDING, q)
+    audit("queue_review", {"id": item["id"], "actor": actor, "field": field})
+    return "queued", f"change queued for review (id {item['id']})"
+
+
+def write_through_kb(pid, field, value):
+    kb = load_json(KB, {})
+    for p in kb.get("products", []):
+        if (p.get("id") or p.get("slug")) == pid:
+            if field == "keywords":
+                p["keywords"] = value
+            elif field == "name_display":
+                p["name"] = value
+            break
+    save_json(KB, kb)
+
+
+def review_decision(item_id, approve, reviewer="admin"):
+    q = load_json(PENDING, [])
+    for item in q:
+        if item["id"] == item_id:
+            item["status"] = "approved" if approve else "rejected"
+            item["reviewer"] = reviewer
+            item["reviewed_at"] = now()
+            if approve:
+                apply_on_approve(item)
+            save_json(PENDING, q)
+            audit("review", {"id": item_id, "approve": approve, "reviewer": reviewer})
+            return "ok", "approved" if approve else "rejected"
+    return "error", "not found"
+
+
+def apply_on_approve(item):
+    c = seed_content()
+    if item["kind"] == "site":
+        c.setdefault("site", {})[item["field"]] = item["value"]
+    else:
+        c.setdefault("products", {}).setdefault(item["product_id"], {})[item["field"]] = item["value"]
+    save_json(CONTENT, c)
+    if item["kind"] == "product" and item["field"] in ("price_range", "moq", "lead_time", "keywords"):
+        write_through_kb(item["product_id"], item["field"], item["value"])
+
+
+# ---- HTTP ----
+try:
+    from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+except ImportError:
+    from http.server import HTTPServer as ThreadingHTTPServer, SimpleHTTPRequestHandler
+
+os.chdir(BASE)
+
+
+class Handler(SimpleHTTPRequestHandler):
+    def log_message(self, *a):
+        pass  # quiet
+
+    def _send(self, code, body, ctype="application/json; charset=utf-8"):
+        data = body.encode("utf-8") if isinstance(body, str) else body
+        self.send_response(code)
+        self.send_header("Content-Type", ctype)
+        self.send_header("Content-Length", str(len(data)))
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.end_headers()
+        self.wfile.write(data)
+
+    def _json(self, obj, code=200):
+        self._send(code, json.dumps(obj, ensure_ascii=False))
+
+    def _read_body(self):
+        n = int(self.headers.get("Content-Length") or 0)
+        raw = self.rfile.read(n) if n else b""
+        try:
+            return json.loads(raw.decode("utf-8")) if raw else {}
+        except Exception:
+            return {"_raw": raw.decode("utf-8", "replace")}
+
+    def do_OPTIONS(self):
+        self.send_response(204)
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        self.end_headers()
+
+    def do_POST(self):
+        path = self.path.split("?")[0].rstrip("/")
+        body = self._read_body()
+        if path == "/lead":
+            body.setdefault("ts", now())
+            body.setdefault("source", "site-chatbot")
+            append_jsonl(LEADS, body)
+            audit("lead", {"why": body.get("why"), "score": body.get("score"), "status": body.get("status")})
+            self._json({"ok": True, "stored": "leads.jsonl"})
+        elif path == "/subscribe":
+            body.setdefault("ts", now())
+            append_jsonl(SUBS, body)
+            self._json({"ok": True, "stored": "subscribers.jsonl"})
+        elif path == "/api/update":
+            status, msg = apply_change(body)
+            self._json({"ok": status != "error", "status": status, "message": msg},
+                       200 if status != "error" else 400)
+        elif path == "/api/review":
+            ok, msg = review_decision(body.get("id"), body.get("approve", False), body.get("reviewer", "admin"))
+            self._json({"ok": ok, "message": msg}, 200 if ok else 404)
+        else:
+            self._json({"ok": False, "error": "unknown endpoint"}, 404)
+
+    def do_GET(self):
+        path = self.path.split("?")[0].rstrip("/")
+        if path == "/admin":
+            self._send(200, render_admin(), "text/html; charset=utf-8")
+        elif path == "/api/review":
+            self._json({"ok": True, "pending": load_json(PENDING, [])})
+        elif path == "/api/content":
+            self._json({"ok": True, "content": seed_content(), "pending": load_json(PENDING, [])})
+        else:
+            # serve static; fall back to 404.html for missing files
+            fpath = os.path.join(BASE, path.lstrip("/"))
+            is_dir = os.path.isdir(fpath)
+            exists = os.path.exists(fpath) or (is_dir and os.path.exists(os.path.join(fpath, "index.html")))
+            if not exists:
+                nf = os.path.join(BASE, "404.html")
+                if os.path.exists(nf):
+                    body = open(nf, "rb").read()
+                    self._send(404, body, "text/html; charset=utf-8")
+                else:
+                    self._send(404, b"<h1>404 Not Found</h1>", "text/html; charset=utf-8")
+            else:
+                return super().do_GET()
+
+
+def render_admin():
+    return r"""<!DOCTYPE html>
+<html lang="zh"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yinuo Archery — 后台</title>
+<style>
+*{box-sizing:border-box}body{font:14px/1.5 -apple-system,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif;margin:0;background:#f6f4f0;color:#222}
+header{background:#1a1a1a;color:#fff;padding:16px 24px;display:flex;justify-content:space-between;align-items:center}
+header b{font-size:16px}a{color:#b45309}main{max-width:1080px;margin:0 auto;padding:24px}
+h2{margin:0 0 4px;font-size:18px}p.sub{margin:0 0 20px;color:#666;font-size:13px}
+.card{background:#fff;border:1px solid #e5e0d8;border-radius:10px;padding:18px;margin-bottom:20px}
+label{display:block;font-size:12px;color:#666;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:9px 11px;border:1px solid #d8d2c8;border-radius:7px;font:inherit}
+textarea{min-height:64px}
+.row{display:flex;gap:12px;flex-wrap:wrap}.row>div{flex:1;min-width:180px}
+button{background:#b45309;color:#fff;border:0;padding:10px 16px;border-radius:7px;font:inherit;cursor:pointer;font-weight:600}
+button.sec{background:#555}button.ok{background:#15803d}button.no{background:#b91c1c}
+.msg{margin-top:12px;padding:10px 12px;border-radius:7px;font-size:13px;display:none}
+.msg.ok{background:#dcfce7;color:#166534;display:block}.msg.err{background:#fee2e2;color:#991b1b;display:block}.msg.info{background:#e0e7ff;color:#3730a3;display:block}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #eee}
+.tag{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;background:#fef3c7;color:#92400e}
+.tag.pending{background:#fee2e2;color:#991b1b}.tag.applied{background:#dcfce7;color:#166534}
+h3{font-size:13px;margin:0 0 12px;color:#555;text-transform:uppercase;letter-spacing:.04em}
+</style></head><body>
+<header><b>Yinuo Archery — 内容后台</b><span>本地管理 · 文案直改 / 结构价存人工审</span></header>
+<main>
+  <div class="card">
+    <h3>① 站点文案（直改，即时生效）</h3>
+    <label>站点描述 / tagline</label>
+    <textarea id="site_desc"></textarea>
+    <label>标签 / keywords（逗号分隔）</label>
+    <input id="site_tags" placeholder="recurve bow, OEM archery, factory direct">
+    <div style="margin-top:14px"><button onclick="saveSite()">保存站点文案</button></div>
+    <div id="m_site" class="msg"></div>
+  </div>
+
+  <div class="card">
+    <h3>② 产品（选产品 → 编辑）</h3>
+    <div class="row">
+      <div><label>产品</label><select id="p_sel" onchange="loadProduct()"></select></div>
+      <div><label>变更字段</label>
+        <select id="p_field" onchange="markReview()">
+          <optgroup label="文案/标签 — 直改">
+            <option value="name_display">展示名称</option>
+            <option value="keywords">关键词</option>
+            <option value="tags">标签</option>
+            <option value="copy">描述文案</option>
+          </optgroup>
+          <optgroup label="结构/售价/库存 — 需人工审核">
+            <option value="price_range">售价区间</option>
+            <option value="moq">起订量 MOQ</option>
+            <option value="lead_time">交期</option>
+            <option value="category">类目</option>
+            <option value="variants">变体/结构</option>
+          </optgroup>
+        </select></div>
+    </div>
+    <label>新值</label><input id="p_value" placeholder="输入修改后的值">
+    <div id="p_hint" class="msg info">选「文案/标签」→ 立即生效；选「结构/售价/库存」→ 进入人工审核队列。</div>
+    <div style="margin-top:14px"><button onclick="saveProduct()">提交修改</button></div>
+    <div id="m_prod" class="msg"></div>
+  </div>
+
+  <div class="card">
+    <h3>③ 人工审核队列（结构 / 售价 / 库存变更）</h3>
+    <div id="review"><p class="sub">加载中…</p></div>
+  </div>
+</main>
+<script>
+var DATA={content:null,pending:[]};
+function $(id){return document.getElementById(id)}
+function flash(id,txt,cls){var e=$(id);e.className="msg "+cls;e.textContent=txt}
+function markReview(){var f=$("p_field").value;var r=["price","price_range","moq","inventory","stock","lead_time","category","structure","variants"];
+ $("p_hint").className="msg "+(r.indexOf(f)>=0?"err":"info");
+ $("p_hint").textContent=r.indexOf(f)>=0?"⚠ 该字段属「结构/售价/库存」，提交后进入人工审核队列，需批准后才生效。":"选「文案/标签」类字段将立即生效。";}
+async function load(){var r=await fetch("/api/content");var j=await r.json();DATA=j.content||{site:{},products:{}};DATA.pending=j.pending||[];
+ var sel=$("p_sel");var ks=Object.keys(DATA.products);
+ sel.innerHTML=ks.map(function(k){return '<option value="'+k+'">'+DATA.products[k].name_display+'</option>'}).join("");
+ if(ks[0])loadProduct();$("site_desc").value=DATA.site.description||"";$("site_tags").value=(DATA.site.tags||[]).join(", ");
+ loadReview();}
+function loadProduct(){var k=$("p_sel").value;var p=DATA.products[k]||{};$("p_value").value=(p[$("p_field").value])?(Array.isArray(p[$("p_field").value])?p[$("p_field").value].join(", "):p[$("p_field").value]):"";markReview();}
+async function saveSite(){var ch={kind:"site",field:"description",value:$("site_desc").value,actor:"admin"};
+ var r1=await fetch("/api/update",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(ch)});var j1=await r1.json();
+ var ch2={kind:"site",field:"tags",value:$("site_tags").value.split(",").map(function(s){return s.trim()}).filter(Boolean),actor:"admin"};
+ var r2=await fetch("/api/update",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(ch2)});var j2=await r2.json();
+ flash("m_site",j1.message+" / "+j2.message,(j1.ok&&j2.ok)?"ok":"err");load();}
+async function saveProduct(){var pid=$("p_sel").value;var f=$("p_field").value;var v=$("p_value").value;
+ if(f==="keywords"||f==="tags")v=v.split(",").map(function(s){return s.trim()}).filter(Boolean);
+ var ch={kind:"product",product_id:pid,field:f,value:v,actor:"admin"};
+ var r=await fetch("/api/update",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(ch)});var j=await r.json();
+ flash("m_prod",j.message,j.ok?"ok":"err");load();}
+function loadReview(){var p=DATA.pending;$("review").innerHTML=p.length?"<table><tr><th>ID</th><th>字段</th><th>值</th><th>状态</th><th>操作</th></tr>"+p.map(function(it){
+ var st=it.status;var btns=(st==="pending"?'<button class="ok" onclick="rev(\''+it.id+'\',true)">批准</button> <button class="no" onclick="rev(\''+it.id+'\',false)">驳回</button>':"");
+ return '<tr><td>'+it.id+'</td><td>'+(it.product_id||it.kind)+" · "+it.field+'</td><td style="max-width:220px">'+String(JSON.stringify(it.value)).slice(0,60)+'</td><td><span class="tag '+(st==="pending"?"pending":"applied")+'">'+st+'</span></td><td>'+btns+'</td></tr>'}).join("")+"</table>":'<p class="sub">暂无待审核变更。结构/售价/库存类修改提交后会出现在这里。</p>';
+ if(window._pendingCount!==p.length){window._pendingCount=p.length}}
+async function rev(id,ok){var r=await fetch("/api/review",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:id,approve:ok,reviewer:"admin"})});var j=await r.json();if(j.ok)load();}
+load();
+</script></body></html>
+"""
+
+
+if __name__ == "__main__":
+    seed_content()
+    srv = ThreadingHTTPServer(("0.0.0.0", PORT), Handler)
+    lan = ""
+    try:
+        import socket
+        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        s.connect(("8.8.8.8", 80))
+        lan = s.getsockname()[0]
+        s.close()
+    except Exception:
+        pass
+    print(f"Yinuo B2B site server: http://127.0.0.1:{PORT}  (admin: /admin)")
+    if lan:
+        print(f"  局域网访问:   http://{lan}:{PORT}   (手机/同WiFi设备用这个)")
+    try:
+        srv.serve_forever()
+    except KeyboardInterrupt:
+        print("\nstopped")

@@ -247,11 +247,18 @@ a { color: inherit; }
 .detail-lede { color: var(--muted); font-size: 15.5px; margin-bottom: 26px; }
 .spec-list { list-style: none; border-top: 1px solid var(--line); margin-bottom: 30px; }
 .spec-list li {
-  display: flex; justify-content: space-between; gap: 24px; padding: 12px 4px;
-  border-bottom: 1px solid var(--line); font-size: 14.5px;
+  display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding: 13px 14px;
+  border-bottom: 1px solid var(--line); font-size: 14.5px; position: relative;
+  transition: background .18s, transform .18s, border-color .18s;
 }
-.spec-list li:nth-child(odd) { background: rgba(255,255,255,.55); border-radius: 8px; }
-.spec-list li span { color: var(--muted); font-weight: 600; white-space: nowrap; }
+.spec-list li:hover { background: rgba(18,183,107,.06); transform: translateX(4px); border-color: rgba(18,183,107,.35); }
+.spec-list li span { color: var(--muted); font-weight: 600; white-space: nowrap; letter-spacing: .01em; }
+.spec-list li b { font-weight: 600; text-align: right; }
+/* 关键参数高亮（弓长/拉力/重量/射程） */
+.spec-list li.key { background: linear-gradient(90deg, rgba(18,183,107,.10), rgba(18,183,107,.03)); }
+.spec-list li.key span { color: var(--accent); font-weight: 700; }
+.spec-list li.key b { font-weight: 800; font-size: 15.5px; }
+.spec-list li.key::before { content: "◆"; position: absolute; left: -14px; top: 50%; transform: translateY(-50%); color: var(--accent); font-size: 10px; }
 .detail-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
 .detail-note { font-size: 13px; color: var(--muted); }
 
@@ -390,3 +397,47 @@ a { color: inherit; }
 .edm-msg { display: block; margin-top: 8px; font-size: 12px; min-height: 14px; }
 .edm-msg.ok { color: #4ade80; }
 .edm-msg.err { color: #f87171; }
+
+/* ---------- 语言切换器 ---------- */
+.lang-switch { display: inline-flex; align-items: center; gap: 2px; margin-left: 18px; padding: 3px 8px; border: 1px solid rgba(255,255,255,.25); border-radius: 20px; }
+.lang-switch .lang-btn { background: none; border: 0; color: rgba(255,255,255,.7); font: 600 12.5px/1 inherit; padding: 4px 6px; cursor: pointer; border-radius: 14px; letter-spacing: .04em; transition: color .2s, background .2s; }
+.lang-switch .lang-btn:hover { color: #fff; }
+.lang-switch .lang-btn.active { color: #0a2e22; background: var(--accent, #12b76b); }
+.lang-switch .lang-sep { color: rgba(255,255,255,.3); font-size: 11px; }
+
+
+/* ---------- 视觉动效：滚动显现 + hover 浮起 + 数字滚动 ---------- */
+html { scroll-behavior: smooth; }
+@keyframes yn-fade-up { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes yn-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes yn-pulse-glow { 0%,100% { box-shadow: 0 0 0 0 rgba(18,183,107,.4); } 50% { box-shadow: 0 0 0 10px rgba(18,183,107,0); } }
+/* 滚动显现：JS 加 .in-view 触发 */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
+.reveal.in-view { opacity: 1; transform: translateY(0); }
+/* 产品卡 3D hover */
+.card, .product-card, .cat-card { transition: transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s, border-color .3s; will-change: transform; }
+.card:hover, .product-card:hover, .cat-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 40px -12px rgba(15,23,42,.28);
+  border-color: rgba(18,183,107,.45);
+}
+.card img, .product-card img { transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.card:hover img, .product-card:hover img { transform: scale(1.06); }
+/* hero 微视差 + 标题入场 */
+.hero-home .hero-title { animation: yn-fade-up .9s cubic-bezier(.2,.7,.2,1) both; }
+.hero-home .hero-sub { animation: yn-fade-up .9s .15s cubic-bezier(.2,.7,.2,1) both; }
+.hero-home .hero-ctas { animation: yn-fade-up .9s .3s cubic-bezier(.2,.7,.2,1) both; }
+.hero-home .hero-figure { animation: yn-fade-in 1.1s .2s both; }
+/* 统计数字入场弹跳 */
+.stats-strip .stat b { display: inline-block; }
+.stats-strip.in-view .stat b { animation: yn-fade-up .6s both; }
+.stats-strip.in-view .stat:nth-child(2) b { animation-delay: .1s; }
+.stats-strip.in-view .stat:nth-child(3) b { animation-delay: .2s; }
+.stats-strip.in-view .stat:nth-child(4) b { animation-delay: .3s; }
+/* 主按钮脉冲 */
+.btn-primary { animation: yn-pulse-glow 2.8s ease-in-out 3s infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .hero-home .hero-title, .hero-home .hero-sub, .hero-home .hero-ctas, .hero-home .hero-figure { animation: none; }
+  .btn-primary { animation: none; }
+}

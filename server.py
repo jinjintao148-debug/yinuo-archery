@@ -358,6 +358,12 @@ h3{font-size:13px;margin:0 0 12px;color:#555;text-transform:uppercase;letter-spa
     </div>
     <div id="leads" style="margin-top:12px"><p class="sub">加载中…</p></div>
   </div>
+
+  <div class="card" id="chat_log_card">
+    <h3>⑤ 聊天记录（完整对话回放）</h3>
+    <p class="sub">每条线索都保存了机器人和访客的完整对话。点「查看聊天」展开。</p>
+    <div id="chat_logs" style="margin-top:12px"><p class="sub">加载中…</p></div>
+  </div>
 </main>
 <script>
 var DATA={content:null,pending:[]};
@@ -390,6 +396,7 @@ async function rev(id,ok){var r=await fetch("/api/review",{method:"POST",headers
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 async function loadLeads(){
   var r=await fetch("/api/leads");var j=await r.json();var L=j.leads||[];window._leads=L;
+  renderChatLogs();
   var sum=$( "lead_summary");
   if(!L.length){sum.className="msg info";sum.textContent="还没有线索。访客在在线聊天里留下询盘后会出现在这里（已接服务端 /lead 落库）。";}
   else{sum.className="msg ok";sum.textContent="共 "+j.count+" 条线索 · 其中高意向(PUSH_TO_SALES) "+j.hot+" 条 —— 请优先跟进。";}
@@ -419,7 +426,42 @@ function exportLeads(fmt){
   }
   var blob=new Blob([content],{type:mime});var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=dl;a.click();URL.revokeObjectURL(a.href);
 }
-load();loadLeads();
+function showTranscript(idx){
+  var el=document.getElementById("tr_"+idx);
+  if(el){el.style.display=el.style.display==="none"?"block":"none";}
+}
+function renderChatLogs(){
+  var L=window._leads||[];
+  var el=document.getElementById("chat_logs");
+  if(!L.length){el.innerHTML='<p class="sub">还没有聊天数据。</p>';return;}
+  var html=L.map(function(l,i){
+    var hot=l.status==="PUSH_TO_SALES";
+    var t=l.transcript;
+    var chatHtml="";
+    if(t && t.length){
+      chatHtml="<div style=\"margin-top:8px;padding:10px;background:#f9f7f4;border-radius:6px;font-size:12px;line-height:1.7\">"+
+        t.map(function(m){
+          var who=m.from||m.role||"bot";
+          var txt=m.text||m.message||"";
+          var isBot=who==="bot"||who==="assistant";
+          var bubble=isBot?"background:#fff;border:1px solid #e5e0d8":"background:#1a1a1a;color:#fff";
+          var label=isBot?"🤖 机器人":"👤 访客";
+          return '<div style="margin:4px 0"><small style="color:#888">'+label+'</small><div style="margin-top:2px;padding:6px 10px;border-radius:6px;display:inline-block;'+bubble+'">'+esc(txt)+'</div></div>';
+        }).join("")+"</div>";
+    } else {
+      chatHtml='<div style="margin-top:8px;color:#999;font-size:12px">（此线索未保存聊天记录）</div>';
+    }
+    var tr="<div style=\"border:1px solid #e5e0d8;border-radius:8px;padding:12px;margin-bottom:10px;"+(hot?"background:#fef2f2":"")+'">'
+      +"<div style=\"display:flex;justify-content:space-between;align-items:center\">"
+      +"<div><b>"+esc(l.name||"匿名")+"</b> <small>"+esc(l.company||"")+"</small> · <span style=\"color:"+(hot?"#b91c1c":"#555")+'"><b>'+(l.intent_score||0)+"分</b> "+(hot?"🔴 PUSH_TO_SALES":"")+"</span></div>"
+      +"<button class=\"sec\" style=\"padding:6px 12px;font-size:12px\" onclick=\"showTranscript("+i+')\">查看聊天 ▼</button></div>'
+      +"<div id=\"tr_"+i+"\" style=\"display:none\">"+chatHtml+"</div>"
+      +"</div>";
+    return tr;
+  }).join("");
+  el.innerHTML=html;
+}
+load();loadLeads();renderChatLogs();
 </script></body></html>
 """
 

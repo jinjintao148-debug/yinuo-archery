@@ -208,4 +208,77 @@
         });
     });
   }
+
+  /* ---------- Language switcher (EN <-> RU) ---------- */
+  (function () {
+    var sw = document.getElementById("langSwitch");
+    if (!sw) return;
+    sw.addEventListener("click", function (e) {
+      var btn = e.target.closest(".lang-btn");
+      if (!btn || btn.classList.contains("active")) return;
+      var target = btn.getAttribute("data-target-lang");
+      var path = window.location.pathname;
+      var next;
+      if (target === "ru") {
+        next = (path === "/" || path === "") ? "/ru/" : "/ru" + path;
+      } else {
+        next = (path.indexOf("/ru/") === 0) ? path.replace("/ru/", "/") : path;
+      }
+      window.location.href = next;
+    });
+  })();
+
+  /* ---------- 滚动显现 + 数字滚动 + 产品卡 tilt ---------- */
+  function initMotion() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // 给关键区块加 reveal（section 内的标题/网格/卡片）
+    var targets = document.querySelectorAll(".section-title, .grid-2, .grid-3, .grid-4, .stats-strip, .card, .product-card, .cat-card, .hero-figure, .detail-info, .media-gallery");
+    targets.forEach(function (el) { el.classList.add("reveal"); });
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) {
+            e.target.classList.add("in-view");
+            // 统计数字滚动
+            if (e.target.classList.contains("stats-strip")) countUp(e.target);
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
+      targets.forEach(function (el) { io.observe(el); });
+    } else {
+      // 不支持则直接显示
+      targets.forEach(function (el) { el.classList.add("in-view"); });
+    }
+    // 产品卡轻微 3D tilt
+    document.querySelectorAll(".card, .product-card").forEach(function (card) {
+      card.addEventListener("mousemove", function (ev) {
+        var r = card.getBoundingClientRect();
+        var px = (ev.clientX - r.left) / r.width - 0.5;
+        var py = (ev.clientY - r.top) / r.height - 0.5;
+        card.style.transform = "translateY(-8px) rotateX(" + (-py * 4) + "deg) rotateY(" + (px * 5) + "deg)";
+      });
+      card.addEventListener("mouseleave", function () { card.style.transform = ""; });
+    });
+  }
+  function countUp(strip) {
+    strip.querySelectorAll(".stat b").forEach(function (el) {
+      var raw = el.textContent.trim();
+      var m = raw.match(/^([\d,]+)(.*)$/);
+      if (!m) return; // 非纯数字（如 48h）跳过
+      var target = parseInt(m[1].replace(/,/g, ""), 10);
+      var suffix = m[2];
+      var dur = 1200, t0 = null;
+      function step(ts) {
+        if (!t0) t0 = ts;
+        var p = Math.min((ts - t0) / dur, 1);
+        var eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(target * eased).toLocaleString() + suffix;
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initMotion);
+  else initMotion();
 })();

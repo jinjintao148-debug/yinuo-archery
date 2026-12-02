@@ -1,0 +1,6 @@
+data/leads.jsonl
+data/*.log
+*.pyc
+__pycache__/
+dist/
+.netlify

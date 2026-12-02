@@ -1,0 +1,3 @@
+# No third-party deps — server.py uses Python stdlib only (http.server).
+# This file exists so Render recognizes the project as Python.
+# Python version: 3.11+ (see .python-version)

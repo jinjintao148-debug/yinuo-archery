@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>智能体团队角色职责与权限一览表 · V1.0</title>
+<style>
+  :root {
+    --ink: #1c1a17; --paper: #faf8f4; --accent: #b45309;
+    --border: #e5e0d8; --muted: #6b6459; --card: #fff;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    background: var(--paper); color: var(--ink); line-height: 1.7;
+    padding: 48px 24px;
+  }
+  .doc { max-width: 960px; margin: 0 auto; }
+
+  /* Header */
+  .doc-head { margin-bottom: 40px; padding-bottom: 24px; border-bottom: 3px solid var(--ink); }
+  .doc-head h1 { font-size: 28px; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 6px; }
+  .doc-head .ver { color: var(--muted); font-size: 15px; }
+
+  /* Section */
+  .sec { margin-bottom: 36px; }
+  .sec-title {
+    font-size: 20px; font-weight: 700; margin-bottom: 14px;
+    padding-left: 12px; border-left: 4px solid var(--accent);
+  }
+  .sec p { margin-bottom: 10px; font-size: 15px; }
+  .sec p.lead { font-size: 16px; }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; margin: 16px 0 8px; font-size: 14px; background: var(--card); border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+  thead th {
+    background: var(--ink); color: #fff; text-align: left;
+    padding: 12px 14px; font-weight: 600; font-size: 13px;
+    letter-spacing: .02em; white-space: nowrap;
+  }
+  tbody td { padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: #f5f2ec; }
+  .td-idx { text-align: center; font-weight: 700; color: var(--accent); width: 40px; }
+  .td-name { font-weight: 700; white-space: nowrap; }
+  .td-name small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }
+  .tag { display: inline-block; background: #fef3c7; color: #92400e; font-size: 11px; padding: 2px 8px; border-radius: 4px; margin: 2px 2px 2px 0; font-weight: 500; }
+  .perm { color: #b91c1c; font-size: 13px; }
+  .perm strong { color: #7f1d1d; }
+
+  /* Approval table */
+  .approval-table td:first-child { font-weight: 700; white-space: nowrap; }
+
+  /* Version */
+  .version-row { display: flex; gap: 16px; align-items: baseline; }
+  .version-row .v { font-weight: 700; color: var(--accent); }
+
+  /* Footer */
+  .doc-foot { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); text-align: center; }
+
+  /* Print */
+  @media print {
+    body { padding: 0; background: #fff; }
+    .doc { max-width: 100%; }
+    table { box-shadow: none; break-inside: avoid; }
+    .sec { break-inside: avoid; }
+  }
+
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  @media (max-width: 720px) {
+    body { padding: 24px 14px; }
+    .doc-head h1 { font-size: 22px; }
+    .sec-title { font-size: 17px; }
+  }
+</style>
+</head>
+<body>
+<div class="doc">
+
+  <div class="doc-head">
+    <h1>智能体团队角色职责与权限一览表</h1>
+    <div class="ver">增长运营智能体体系 · V1.0</div>
+  </div>
+
+  <!-- 一、文档说明 -->
+  <div class="sec">
+    <div class="sec-title">一、文档说明</div>
+    <p class="lead">本文档用于明确增长运营智能体体系中各智能体的角色定位、核心能力与权限边界，作为任务分配、流程审批与日常协作的统一依据。</p>
+    <p><strong>适用范围：</strong>调度总控、市场&amp;SEO洞察、内容生产&amp;分发、付费广告、独立站站内运营、到站咨询&amp;线索承接共六类智能体及其人机协作流程。</p>
+    <p><strong>总体原则：</strong>各智能体在授权范围内自主执行；涉及价格、合同、账期、大额预算及重大变更的事项，一律升级至人工审批或移交人工销售处理。</p>
+  </div>
+
+  <!-- 二、角色清单 -->
+  <div class="sec">
+    <div class="sec-title">二、智能体角色清单、职责、权限一览表</div>
+    <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>序号</th>
+          <th>智能体名称</th>
+          <th>角色定位</th>
+          <th>核心能力</th>
+          <th>权限边界</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="td-idx">1</td>
+          <td class="td-name">调度总控智能体<small>Orchestrator</small></td>
+          <td>总指挥、任务路由、状态管理、闭环触发器</td>
+          <td>
+            <span class="tag">接收增长目标</span>
+            <span class="tag">拆解任务</span>
+            <span class="tag">分配子任务</span>
+            <span class="tag">汇总各Agent输出</span>
+            <span class="tag">判断迭代逻辑</span>
+            <span class="tag">异常告警</span>
+            <span class="tag">全局记忆同步</span>
+          </td>
+          <td class="perm"><strong>只读</strong>全部业务数据；<strong>不可</strong>直接修改广告预算、不可直接发送正式报价、不可承诺价格与账期</td>
+        </tr>
+        <tr>
+          <td class="td-idx">2</td>
+          <td class="td-name">市场&amp;SEO洞察智能体</td>
+          <td>流量方向研判、关键词挖掘、竞品&amp;用户痛点挖掘</td>
+          <td>
+            <span class="tag">谷歌关键词挖掘</span>
+            <span class="tag">竞品独立站流量分析</span>
+            <span class="tag">Reddit/LinkedIn行业VOC抓取</span>
+            <span class="tag">搜索意图分类</span>
+            <span class="tag">长尾词库输出</span>
+            <span class="tag">SEO选题生成</span>
+            <span class="tag">行业季节趋势识别</span>
+          </td>
+          <td class="perm">输出词表、竞品报告、选题清单；<strong>不直接修改</strong>网站代码、<strong>不直接发布</strong>内容</td>
+        </tr>
+        <tr>
+          <td class="td-idx">3</td>
+          <td class="td-name">内容生产&amp;分发智能体</td>
+          <td>引流素材生产 + 全渠道排期分发</td>
+          <td>
+            <span class="tag">独立站博客/产品描述撰写</span>
+            <span class="tag">LinkedIn/FB/TikTok社媒文案</span>
+            <span class="tag">短视频脚本</span>
+            <span class="tag">EDM邮件模板</span>
+            <span class="tag">多语种本地化改写</span>
+            <span class="tag">A/B测试文案版本</span>
+            <span class="tag">定时发布调度</span>
+          </td>
+          <td class="perm">可推送素材至社媒后台、邮件平台；<strong>促销、价格类文案必须走人工预审</strong></td>
+        </tr>
+        <tr>
+          <td class="td-idx">4</td>
+          <td class="td-name">付费广告智能体</td>
+          <td>谷歌/FB/LinkedIn广告投放、素材测试、预算微调</td>
+          <td>
+            <span class="tag">广告组搭建</span>
+            <span class="tag">出价微调</span>
+            <span class="tag">人群包管理</span>
+            <span class="tag">预算分配</span>
+            <span class="tag">素材轮播</span>
+            <span class="tag">否定关键词更新</span>
+            <span class="tag">ROI监控</span>
+            <span class="tag">自动关停低效计划</span>
+            <span class="tag">广告周报生成</span>
+          </td>
+          <td class="perm">阈值内小幅自动调价；<strong>新建广告计划、大额预算调整、定向重大变更必须人工审批</strong></td>
+        </tr>
+        <tr>
+          <td class="td-idx">5</td>
+          <td class="td-name">独立站站内运营智能体</td>
+          <td>到站流量承接、页面转化优化、站内健康巡检</td>
+          <td>
+            <span class="tag">产品页Meta标题/描述</span>
+            <span class="tag">图片ALT标签优化</span>
+            <span class="tag">站内内链搭建</span>
+            <span class="tag">着陆页A/B测试</span>
+            <span class="tag">弹窗策略配置</span>
+            <span class="tag">购物车挽回触发</span>
+            <span class="tag">404死链修复</span>
+            <span class="tag">埋码校验</span>
+            <span class="tag">页面速度监控</span>
+          </td>
+          <td class="perm">可修改页面文案、标签；<strong>页面结构、售价、库存变更需人工审核</strong></td>
+        </tr>
+        <tr>
+          <td class="td-idx">6</td>
+          <td class="td-name">到站咨询&amp;线索承接智能体</td>
+          <td>7×24在线接待、意向分级、询盘承接</td>
+          <td>
+            <span class="tag">独立站在线聊天</span>
+            <span class="tag">多语种问答</span>
+            <span class="tag">知识库检索</span>
+            <span class="tag">产品参数/MOQ/交期应答</span>
+            <span class="tag">意向打分</span>
+            <span class="tag">线索标签</span>
+            <span class="tag">自动写入CRM</span>
+            <span class="tag">高意向推送人工销售</span>
+          </td>
+          <td class="perm">仅输出报价区间；<strong>正式报价单、合同、特殊账期、定制特殊条款必须移交人工销售</strong></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <!-- 三、人工审批事项 -->
+  <div class="sec">
+    <div class="sec-title">三、须人工审批或移交的事项汇总</div>
+    <p>以下事项由对应智能体主动升级，未经人工确认不得执行：</p>
+    <div class="table-wrap">
+    <table class="approval-table">
+      <thead>
+        <tr><th>智能体</th><th>须人工审批 / 移交事项</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>调度总控智能体</td><td class="perm">广告预算修改、正式报价发送、价格与账期承诺</td></tr>
+        <tr><td>内容生产&amp;分发智能体</td><td class="perm">促销类、价格类文案发布前人工预审</td></tr>
+        <tr><td>付费广告智能体</td><td class="perm">新建广告计划、大额预算调整、定向重大变更</td></tr>
+        <tr><td>独立站站内运营智能体</td><td class="perm">页面结构、售价、库存变更</td></tr>
+        <tr><td>到站咨询&amp;线索承接智能体</td><td class="perm">正式报价单、合同、特殊账期、定制特殊条款</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <!-- 四、版本记录 -->
+  <div class="sec">
+    <div class="sec-title">四、版本记录</div>
+    <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>版本</th><th>日期</th><th>说明</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="version-row"><span class="v">V1.0</span></td>
+          <td>2026-11-28</td>
+          <td>首次发布：明确六类智能体的角色定位、核心能力与权限边界</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <div class="doc-foot">
+    增长运营智能体体系 · V1.0 · 2026-11-28 · 自动生成 HTML 版
+  </div>
+
+</div>
+</body>
+</html>

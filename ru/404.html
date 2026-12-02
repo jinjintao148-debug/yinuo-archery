@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Page Not Found — Yinuo Archery</title>
+<meta name="description" content="The page you were looking for could not be found. Browse the full archery equipment catalog or contact Yinuo Archery for a quote.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="page-404">
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo">Yinuo<span>Арчери</span></a>
+    <nav class="main-nav">
+      <a href="index.html">Главная</a>
+      <a href="about.html">О нас</a>
+      <a href="products.html">Продукция</a>
+      <a href="contact.html">Контакты</a>
+      <a href="contact.html" class="btn btn-primary btn-sm">Получить цену</a>
+    <div class="lang-switch" id="langSwitch"><button class="lang-btn " data-target-lang="en">EN</button><span class="lang-sep">|</span><button class="lang-btn active" data-target-lang="ru">RU</button></div></nav>
+  </div>
+</header>
+
+<section class="section notfound-section">
+  <div class="container notfound-wrap">
+    <p class="hero-eyebrow">Error 404</p>
+    <h1 class="notfound-code">404</h1>
+    <h2 class="section-title">This bow shot off course.</h2>
+    <p class="section-sub">The page you're looking for doesn't exist or has been moved. No worry — the whole catalog is one click away.</p>
+    <div class="notfound-ctas">
+      <a href="index.html" class="btn btn-primary">Back to Главная</a>
+      <a href="products.html" class="btn btn-ghost">Browse Весь каталог</a>
+      <a href="contact.html" class="btn btn-ghost">Request a Quote</a>
+    </div>
+    <div class="notfound-search">
+      <p>Popular collections:</p>
+      <div class="notfound-links">
+        <a href="products.html">Recurve Bows</a>
+        <a href="products.html">Traditional Bows</a>
+        <a href="products.html">Carbon Arrows</a>
+        <a href="products.html">OEM / ODM</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <a href="index.html" class="logo">Yinuo<span>Арчери</span></a>
+        <p>Linyi Yinuo Archery Co., Ltd. — design, produce and export archery equipment from Shandong, China. OEM &amp; ODM since 2015.</p>
+      </div>
+      <div>
+        <h4>Разделы</h4>
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="products.html">Весь каталог</a></li>
+          <li><a href="about.html">О фабрике</a></li>
+          <li><a href="contact.html">Получить цену</a></li>
+        </ul>
+      </div>
+          <div class="footer-edm">
+        <h4>Получить каталог</h4>
+        <p>New models, OEM programs and export pricing — straight to your inbox.</p>
+        <form id="edmForm" novalidate>
+          <input type="email" name="email" placeholder="Рабочий e-mail" aria-label="Рабочий e-mail" required>
+          <button type="submit">Подписаться</button>
+        </form>
+        <span class="edm-msg"></span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Linyi Yinuo Archery Co., Ltd.. All rights reserved.</span>
+      <span>Design · Produce · Export</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/analytics.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  // 404 = a tracked event so the dispatch agent's alerting can surface broken links
+  if (window.yna && window.yna.track) window.yna.track("notfound", { page: location.pathname });
+</script>
+</body>
+</html>

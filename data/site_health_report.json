@@ -1,0 +1,124 @@
+{
+  "generated_at": "2026-12-01T06:39:12.756459+00:00",
+  "base": "C:\\Users\\Lenovo\\.nxnosv5-staff\\1c87e9980\\workspace\\foreign-site",
+  "page_count": 32,
+  "dead_links": [],
+  "broken_images": [],
+  "missing_alt": [],
+  "large_images": [],
+  "tag_status": {
+    "ga4_id_set": false,
+    "gtm_id_set": false,
+    "meta_pixel_present": false,
+    "ga4_framework_present": true,
+    "og_tags": false,
+    "jsonld": true,
+    "robots_txt": true,
+    "sitemap": true
+  },
+  "perf": {
+    "total_image_kb": 4955,
+    "largest_images": [
+      {
+        "file": "assets/images/archery/hero_factory.jpg",
+        "kb": 134
+      },
+      {
+        "file": "assets/images/archery/p37_d1.jpg",
+        "kb": 57
+      },
+      {
+        "file": "assets/images/archery/p27_main.jpg",
+        "kb": 54
+      },
+      {
+        "file": "assets/images/archery/p16_main.jpg",
+        "kb": 53
+      },
+      {
+        "file": "assets/images/archery/p29_d3.jpg",
+        "kb": 53
+      },
+      {
+        "file": "assets/images/archery/p29_main.jpg",
+        "kb": 53
+      },
+      {
+        "file": "assets/images/archery/p36_main.jpg",
+        "kb": 53
+      },
+      {
+        "file": "assets/images/archery/p37_main.jpg",
+        "kb": 53
+      },
+      {
+        "file": "assets/images/archery/p09_main.jpg",
+        "kb": 50
+      },
+      {
+        "file": "assets/images/archery/p41_main.jpg",
+        "kb": 50
+      },
+      {
+        "file": "assets/images/archery/p16_d2.jpg",
+        "kb": 49
+      },
+      {
+        "file": "assets/images/archery/p35_main.jpg",
+        "kb": 49
+      },
+      {
+        "file": "assets/images/archery/p09_d2.jpg",
+        "kb": 48
+      },
+      {
+        "file": "assets/images/archery/p38_main.jpg",
+        "kb": 48
+      },
+      {
+        "file": "assets/images/archery/p37_d6.jpg",
+        "kb": 45
+      }
+    ],
+    "css": [
+      {
+        "file": "assets/css/style.css",
+        "kb": 20
+      }
+    ],
+    "js": [
+      {
+        "file": "assets/js/analytics.js",
+        "kb": 6
+      },
+      {
+        "file": "assets/js/chatbot.js",
+        "kb": 27
+      },
+      {
+        "file": "assets/js/main.js",
+        "kb": 9
+      }
+    ],
+    "index_html_kb": 12.4,
+    "products_html_kb": 22.5
+  },
+  "sitemap": {
+    "urls_listed": 30,
+    "pages_on_disk": 32,
+    "stale_urls_not_on_disk": [],
+    "pages_missing_from_sitemap": [
+      "404.html",
+      "product-detail.html"
+    ]
+  },
+  "summary": {
+    "dead_links": 0,
+    "broken_images": 0,
+    "missing_alt": 0,
+    "large_images_over_300kb": 0,
+    "stale_sitemap": 0,
+    "missing_from_sitemap": 2,
+    "healthy": false
+  }
+}

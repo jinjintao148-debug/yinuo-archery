@@ -28,10 +28,19 @@
     lead.created = new Date().toISOString();
     leads.push(lead);
     try { localStorage.setItem(STORE_KEY, JSON.stringify(leads)); } catch (e) {}
+    // 1) Server-side CRM (primary): POST to /lead so sales can see it from any device.
+    //    localStorage below is only a client-side fallback, not the source of truth.
+    try {
+      fetch("/lead", { method: "POST", headers: { "Content": "application/json" }, body: JSON.stringify(lead) })
+        .then(function (r) { return r.json(); })
+        .then(function (j) { if (j && j.ok) lead.serverStored = true; })
+        .catch(function () { /* offline / static preview — localStorage fallback already written */ });
+    } catch (e) {}
+    // 2) Optional external CRM webhook (HubSpot / Salesforce / self-hosted).
     if (CFG.crmWebhook) {
-      try { fetch(CFG.crmWebhook, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(lead) }); } catch (e) {}
+      try { fetch(CFG.crmWebhook, { method: "POST", headers: { "Content": "application/json" }, body: JSON.stringify(lead) }); } catch (e) {}
     }
-    // GA4 conversion event — a captured lead is the site's primary conversion
+    // 3) GA4 conversion event — a captured lead is the site's primary conversion.
     try { if (window.yna && window.yna.track) window.yna.track("generate_lead", { why: lead.why || "", score: lead.score || 0, status: lead.status || "" }); } catch (e) {}
     return lead;
   }

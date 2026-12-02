@@ -235,6 +235,34 @@ class Handler(SimpleHTTPRequestHandler):
             self._json({"ok": True, "pending": load_json(PENDING, [])})
         elif path == "/api/content":
             self._json({"ok": True, "content": seed_content(), "pending": load_json(PENDING, [])})
+        elif path == "/api/leads":
+            leads = []
+            if os.path.exists(LEADS):
+                with open(LEADS, encoding="utf-8") as f:
+                    for line in f:
+                        line = line.strip()
+                        if not line:
+                            continue
+                        try:
+                            leads.append(json.loads(line))
+                        except Exception:
+                            pass
+            leads.sort(key=lambda x: x.get("intent_score", 0), reverse=True)
+            hot = [l for l in leads if l.get("status") == "PUSH_TO_SALES"]
+            self._json({"ok": True, "leads": leads, "count": len(leads), "hot": len(hot)})
+        elif path == "/api/subscribers":
+            subs = []
+            if os.path.exists(SUBS):
+                with open(SUBS, encoding="utf-8") as f:
+                    for line in f:
+                        line = line.strip()
+                        if not line:
+                            continue
+                        try:
+                            subs.append(json.loads(line))
+                        except Exception:
+                            pass
+            self._json({"ok": True, "subscribers": subs, "count": len(subs)})
         else:
             # serve static; fall back to 404.html for missing files
             fpath = os.path.join(BASE, path.lstrip("/"))
@@ -317,6 +345,19 @@ h3{font-size:13px;margin:0 0 12px;color:#555;text-transform:uppercase;letter-spa
     <h3>③ 人工审核队列（结构 / 售价 / 库存变更）</h3>
     <div id="review"><p class="sub">加载中…</p></div>
   </div>
+
+  <div class="card">
+    <h3>④ 线索收件箱（聊天机器人自动写入 · 按意向排序）</h3>
+    <p class="sub">访客在在线聊天里留下询盘即落库到这里（leads.jsonl，任何设备都看得到）。
+      高意向（PUSH_TO_SALES）标红置顶。正式报价单 / 合同 / 账期一律由人工销售跟进。</p>
+    <div id="lead_summary" class="msg info">加载中…</div>
+    <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="sec" onclick="loadLeads()">↻ 刷新</button>
+      <button class="sec" onclick="exportLeads('csv')">导出 CSV</button>
+      <button class="sec" onclick="exportLeads('json')">导出 JSON</button>
+    </div>
+    <div id="leads" style="margin-top:12px"><p class="sub">加载中…</p></div>
+  </div>
 </main>
 <script>
 var DATA={content:null,pending:[]};
@@ -346,7 +387,39 @@ function loadReview(){var p=DATA.pending;$("review").innerHTML=p.length?"<table>
  return '<tr><td>'+it.id+'</td><td>'+(it.product_id||it.kind)+" · "+it.field+'</td><td style="max-width:220px">'+String(JSON.stringify(it.value)).slice(0,60)+'</td><td><span class="tag '+(st==="pending"?"pending":"applied")+'">'+st+'</span></td><td>'+btns+'</td></tr>'}).join("")+"</table>":'<p class="sub">暂无待审核变更。结构/售价/库存类修改提交后会出现在这里。</p>';
  if(window._pendingCount!==p.length){window._pendingCount=p.length}}
 async function rev(id,ok){var r=await fetch("/api/review",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:id,approve:ok,reviewer:"admin"})});var j=await r.json();if(j.ok)load();}
-load();
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+async function loadLeads(){
+  var r=await fetch("/api/leads");var j=await r.json();var L=j.leads||[];window._leads=L;
+  var sum=$( "lead_summary");
+  if(!L.length){sum.className="msg info";sum.textContent="还没有线索。访客在在线聊天里留下询盘后会出现在这里（已接服务端 /lead 落库）。";}
+  else{sum.className="msg ok";sum.textContent="共 "+j.count+" 条线索 · 其中高意向(PUSH_TO_SALES) "+j.hot+" 条 —— 请优先跟进。";}
+  $("leads").innerHTML=L.length?("<table><tr><th>意向</th><th>时间</th><th>姓名/公司</th><th>联系方式</th><th>产品/数量</th><th>标签</th><th>状态</th></tr>"+L.map(function(l){
+    var hot=l.status==="PUSH_TO_SALES";
+    var tr="<tr"+(hot?' style="background:#fef2f2"':"")+">";
+    tr+="<td><b>"+(l.intent_score||0)+"</b>"+(hot?" 🔴":"")+"</td>";
+    tr+="<td>"+esc((l.created||"").slice(0,16).replace("T"," "))+"</td>";
+    tr+="<td>"+esc(l.name||"")+"<br><small>"+esc(l.company||"")+"</small></td>";
+    tr+="<td>"+esc(l.contact||"")+"</td>";
+    tr+="<td>"+esc(l.product||"")+(l.qty?"<br><small>×"+esc(l.qty)+"</small>":"")+"</td>";
+    tr+="<td>"+(l.tags||[]).map(function(t){return '<span class="tag">'+esc(t)+'</span>'}).join(" ")+"</td>";
+    tr+="<td><span class=\"tag "+(hot?"pending":"applied")+"\">"+esc(l.status||"pending")+"</span></td></tr>";
+    return tr;
+  }).join("")+"</table>"):'<p class="sub">无</p>';
+}
+function exportLeads(fmt){
+  var L=window._leads||[];
+  if(!L.length){alert("暂无线索可导出");return;}
+  var content,dl,mime;
+  if(fmt==="json"){content=JSON.stringify(L,null,2);dl="leads.json";mime="application/json";}
+  else{
+    var cols=["created","intent_score","name","company","contact","product","category","qty","status","tags","why"];
+    function cell(v){v=(v==null?"":(Array.isArray(v)?v.join("|"):v));v=String(v).replace(/"/g,'""');return '"'+v+'"';}
+    var rows=L.map(function(l){return cols.map(function(c){return cell(l[c])}).join(",")});
+    content="\ufeff"+cols.join(",")+"\n"+rows.join("\n");dl="leads.csv";mime="text/csv;charset=utf-8";
+  }
+  var blob=new Blob([content],{type:mime});var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=dl;a.click();URL.revokeObjectURL(a.href);
+}
+load();loadLeads();
 </script></body></html>
 """
 

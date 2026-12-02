@@ -1,11 +1,127 @@
 {
-  "generated_at": "2026-12-01T06:39:12.756459+00:00",
+  "generated_at": "2026-12-02T07:41:11.096013+00:00",
   "base": "C:\\Users\\Lenovo\\.nxnosv5-staff\\1c87e9980\\workspace\\foreign-site",
-  "page_count": 32,
+  "page_count": 131,
   "dead_links": [],
   "broken_images": [],
   "missing_alt": [],
-  "large_images": [],
+  "large_images": [
+    {
+      "page": "index.html",
+      "src": "assets/images/archery/p35_main.jpg",
+      "kb": 308
+    },
+    {
+      "page": "products.html",
+      "src": "assets/images/archery/p33_main.jpg",
+      "kb": 322
+    },
+    {
+      "page": "products.html",
+      "src": "assets/images/archery/p35_main.jpg",
+      "kb": 308
+    },
+    {
+      "page": "products.html",
+      "src": "assets/images/archery/p37_main.jpg",
+      "kb": 314
+    },
+    {
+      "page": "products.html",
+      "src": "assets/images/archery/p41_main.jpg",
+      "kb": 303
+    },
+    {
+      "page": "products.html",
+      "src": "assets/images/archery/p42_main.jpg",
+      "kb": 306
+    },
+    {
+      "page": "products/rubber-feather-hybrid-carbon-slim.html",
+      "src": "assets/images/archery/p41_main.jpg",
+      "kb": 303
+    },
+    {
+      "page": "products/small-tradition.html",
+      "src": "assets/images/archery/p33_main.jpg",
+      "kb": 322
+    },
+    {
+      "page": "products/sucker-kids-series.html",
+      "src": "assets/images/archery/p42_main.jpg",
+      "kb": 306
+    },
+    {
+      "page": "products/true-feathers-hybrid-carbon-series.html",
+      "src": "assets/images/archery/p37_main.jpg",
+      "kb": 314
+    },
+    {
+      "page": "products/true-feathers-solid-carbon-series.html",
+      "src": "assets/images/archery/p35_main.jpg",
+      "kb": 308
+    },
+    {
+      "page": "ru/index.html",
+      "src": "ru/assets/images/archery/p35_main.jpg",
+      "kb": 308
+    },
+    {
+      "page": "ru/index.html",
+      "src": "ru/assets/images/archery/p35_main.jpg",
+      "kb": 308
+    },
+    {
+      "page": "ru/products.html",
+      "src": "ru/assets/images/archery/p33_main.jpg",
+      "kb": 322
+    },
+    {
+      "page": "ru/products.html",
+      "src": "ru/assets/images/archery/p35_main.jpg",
+      "kb": 308
+    },
+    {
+      "page": "ru/products.html",
+      "src": "ru/assets/images/archery/p37_main.jpg",
+      "kb": 314
+    },
+    {
+      "page": "ru/products.html",
+      "src": "ru/assets/images/archery/p41_main.jpg",
+      "kb": 303
+    },
+    {
+      "page": "ru/products.html",
+      "src": "ru/assets/images/archery/p42_main.jpg",
+      "kb": 306
+    },
+    {
+      "page": "ru/products/rubber-feather-hybrid-carbon-slim.html",
+      "src": "ru/assets/images/archery/p41_main.jpg",
+      "kb": 303
+    },
+    {
+      "page": "ru/products/small-tradition.html",
+      "src": "ru/assets/images/archery/p33_main.jpg",
+      "kb": 322
+    },
+    {
+      "page": "ru/products/sucker-kids-series.html",
+      "src": "ru/assets/images/archery/p42_main.jpg",
+      "kb": 306
+    },
+    {
+      "page": "ru/products/true-feathers-hybrid-carbon-series.html",
+      "src": "ru/assets/images/archery/p37_main.jpg",
+      "kb": 314
+    },
+    {
+      "page": "ru/products/true-feathers-solid-carbon-series.html",
+      "src": "ru/assets/images/archery/p35_main.jpg",
+      "kb": 308
+    }
+  ],
   "tag_status": {
     "ga4_id_set": false,
     "gtm_id_set": false,
@@ -17,73 +133,73 @@
     "sitemap": true
   },
   "perf": {
-    "total_image_kb": 4955,
+    "total_image_kb": 40715,
     "largest_images": [
       {
-        "file": "assets/images/archery/hero_factory.jpg",
-        "kb": 134
-      },
-      {
-        "file": "assets/images/archery/p37_d1.jpg",
-        "kb": 57
-      },
-      {
-        "file": "assets/images/archery/p27_main.jpg",
-        "kb": 54
-      },
-      {
-        "file": "assets/images/archery/p16_main.jpg",
-        "kb": 53
-      },
-      {
-        "file": "assets/images/archery/p29_d3.jpg",
-        "kb": 53
-      },
-      {
-        "file": "assets/images/archery/p29_main.jpg",
-        "kb": 53
-      },
-      {
-        "file": "assets/images/archery/p36_main.jpg",
-        "kb": 53
+        "file": "assets/images/archery/p33_main.jpg",
+        "kb": 322
       },
       {
         "file": "assets/images/archery/p37_main.jpg",
-        "kb": 53
-      },
-      {
-        "file": "assets/images/archery/p09_main.jpg",
-        "kb": 50
-      },
-      {
-        "file": "assets/images/archery/p41_main.jpg",
-        "kb": 50
-      },
-      {
-        "file": "assets/images/archery/p16_d2.jpg",
-        "kb": 49
+        "kb": 314
       },
       {
         "file": "assets/images/archery/p35_main.jpg",
-        "kb": 49
+        "kb": 308
       },
       {
-        "file": "assets/images/archery/p09_d2.jpg",
-        "kb": 48
+        "file": "assets/images/archery/p42_main.jpg",
+        "kb": 306
+      },
+      {
+        "file": "assets/images/archery/p41_main.jpg",
+        "kb": 303
       },
       {
         "file": "assets/images/archery/p38_main.jpg",
-        "kb": 48
+        "kb": 291
       },
       {
-        "file": "assets/images/archery/p37_d6.jpg",
-        "kb": 45
+        "file": "assets/images/archery/p09_main.jpg",
+        "kb": 289
+      },
+      {
+        "file": "assets/images/archery/p36_main.jpg",
+        "kb": 287
+      },
+      {
+        "file": "assets/images/archery/p13_main.jpg",
+        "kb": 283
+      },
+      {
+        "file": "assets/images/archery/p12_main.jpg",
+        "kb": 281
+      },
+      {
+        "file": "assets/images/archery/p16_main.jpg",
+        "kb": 270
+      },
+      {
+        "file": "assets/images/archery/p11_main.jpg",
+        "kb": 257
+      },
+      {
+        "file": "assets/images/archery/p19_main.jpg",
+        "kb": 249
+      },
+      {
+        "file": "assets/images/archery/p18_main.jpg",
+        "kb": 229
+      },
+      {
+        "file": "assets/images/archery/p04_main.jpg",
+        "kb": 215
       }
     ],
     "css": [
       {
         "file": "assets/css/style.css",
-        "kb": 20
+        "kb": 26
       }
     ],
     "js": [
@@ -93,32 +209,131 @@
       },
       {
         "file": "assets/js/chatbot.js",
-        "kb": 27
+        "kb": 31
       },
       {
         "file": "assets/js/main.js",
-        "kb": 9
+        "kb": 12
       }
     ],
-    "index_html_kb": 12.4,
-    "products_html_kb": 22.5
+    "index_html_kb": 17.3,
+    "products_html_kb": 22.7
   },
   "sitemap": {
     "urls_listed": 30,
-    "pages_on_disk": 32,
+    "pages_on_disk": 131,
     "stale_urls_not_on_disk": [],
     "pages_missing_from_sitemap": [
+      "dist/ru/contact.html",
+      "ru/products/starburst.html",
+      "dist/products/true-feathers-solid-carbon-series.html",
       "404.html",
-      "product-detail.html"
+      "ru/products/m99.html",
+      "dist/products/rubber-feather-solid-carbon-series.html",
+      "dist/products/small-composite.html",
+      "dist/ru/products/like-a-shadow.html",
+      "ru/404.html",
+      "dist/ru/products/one-hit.html",
+      "ru/products/flying-elephant-recurved.html",
+      "docs/agent-roles.html",
+      "dist/product-detail.html",
+      "dist/contact.html",
+      "dist/ru/products/flying-dragon.html",
+      "ru/product-detail.html",
+      "dist/products/s630.html",
+      "dist/products/rubber-feather-hybrid-carbon-series.html",
+      "ru/products/flying-dragon.html",
+      "ru/products/like-wind.html",
+      "ru/products/flying-cow.html",
+      "dist/404.html",
+      "dist/products/s630-2.html",
+      "ru/products/lingyu.html",
+      "ru/products/rubber-feather-hybrid-carbon-series.html",
+      "product-detail.html",
+      "dist/products/like-wind.html",
+      "dist/ru/products/flying-dragon-recurved.html",
+      "ru/index.html",
+      "dist/products/m99.html",
+      "dist/ru/products/starburst.html",
+      "ru/products/s630-2.html",
+      "dist/products/flying-elephant.html",
+      "dist/ru/products/true-feathers-hybrid-carbon-series.html",
+      "dist/index.html",
+      "ru/products/rubber-feather-hybrid-carbon-slim.html",
+      "dist/products/flying-dragon.html",
+      "ru/products/consistent.html",
+      "dist/ru/products/consistent.html",
+      "dist/ru/products/flying-elephant-recurved.html",
+      "ru/products/flying-dragon-recurved.html",
+      "dist/products/rubber-feather-hybrid-carbon-slim.html",
+      "dist/ru/products/rubber-feather-solid-carbon-series.html",
+      "dist/products/m122.html",
+      "ru/products/s630.html",
+      "dist/ru/products/small-tradition.html",
+      "dist/privacy.html",
+      "dist/ru/products/m122.html",
+      "ru/products/m122.html",
+      "dist/products/lingyu.html",
+      "ru/products/flying-elephant.html",
+      "dist/deploy-static/index.html",
+      "ru/products.html",
+      "dist/ru/privacy.html",
+      "ru/products/rubber-feather-solid-carbon-series.html",
+      "dist/products/sucker-kids-series.html",
+      "dist/products/consistent.html",
+      "dist/ru/products/flying-elephant.html",
+      "dist/ru/products/small-composite.html",
+      "ru/products/true-feathers-hybrid-carbon-series.html",
+      "dist/ru/about.html",
+      "dist/ru/products/s630.html",
+      "dist/ru/index.html",
+      "dist/ru/products.html",
+      "dist/ru/products/rubber-feather-hybrid-carbon-series.html",
+      "ru/about.html",
+      "ru/docs/agent-roles.html",
+      "dist/ru/404.html",
+      "ru/products/one-hit.html",
+      "dist/products/zhuofeng.html",
+      "dist/ru/products/blade.html",
+      "ru/products/true-feathers-solid-carbon-series.html",
+      "dist/ru/products/rubber-feather-hybrid-carbon-slim.html",
+      "dist/products.html",
+      "ru/products/blade.html",
+      "dist/ru/products/zhuofeng.html",
+      "ru/products/zhuofeng.html",
+      "dist/ru/product-detail.html",
+      "dist/products/flying-dragon-recurved.html",
+      "ru/products/sucker-kids-series.html",
+      "dist/products/small-tradition.html",
+      "dist/products/true-feathers-hybrid-carbon-series.html",
+      "dist/products/flying-cow.html",
+      "ru/contact.html",
+      "ru/products/like-a-shadow.html",
+      "ru/products/small-composite.html",
+      "ru/products/small-tradition.html",
+      "dist/about.html",
+      "dist/products/blade.html",
+      "dist/ru/products/s630-2.html",
+      "dist/products/like-a-shadow.html",
+      "dist/products/one-hit.html",
+      "dist/ru/products/flying-cow.html",
+      "dist/ru/products/like-wind.html",
+      "dist/ru/products/true-feathers-solid-carbon-series.html",
+      "ru/privacy.html",
+      "dist/ru/products/lingyu.html",
+      "dist/products/starburst.html",
+      "dist/ru/products/sucker-kids-series.html",
+      "dist/ru/products/m99.html",
+      "dist/products/flying-elephant-recurved.html"
     ]
   },
   "summary": {
     "dead_links": 0,
     "broken_images": 0,
     "missing_alt": 0,
-    "large_images_over_300kb": 0,
+    "large_images_over_300kb": 23,
     "stale_sitemap": 0,
-    "missing_from_sitemap": 2,
+    "missing_from_sitemap": 101,
     "healthy": false
   }
 }

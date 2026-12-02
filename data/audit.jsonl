@@ -6,3 +6,4 @@
 {"ts": "2026-12-01T05:58:47.836629+00:00", "event": "review", "detail": {"id": "3ab96ac254b3", "approve": true, "reviewer": "admin"}}
 {"ts": "2026-12-01T05:59:09.167564+00:00", "event": "apply_direct", "detail": {"actor": "admin", "kind": "site", "product_id": null, "field": "description"}}
 {"ts": "2026-12-01T06:42:10.444639+00:00", "event": "lead", "detail": {"why": null, "score": null, "status": "pending"}}
+{"ts": "2026-12-02T07:35:28.977338+00:00", "event": "lead", "detail": {"why": "formal-terms", "score": null, "status": "PUSH_TO_SALES"}}

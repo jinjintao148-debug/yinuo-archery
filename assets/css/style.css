@@ -209,8 +209,8 @@ a { color: inherit; }
   border-bottom: 1px solid var(--line);
 }
 .product-thumb img {
-  width: 100%; height: 100%; object-fit: contain;  /* zh: zh, zh */
-  padding: 14px; transition: transform .45s ease;
+  width: 100%; height: 100%; object-fit: contain;
+  padding: 8px; transition: transform .45s ease;
 }
 .product-card:hover .product-thumb img { transform: scale(1.045); }
 .product-thumb .zoom-hint {
@@ -262,6 +262,58 @@ a { color: inherit; }
 .breadcrumbs { font-size: 13.5px; color: var(--muted); margin-bottom: 28px; }
 .breadcrumbs a { color: var(--muted); text-decoration: none; }
 .breadcrumbs a:hover { color: var(--accent); }
+
+/* Breadcrumb nav (dynamic, injected by main.js) */
+.breadcrumb {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border, #e5e5e5);
+  background: var(--bg-alt, #f8f8f8);
+}
+.breadcrumb ol {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  font-size: 13.5px;
+}
+.breadcrumb li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted, #666);
+}
+.breadcrumb li + li::before {
+  content: "/";
+  color: var(--muted, #999);
+  margin-right: 2px;
+}
+.breadcrumb a {
+  color: var(--muted, #666);
+  text-decoration: none;
+  transition: color .2s;
+}
+.breadcrumb a:hover {
+  color: var(--accent, #c0392b);
+}
+.breadcrumb li[aria-current="page"] {
+  color: var(--foreground, #222);
+  font-weight: 500;
+}
+@media (max-width: 768px) {
+  .breadcrumb ol {
+    font-size: 12.5px;
+    gap: 4px;
+    padding: 0 16px;
+  }
+  .breadcrumb {
+    padding: 10px 0;
+  }
+}
 .detail-layout { display: grid; grid-template-columns: 1.1fr .9fr; gap: 52px; align-items: start; }
 .detail-media { position: sticky; top: 92px; }
 .detail-thumb {
@@ -269,7 +321,7 @@ a { color: inherit; }
   overflow: hidden; aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center;
   box-shadow: var(--shadow); cursor: zoom-in;
 }
-.detail-thumb img { width: 100%; height: 100%; object-fit: contain; padding: 18px; }
+.detail-thumb img { width: 100%; height: 100%; object-fit: contain; padding: 10px; }
 .media-thumbs { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
 .media-thumbs img {
   width: 76px; height: 58px; object-fit: contain; background: #fff;

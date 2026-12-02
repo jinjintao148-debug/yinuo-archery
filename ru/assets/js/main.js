@@ -209,6 +209,128 @@
     });
   }
 
+  /* ---------- Language switcher (EN <-> RU) ---------- */
+  (function () {
+    var sw = document.getElementById("langSwitch");
+    if (!sw) return;
+    sw.addEventListener("click", function (e) {
+      var btn = e.target.closest(".lang-btn");
+      if (!btn || btn.classList.contains("active")) return;
+      var target = btn.getAttribute("data-target-lang");
+      var path = window.location.pathname;
+      var next;
+      if (target === "ru") {
+        // 已经在俄语 → 不动
+        if (path === "/ru" || path.indexOf("/ru/") === 0 || path === "/ru" + path) return;
+        // 首页特殊处理: / → /ru/
+        if (path === "/" || path === "") {
+          next = "/ru/";
+        } else {
+          next = "/ru" + path;
+        }
+      } else {
+        // 目标语言是英语: 去掉 /ru 前缀
+        // 修复: 用 startsWith("/ru") 而不是 indexOf("/ru/") === 0
+        // 因为 /ru/products.html 的 indexOf("/ru/") 返回 -1 (不是0), 导致 replace 不执行
+        if (path === "/ru" || path === "/ru/") {
+          next = "/";
+        } else if (path.indexOf("/ru/") === 0) {
+          next = path.substring(4); // 去掉 "/ru" 前缀, 保留后面的 /
+        } else if (path.indexOf("/ru") === 0 && path.length > 3) {
+          // /ru/xxx.html 形式 (如 /ru/products.html)
+          // 检查 /ru 后面紧跟的是 / 还是字母(即 /ru/products.html 这种情况不存在, 因为目录是 /ru/products/)
+          // 实际上 /ru/products.html 中 /ru 后面是 /, 所以 indexOf("/ru/") 应该 === 0
+          // 但为了安全, 也处理 /ru 直接跟字母的情况
+          var afterRu = path.substring(3);
+          if (afterRu.charAt(0) === "/") {
+            next = afterRu;
+          } else {
+            // /ru 后面直接跟字母, 不是有效的俄语路径, 保持原样
+            next = path;
+          }
+        } else {
+          next = path;
+        }
+      }
+      window.location.href = next;
+    });
+  })();
+
+  /* ---------- Breadcrumb navigation ---------- */
+  (function () {
+    var path = window.location.pathname;
+    var isRu = path.indexOf("/ru") === 0;
+    var lang = isRu ? "ru" : "en";
+
+    // 确定当前页面类型
+    var crumbs = [];
+    var basePath = isRu ? "/ru" : "";
+
+    // 首页
+    if (path === "/" || path === "/ru/" || path === "/ru/index.html" || path === "/index.html") {
+      // 首页不需要面包屑
+      return;
+    }
+
+    // 产品列表页
+    if (path === basePath + "/products.html" || path === basePath + "/products/") {
+      crumbs.push({ label: lang === "ru" ? "Главная" : "Home", href: basePath + "/" });
+      crumbs.push({ label: lang === "ru" ? "Продукция" : "Products", href: null });
+    }
+    // 产品详情页
+    else if (path.indexOf(basePath + "/products/") === 0) {
+      var slug = path.split("/products/")[1].replace(".html", "");
+      var productName = decodeURIComponent(slug).replace(/-/g, " ").replace(/\b\w/g, function(c){ return c.toUpperCase(); });
+      crumbs.push({ label: lang === "ru" ? "Главная" : "Home", href: basePath + "/" });
+      crumbs.push({ label: lang === "ru" ? "Продукция" : "Products", href: basePath + "/products.html" });
+      crumbs.push({ label: productName, href: null });
+    }
+    // 关于页
+    else if (path === basePath + "/about.html" || path === basePath + "/about") {
+      crumbs.push({ label: lang === "ru" ? "Главная" : "Home", href: basePath + "/" });
+      crumbs.push({ label: lang === "ru" ? "О нас" : "About", href: null });
+    }
+    // 联系页
+    else if (path === basePath + "/contact.html" || path === basePath + "/contact") {
+      crumbs.push({ label: lang === "ru" ? "Главная" : "Home", href: basePath + "/" });
+      crumbs.push({ label: lang === "ru" ? "Контакты" : "Contact", href: null });
+    }
+    else {
+      return; // 未知页面不显示面包屑
+    }
+
+    // 构建 DOM
+    var nav = document.createElement("nav");
+    nav.className = "breadcrumb";
+    nav.setAttribute("aria-label", "Breadcrumb");
+    var ul = document.createElement("ol");
+
+    crumbs.forEach(function (crumb, i) {
+      var li = document.createElement("li");
+      if (crumb.href) {
+        var a = document.createElement("a");
+        a.href = crumb.href;
+        a.textContent = crumb.label;
+        li.appendChild(a);
+      } else {
+        li.textContent = crumb.label;
+        li.setAttribute("aria-current", "page");
+      }
+      ul.appendChild(li);
+    });
+
+    nav.appendChild(ul);
+
+    // 插入到 header 后面 (main 前面)
+    var main = document.querySelector("main");
+    var header = document.querySelector("header");
+    if (main) {
+      main.parentNode.insertBefore(nav, main);
+    } else if (header) {
+      header.parentNode.insertBefore(nav, header.nextSibling);
+    }
+  })();
+
   /* ---------- 滚动显现 + 数字滚动 + 产品卡 tilt ---------- */
   function initMotion() {
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;

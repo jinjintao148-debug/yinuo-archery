@@ -76,15 +76,27 @@
       if (e.key === "Escape") closeLb();
     });
     // 商品图/详情主图: 不再点击放大 (移除放大功能, 避免误触)
-    // (旧: .product-thumb img, .detail-thumb img → openLb)
-    // 切换缩略图时: 只切换主图, 不再打开 lightbox
+    // 点细节缩略图 → 切换主图显示对应细节 (不放大, 不弹层)
+    var detailThumb = document.querySelector(".detail-thumb img");
+    var mainSrc = detailThumb ? detailThumb.src : "";
     document.querySelectorAll(".media-thumbs img").forEach(function (chip) {
       chip.addEventListener("click", function () {
         document.querySelectorAll(".media-thumbs img").forEach(function (c) {
           c.classList.remove("active");
         });
         chip.classList.add("active");
-        // 主图保持不变(始终显示完整弓+长度标注), 只切换缩略图高亮
+        // 切换主图: 点第 1 张细节图 → 主图显示该细节; 再点一次 → 恢复完整弓
+        if (detailThumb) {
+          if (detailThumb.dataset.orig === "1") {
+            // 已切换 → 恢复完整弓
+            detailThumb.src = mainSrc;
+            detailThumb.dataset.orig = "";
+          } else {
+            // 切换 → 显示细节
+            detailThumb.src = chip.src;
+            detailThumb.dataset.orig = "1";
+          }
+        }
       });
     });
   }

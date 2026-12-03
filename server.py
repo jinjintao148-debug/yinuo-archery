@@ -230,6 +230,7 @@ class Handler(SimpleHTTPRequestHandler):
     def do_GET(self):
         path = self.path.split("?")[0].rstrip("/")
         if path == "/admin":
+            # 后台: 自己生成, 保持原样(no-store), 不走静态缓存逻辑
             self._send(200, render_admin(), "text/html; charset=utf-8")
         elif path == "/api/review":
             self._json({"ok": True, "pending": load_json(PENDING, [])})
@@ -267,7 +268,9 @@ class Handler(SimpleHTTPRequestHandler):
             # serve static; fall back to 404.html for missing files
             fpath = os.path.join(BASE, path.lstrip("/"))
             is_dir = os.path.isdir(fpath)
-            exists = os.path.exists(fpath) or (is_dir and os.path.exists(os.path.join(fpath, "index.html")))
+            if is_dir:
+                fpath = os.path.join(fpath, "index.html")
+            exists = os.path.exists(fpath)
             if not exists:
                 nf = os.path.join(BASE, "404.html")
                 if os.path.exists(nf):
@@ -276,7 +279,44 @@ class Handler(SimpleHTTPRequestHandler):
                 else:
                     self._send(404, b"<h1>404 Not Found</h1>", "text/html; charset=utf-8")
             else:
-                return super().do_GET()
+                self._serve_static(fpath)
+
+    def _serve_static(self, fpath):
+        """Serve a static file with proper cache headers.
+        - HTML: Cache-Control: no-cache (revalidate every visit via ETag)
+        - Images: 30 days immutable (never change unless filename changes)
+        - JS/CSS: 7 days + ETag revalidation
+        """
+        try:
+            st = os.stat(fpath)
+            mtime = int(st.st_mtime)
+            size = st.st_size
+            etag = '"%x-%x"' % (size, mtime)
+            if fpath.lower().endswith(".html") or fpath.lower().endswith("/") or fpath.lower().endswith((".js", ".css")):
+                cc = "no-cache, must-revalidate"
+            elif fpath.lower().endswith((".jpg", ".jpeg", ".png", ".webp", ".gif", ".ico")):
+                cc = "public, max-age=2592000"
+            else:
+                cc = "public, max-age=604800, must-revalidate"
+            # 304 Not Modified 支持: 浏览器带旧 ETag 来, 文件没变就只回 304 头
+            ifetag = self.headers.get("If-None-Match")
+            if ifetag and ifetag == etag:
+                self.send_response(304)
+                self.send_header("ETag", etag)
+                self.send_header("Cache-Control", cc)
+                self.end_headers()
+                return
+            self.send_response(200)
+            ctype = self.guess_type(fpath)
+            self.send_header("Content-Type", ctype)
+            self.send_header("Content-Length", str(size))
+            self.send_header("ETag", etag)
+            self.send_header("Cache-Control", cc)
+            self.end_headers()
+            with open(fpath, "rb") as f:
+                self.wfile.write(f.read())
+        except Exception as e:
+            self._send(500, "server error: %s" % e)
 
 
 def render_admin():

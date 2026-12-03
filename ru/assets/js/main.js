@@ -256,79 +256,76 @@
     });
   })();
 
-  /* ---------- Breadcrumb navigation ---------- */
+  /* ---------- Scroll position memory ----------
+     记住用户离开页面时的滚动位置, 点浏览器"返回"时自动跳回原位置,
+     不用从顶部重新滚下来。 */
+  (function () {
+    try {
+      var key = "scroll:" + window.location.pathname + window.location.search;
+      // 页面卸载前保存
+      window.addEventListener("beforeunload", function () {
+        sessionStorage.setItem(key, String(window.scrollY));
+      });
+      // 前进/后退时恢复 (bfcache 激活时)
+      window.addEventListener("pageshow", function (e) {
+        if (e.persisted) {
+          var y = parseInt(sessionStorage.getItem(key) || "0", 10);
+          if (y > 0) window.scrollTo(0, y);
+        }
+      });
+      // 兜底: 普通刷新/返回时也恢复
+      window.addEventListener("load", function () {
+        var y = parseInt(sessionStorage.getItem(key) || "0", 10);
+        if (y > 0 && !window.performance || (window.performance && !performance.getEntriesByType("navigation")[0].type)) {
+          // 仅在非首次加载时恢复
+          setTimeout(function () { window.scrollTo(0, y); }, 50);
+          sessionStorage.removeItem(key);
+        }
+      });
+    } catch (e) { /* sessionStorage 不可用时静默失败 */ }
+  })();
+
+  /* ---------- Big "Back" button on sub-pages ----------
+     所有非首页页面顶部显示大号返回按钮, 比面包屑更显眼, 点击回上一页。 */
   (function () {
     var path = window.location.pathname;
+    // 只在产品详情页显示 (列表页顶部已有导航条, 不需要重复)
+    // 注意: 英文版路径 /products/xxx.html, 俄语版 /ru/products/xxx.html, 都要匹配
+    if (path === "/" || path === "/index.html" || path === "/ru/" || path === "/ru/index.html") return;
+    if (path.indexOf("/products/") < 0) return;
+
     var isRu = path.indexOf("/ru") === 0;
-    var lang = isRu ? "ru" : "en";
+    var backLabel = isRu ? "Назад" : "Back";
+    var base = isRu ? "/ru" : "";
 
-    // 确定当前页面类型
-    var crumbs = [];
-    var basePath = isRu ? "/ru" : "";
-
-    // 首页
-    if (path === "/" || path === "/ru/" || path === "/ru/index.html" || path === "/index.html") {
-      // 首页不需要面包屑
-      return;
-    }
-
-    // 产品列表页
-    if (path === basePath + "/products.html" || path === basePath + "/products/") {
-      crumbs.push({ label: lang === "ru" ? "Главная" : "Home", href: basePath + "/" });
-      crumbs.push({ label: lang === "ru" ? "Продукция" : "Products", href: null });
-    }
-    // 产品详情页
-    else if (path.indexOf(basePath + "/products/") === 0) {
-      var slug = path.split("/products/")[1].replace(".html", "");
-      var productName = decodeURIComponent(slug).replace(/-/g, " ").replace(/\b\w/g, function(c){ return c.toUpperCase(); });
-      crumbs.push({ label: lang === "ru" ? "Главная" : "Home", href: basePath + "/" });
-      crumbs.push({ label: lang === "ru" ? "Продукция" : "Products", href: basePath + "/products.html" });
-      crumbs.push({ label: productName, href: null });
-    }
-    // 关于页
-    else if (path === basePath + "/about.html" || path === basePath + "/about") {
-      crumbs.push({ label: lang === "ru" ? "Главная" : "Home", href: basePath + "/" });
-      crumbs.push({ label: lang === "ru" ? "О нас" : "About", href: null });
-    }
-    // 联系页
-    else if (path === basePath + "/contact.html" || path === basePath + "/contact") {
-      crumbs.push({ label: lang === "ru" ? "Главная" : "Home", href: basePath + "/" });
-      crumbs.push({ label: lang === "ru" ? "Контакты" : "Contact", href: null });
-    }
-    else {
-      return; // 未知页面不显示面包屑
-    }
-
-    // 构建 DOM
-    var nav = document.createElement("nav");
-    nav.className = "breadcrumb";
-    nav.setAttribute("aria-label", "Breadcrumb");
-    var ul = document.createElement("ol");
-
-    crumbs.forEach(function (crumb, i) {
-      var li = document.createElement("li");
-      if (crumb.href) {
-        var a = document.createElement("a");
-        a.href = crumb.href;
-        a.textContent = crumb.label;
-        li.appendChild(a);
-      } else {
-        li.textContent = crumb.label;
-        li.setAttribute("aria-current", "page");
+    // 确定返回目标: 优先 history 上一页, 否则按页面类型回列表/首页
+    function backTarget() {
+      if (window.history.length > 1) return window.history.back;
+      // 产品详情页 → 产品列表
+      if (path.indexOf("/products/") === base.length && path.indexOf(base + "/products/") === 0) {
+        return base + "/products.html";
       }
-      ul.appendChild(li);
-    });
-
-    nav.appendChild(ul);
-
-    // 插入到 header 后面 (main 前面)
-    var main = document.querySelector("main");
-    var header = document.querySelector("header");
-    if (main) {
-      main.parentNode.insertBefore(nav, main);
-    } else if (header) {
-      header.parentNode.insertBefore(nav, header.nextSibling);
+      return base + "/";
     }
+
+    var bar = document.createElement("div");
+    bar.className = "back-bar";
+    var btn = document.createElement("button");
+    btn.className = "back-btn";
+    btn.innerHTML =
+      '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="M12 19l-7-7 7-7"></path></svg>' +
+      '<span>' + backLabel + '</span>';
+    btn.addEventListener("click", function () {
+      if (window.history.length > 1) {
+        window.history.back();
+      } else {
+        window.location.href = backTarget() === window.history.back ? base + "/" : (typeof backTarget() === "string" ? backTarget() : base + "/");
+      }
+    });
+    bar.appendChild(btn);
+
+    var main = document.querySelector("main");
+    if (main) main.parentNode.insertBefore(bar, main);
   })();
 
   /* ---------- 滚动显现 + 数字滚动 + 产品卡 tilt ---------- */

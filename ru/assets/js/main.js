@@ -75,12 +75,9 @@
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") closeLb();
     });
-    // (zh) zh & zh
-    document.querySelectorAll(".product-thumb img, .detail-thumb img").forEach(function (img) {
-      img.style.cursor = "zoom-in";
-      img.addEventListener("click", function () { openLb(img.currentSrc || img.src); });
-    });
-    // (zh) zh: zh + zh
+    // 商品图/详情主图: 不再点击放大 (移除放大功能, 避免误触)
+    // (旧: .product-thumb img, .detail-thumb img → openLb)
+    // 切换缩略图时: 只切换主图, 不再打开 lightbox
     document.querySelectorAll(".media-thumbs img").forEach(function (chip) {
       chip.addEventListener("click", function () {
         document.querySelectorAll(".media-thumbs img").forEach(function (c) {
@@ -89,7 +86,6 @@
         chip.classList.add("active");
         var main = document.querySelector(".detail-thumb img");
         if (main) main.src = chip.src;
-        openLb(chip.src);
       });
     });
   }

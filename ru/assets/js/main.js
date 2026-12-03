@@ -84,8 +84,7 @@
           c.classList.remove("active");
         });
         chip.classList.add("active");
-        var main = document.querySelector(".detail-thumb img");
-        if (main) main.src = chip.src;
+        // 主图保持不变(始终显示完整弓+长度标注), 只切换缩略图高亮
       });
     });
   }

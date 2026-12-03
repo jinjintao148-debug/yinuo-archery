@@ -325,12 +325,12 @@ a { color: inherit; }
 .detail-thumb {
   background: #fff; border: 1px solid var(--line); border-radius: var(--rad);
   overflow: hidden; aspect-ratio: 1/1; display: flex; align-items: center; justify-content: center;
-  box-shadow: var(--shadow-lift, var(--shadow)); cursor: zoom-in;
+  box-shadow: var(--shadow-lift, var(--shadow)); cursor: default;
 }
 .detail-thumb img { width: 100%; height: 100%; object-fit: contain; padding: 4px; }
 .media-thumbs { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
 .media-thumbs img {
-  width: 76px; height: 58px; object-fit: contain; background: #fff;
+  width: 120px; height: 90px; object-fit: contain; background: #fff;
   border: 1.5px solid var(--line); border-radius: 8px; cursor: pointer; padding: 5px;
   transition: border-color .2s, transform .2s;
 }

@@ -10,7 +10,7 @@
 
   var ASSET = /\/products\/[^/]*\.html$/.test(location.pathname) ? "../assets/" : "assets/";
   var SITE = "https://yinuoarchery.com";
-  var DEFAULT_IMG = SITE + "/assets/images/archery/hero_factory.jpg?v=1796272839";
+  var DEFAULT_IMG = SITE + "/assets/images/archery/hero_factory.jpg?v=1796273468";
 
   function loadConfig(cb) {
     try {

@@ -1,33 +1,67 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://yinuo-archery-production.up.railway.app/</loc><priority>1.0</priority><changefreq>daily</changefreq></url>
-<url><loc>https://yinuo-archery-production.up.railway.app/products.html</loc><priority>0.9</priority><changefreq>weekly</changefreq></url>
-<url><loc>https://yinuo-archery-production.up.railway.app/about.html</loc><priority>0.7</priority><changefreq>monthly</changefreq></url>
-<url><loc>https://yinuo-archery-production.up.railway.app/contact.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
-<url><loc>https://yinuo-archery-production.up.railway.app/privacy.html</loc><priority>0.3</priority><changefreq>yearly</changefreq></url>
-<url><loc>https://yinuo-archery-production.up.railway.app/products/blade.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
-<url><loc>https://yinuo-archery-production.up.railway.app/products/consistent.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
-<url><loc>https://yinuo-archery-production.up.railway.app/products/flying-cow.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
-<url><loc>https://yinuo-archery-production.up.railway.app/products/flying-dragon-recurved.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
-<url><loc>https://yinuo-archery-production.up.railway.app/products/flying-dragon.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
-<url><loc>https://yinuo-archery-production.up.railway.app/products/flying-elephant-recurved.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
-<url><loc>https://yinuo-archery-production.up.railway.app/products/flying-elephant.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
-<url><loc>https://yinuo-archery-production.up.railway.app/products/like-a-shadow.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
-<url><loc>https://yinuo-archery-production.up.railway.app/products/like-wind.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
-<url><loc>https://yinuo-archery-production.up.railway.app/products/lingyu.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
-<url><loc>https://yinuo-archery-production.up.railway.app/products/m122.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
-<url><loc>https://yinuo-archery-production.up.railway.app/products/m99.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
-<url><loc>https://yinuo-archery-production.up.railway.app/products/one-hit.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
-<url><loc>https://yinuo-archery-production.up.railway.app/products/rubber-feather-hybrid-carbon-series.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
-<url><loc>https://yinuo-archery-production.up.railway.app/products/rubber-feather-hybrid-carbon-slim.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
-<url><loc>https://yinuo-archery-production.up.railway.app/products/rubber-feather-solid-carbon-series.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
-<url><loc>https://yinuo-archery-production.up.railway.app/products/s630-2.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
-<url><loc>https://yinuo-archery-production.up.railway.app/products/s630.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
-<url><loc>https://yinuo-archery-production.up.railway.app/products/small-composite.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
-<url><loc>https://yinuo-archery-production.up.railway.app/products/small-tradition.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
-<url><loc>https://yinuo-archery-production.up.railway.app/products/starburst.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
-<url><loc>https://yinuo-archery-production.up.railway.app/products/sucker-kids-series.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
-<url><loc>https://yinuo-archery-production.up.railway.app/products/true-feathers-hybrid-carbon-series.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
-<url><loc>https://yinuo-archery-production.up.railway.app/products/true-feathers-solid-carbon-series.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
-<url><loc>https://yinuo-archery-production.up.railway.app/products/zhuofeng.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/index.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/ru/index.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/about.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/contact.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/docs/agent-roles.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/privacy.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/product-detail.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/products.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/products/blade.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/products/consistent.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/products/flying-cow.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/products/flying-dragon-recurved.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/products/flying-dragon.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/products/flying-elephant-recurved.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/products/flying-elephant.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/products/like-a-shadow.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/products/like-wind.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/products/lingyu.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/products/m122.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/products/m99.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/products/one-hit.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/products/rubber-feather-hybrid-carbon-series.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/products/rubber-feather-hybrid-carbon-slim.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/products/rubber-feather-solid-carbon-series.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/products/s630-2.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/products/s630.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/products/small-composite.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/products/small-tradition.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/products/starburst.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/products/sucker-kids-series.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/products/true-feathers-hybrid-carbon-series.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/products/true-feathers-solid-carbon-series.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/products/zhuofeng.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/ru/about.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/ru/contact.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/ru/docs/agent-roles.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/ru/privacy.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/ru/product-detail.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/ru/products.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/ru/products/blade.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/ru/products/consistent.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/ru/products/flying-cow.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/ru/products/flying-dragon-recurved.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/ru/products/flying-dragon.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/ru/products/flying-elephant-recurved.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/ru/products/flying-elephant.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/ru/products/like-a-shadow.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/ru/products/like-wind.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/ru/products/lingyu.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/ru/products/m122.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/ru/products/m99.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/ru/products/one-hit.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/ru/products/rubber-feather-hybrid-carbon-series.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/ru/products/rubber-feather-hybrid-carbon-slim.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/ru/products/rubber-feather-solid-carbon-series.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/ru/products/s630-2.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/ru/products/s630.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/ru/products/small-composite.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/ru/products/small-tradition.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/ru/products/starburst.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/ru/products/sucker-kids-series.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/ru/products/true-feathers-hybrid-carbon-series.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/ru/products/true-feathers-solid-carbon-series.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/ru/products/zhuofeng.html</loc></url>
 </urlset>

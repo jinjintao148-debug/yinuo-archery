@@ -6,3 +6,4 @@ dist/
 .netlify
 deploy-static/
 *.zip
+assets/images/archery/_dbg/

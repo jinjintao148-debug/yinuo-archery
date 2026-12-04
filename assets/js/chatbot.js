@@ -410,7 +410,7 @@
 
   /* ---------------- build widget ---------------- */
   function build() {
-    var floatBtn = el("button", "yn-fab", "<span class='yn-fab-ico'>&#128172;</span>");
+    var floatBtn = el("button", "yn-fab", "<svg viewBox='0 0 24 24' width='30' height='30' fill='none' stroke='#fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-label='customer service'><path d='M4 14v-3a8 8 0 0 1 16 0v3'/><path d='M4 14a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2z'/><path d='M20 14a2 2 0 0 0-2-2h-1a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2z'/><path d='M20 17v1a3 3 0 0 1-3 3h-4'/></svg>");
     floatBtn.setAttribute("aria-label", "Chat with Yinuo Archery");
     floatBtn.addEventListener("click", function () { toggle(); });
 

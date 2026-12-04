@@ -1,7 +1,7 @@
 {
   "whatsapp": "8613800000000",
   "email": "sales@yinuoarchery.com",
-  "crmWebhook": "http://127.0.0.1:8000/lead",
+  "crmWebhook": "https://yinuo-archery-production.up.railway.app/lead",
   "highIntentScore": 70,
   "ga4Id": "",
   "gtmId": "",

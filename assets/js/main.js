@@ -242,7 +242,7 @@
         if (path === "/ru" || path === "/ru/") {
           next = "/";
         } else if (path.indexOf("/ru/") === 0) {
-          next = path.substring(4); // 去掉 "/ru" 前缀, 保留后面的 /
+          next = path.substring(3); // 去掉 "ru" 前缀, 保留开头的 "/" → /products.html
         } else if (path.indexOf("/ru") === 0 && path.length > 3) {
           // /ru/xxx.html 形式 (如 /ru/products.html)
           // 检查 /ru 后面紧跟的是 / 还是字母(即 /ru/products.html 这种情况不存在, 因为目录是 /ru/products/)

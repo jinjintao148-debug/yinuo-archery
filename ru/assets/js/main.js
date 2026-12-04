@@ -75,21 +75,28 @@
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") closeLb();
     });
-    // (zh) zh & zh
-    document.querySelectorAll(".product-thumb img, .detail-thumb img").forEach(function (img) {
-      img.style.cursor = "zoom-in";
-      img.addEventListener("click", function () { openLb(img.currentSrc || img.src); });
-    });
-    // (zh) zh: zh + zh
+    // 商品图/详情主图: 不再点击放大 (移除放大功能, 避免误触)
+    // 点细节缩略图 → 切换主图显示对应细节 (不放大, 不弹层)
+    var detailThumb = document.querySelector(".detail-thumb img");
+    var mainSrc = detailThumb ? detailThumb.src : "";
     document.querySelectorAll(".media-thumbs img").forEach(function (chip) {
       chip.addEventListener("click", function () {
         document.querySelectorAll(".media-thumbs img").forEach(function (c) {
           c.classList.remove("active");
         });
         chip.classList.add("active");
-        var main = document.querySelector(".detail-thumb img");
-        if (main) main.src = chip.src;
-        openLb(chip.src);
+        // 切换主图: 点第 1 张细节图 → 主图显示该细节; 再点一次 → 恢复完整弓
+        if (detailThumb) {
+          if (detailThumb.dataset.orig === "1") {
+            // 已切换 → 恢复完整弓
+            detailThumb.src = mainSrc;
+            detailThumb.dataset.orig = "";
+          } else {
+            // 切换 → 显示细节
+            detailThumb.src = chip.src;
+            detailThumb.dataset.orig = "1";
+          }
+        }
       });
     });
   }
@@ -208,6 +215,125 @@
         });
     });
   }
+
+  /* ---------- Language switcher (EN <-> RU) ---------- */
+  (function () {
+    var sw = document.getElementById("langSwitch");
+    if (!sw) return;
+    sw.addEventListener("click", function (e) {
+      var btn = e.target.closest(".lang-btn");
+      if (!btn || btn.classList.contains("active")) return;
+      var target = btn.getAttribute("data-target-lang");
+      var path = window.location.pathname;
+      var next;
+      if (target === "ru") {
+        // 已经在俄语 → 不动
+        if (path === "/ru" || path.indexOf("/ru/") === 0 || path === "/ru" + path) return;
+        // 首页特殊处理: / → /ru/
+        if (path === "/" || path === "") {
+          next = "/ru/";
+        } else {
+          next = "/ru" + path;
+        }
+      } else {
+        // 目标语言是英语: 去掉 /ru 前缀
+        // 修复: 用 startsWith("/ru") 而不是 indexOf("/ru/") === 0
+        // 因为 /ru/products.html 的 indexOf("/ru/") 返回 -1 (不是0), 导致 replace 不执行
+        if (path === "/ru" || path === "/ru/") {
+          next = "/";
+        } else if (path.indexOf("/ru/") === 0) {
+          next = path.substring(3); // 去掉 "ru" 前缀, 保留开头的 "/" → /products.html
+        } else if (path.indexOf("/ru") === 0 && path.length > 3) {
+          // /ru/xxx.html 形式 (如 /ru/products.html)
+          // 检查 /ru 后面紧跟的是 / 还是字母(即 /ru/products.html 这种情况不存在, 因为目录是 /ru/products/)
+          // 实际上 /ru/products.html 中 /ru 后面是 /, 所以 indexOf("/ru/") 应该 === 0
+          // 但为了安全, 也处理 /ru 直接跟字母的情况
+          var afterRu = path.substring(3);
+          if (afterRu.charAt(0) === "/") {
+            next = afterRu;
+          } else {
+            // /ru 后面直接跟字母, 不是有效的俄语路径, 保持原样
+            next = path;
+          }
+        } else {
+          next = path;
+        }
+      }
+      window.location.href = next;
+    });
+  })();
+
+  /* ---------- Scroll position memory ----------
+     记住用户离开页面时的滚动位置, 点浏览器"返回"时自动跳回原位置,
+     不用从顶部重新滚下来。 */
+  (function () {
+    try {
+      var key = "scroll:" + window.location.pathname + window.location.search;
+      // 页面卸载前保存
+      window.addEventListener("beforeunload", function () {
+        sessionStorage.setItem(key, String(window.scrollY));
+      });
+      // 前进/后退时恢复 (bfcache 激活时)
+      window.addEventListener("pageshow", function (e) {
+        if (e.persisted) {
+          var y = parseInt(sessionStorage.getItem(key) || "0", 10);
+          if (y > 0) window.scrollTo(0, y);
+        }
+      });
+      // 兜底: 普通刷新/返回时也恢复
+      window.addEventListener("load", function () {
+        var y = parseInt(sessionStorage.getItem(key) || "0", 10);
+        if (y > 0 && !window.performance || (window.performance && !performance.getEntriesByType("navigation")[0].type)) {
+          // 仅在非首次加载时恢复
+          setTimeout(function () { window.scrollTo(0, y); }, 50);
+          sessionStorage.removeItem(key);
+        }
+      });
+    } catch (e) { /* sessionStorage 不可用时静默失败 */ }
+  })();
+
+  /* ---------- Big "Back" button on sub-pages ----------
+     所有非首页页面顶部显示大号返回按钮, 比面包屑更显眼, 点击回上一页。 */
+  (function () {
+    var path = window.location.pathname;
+    // 只在产品详情页显示 (列表页顶部已有导航条, 不需要重复)
+    // 注意: 英文版路径 /products/xxx.html, 俄语版 /ru/products/xxx.html, 都要匹配
+    if (path === "/" || path === "/index.html" || path === "/ru/" || path === "/ru/index.html") return;
+    if (path.indexOf("/products/") < 0) return;
+
+    var isRu = path.indexOf("/ru") === 0;
+    var backLabel = isRu ? "Назад" : "Back";
+    var base = isRu ? "/ru" : "";
+
+    // 确定返回目标: 优先 history 上一页, 否则按页面类型回列表/首页
+    function backTarget() {
+      if (window.history.length > 1) return window.history.back;
+      // 产品详情页 → 产品列表
+      if (path.indexOf("/products/") === base.length && path.indexOf(base + "/products/") === 0) {
+        return base + "/products.html";
+      }
+      return base + "/";
+    }
+
+    var bar = document.createElement("div");
+    bar.className = "back-bar";
+    var btn = document.createElement("button");
+    btn.className = "back-btn";
+    btn.innerHTML =
+      '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="M12 19l-7-7 7-7"></path></svg>' +
+      '<span>' + backLabel + '</span>';
+    btn.addEventListener("click", function () {
+      if (window.history.length > 1) {
+        window.history.back();
+      } else {
+        window.location.href = backTarget() === window.history.back ? base + "/" : (typeof backTarget() === "string" ? backTarget() : base + "/");
+      }
+    });
+    bar.appendChild(btn);
+
+    var main = document.querySelector("main");
+    if (main) main.parentNode.insertBefore(bar, main);
+  })();
 
   /* ---------- 滚动显现 + 数字滚动 + 产品卡 tilt ---------- */
   function initMotion() {

@@ -271,6 +271,15 @@ class Handler(SimpleHTTPRequestHandler):
             if is_dir:
                 fpath = os.path.join(fpath, "index.html")
             exists = os.path.exists(fpath)
+            if not exists and path.split("/")[-1] == "analytics.js":
+                # deep pages reference assets/js/analytics.js relative to /products/
+                for cand in (
+                    os.path.join(BASE, "assets", "js", "analytics.js"),
+                    os.path.join(BASE, "assets", "analytics.js"),
+                ):
+                    if os.path.exists(cand):
+                        fpath = cand
+                        break
             if not exists:
                 nf = os.path.join(BASE, "404.html")
                 if os.path.exists(nf):

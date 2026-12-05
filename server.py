@@ -279,6 +279,7 @@ class Handler(SimpleHTTPRequestHandler):
                 ):
                     if os.path.exists(cand):
                         fpath = cand
+                        exists = True
                         break
             if not exists:
                 nf = os.path.join(BASE, "404.html")

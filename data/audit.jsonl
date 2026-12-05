@@ -7,3 +7,9 @@
 {"ts": "2026-12-01T05:59:09.167564+00:00", "event": "apply_direct", "detail": {"actor": "admin", "kind": "site", "product_id": null, "field": "description"}}
 {"ts": "2026-12-01T06:42:10.444639+00:00", "event": "lead", "detail": {"why": null, "score": null, "status": "pending"}}
 {"ts": "2026-12-02T07:35:28.977338+00:00", "event": "lead", "detail": {"why": "formal-terms", "score": null, "status": "PUSH_TO_SALES"}}
+{"ts": "2026-12-05T05:32:29.137892+00:00", "event": "lead", "detail": {"why": null, "score": null, "status": null}}
+{"ts": "2026-12-05T06:50:11.183184+00:00", "event": "lead", "detail": {"why": null, "score": null, "status": null}}
+{"ts": "2026-12-05T08:06:40.746540+00:00", "event": "lead", "detail": {"why": null, "score": null, "status": null}}
+{"ts": "2026-12-05T08:09:15.096619+00:00", "event": "lead", "detail": {"why": null, "score": null, "status": null}}
+{"ts": "2026-12-05T08:20:35.739934+00:00", "event": "lead", "detail": {"why": null, "score": null, "status": null}}
+{"ts": "2026-12-05T08:25:40.058447+00:00", "event": "lead", "detail": {"why": null, "score": null, "status": null}}

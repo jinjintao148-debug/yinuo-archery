@@ -1,0 +1,4 @@
+{"url": "/", "status": 200, "ttfb_s": 6.42, "total_s": 7.566, "bytes": 19704, "checked_at": "2026-12-07T12:04:21"}
+{"url": "/products.html", "status": 200, "ttfb_s": 3.908, "total_s": 4.559, "bytes": 22669, "checked_at": "2026-12-07T12:04:21"}
+{"url": "/products/blade.html", "status": 200, "ttfb_s": 1.841, "total_s": 2.182, "bytes": 9457, "checked_at": "2026-12-07T12:04:21"}
+{"url": "/about.html", "status": 200, "ttfb_s": 3.934, "total_s": 3.935, "bytes": 9525, "checked_at": "2026-12-07T12:04:21"}

@@ -1,5 +1,5 @@
 /* ============================================================================
-   Yinuo Archery — Site Chat & Lead Capture Agent (v4)
+   Yinuo Archery — Site Chat & Lead Capture Agent (v5-redline: 不报价/不谈钱/不编造, 询价转人工)
    - 7x24 in-site consultation, multilingual (10 langs auto-detect)
    - KB retrieval from assets/kb.json (products / specs / MOQ / lead time)
    - Price: indicative RANGE ONLY. Formal quote / contract / payment terms /
@@ -427,7 +427,7 @@
     var inputRow = el("div", "yn-row");
     input = el("input", "yn-input");
     input.type = "text";
-    input.placeholder = "Ask about products, MOQ, lead time, price range…";
+    input.placeholder = "Ask about products, MOQ, lead time, customization…";
     input.setAttribute("autocomplete", "off");
     sendBtn = el("button", "yn-send", "Send");
     inputRow.appendChild(input); inputRow.appendChild(sendBtn);

@@ -15,7 +15,10 @@ Audit store:    data/audit.jsonl    (every write, for traceability)
 import json, os, sys, datetime, hashlib
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-DATA = os.path.join(BASE, "data")
+# Railway mounts a persistent volume at /data (survives redeploys/restarts).
+# Locally /data is not writable, so fall back to ./data next to server.py.
+_VOL = "/data" if os.path.isdir("/data") else None
+DATA = _VOL or os.path.join(BASE, "data")
 os.makedirs(DATA, exist_ok=True)
 LEADS = os.path.join(DATA, "leads.jsonl")
 SUBS = os.path.join(DATA, "subscribers.jsonl")
@@ -271,6 +274,16 @@ class Handler(SimpleHTTPRequestHandler):
             if is_dir:
                 fpath = os.path.join(fpath, "index.html")
             exists = os.path.exists(fpath)
+            if not exists and path.split("/")[-1] == "analytics.js":
+                # deep pages reference assets/js/analytics.js relative to /products/
+                for cand in (
+                    os.path.join(BASE, "assets", "js", "analytics.js"),
+                    os.path.join(BASE, "assets", "analytics.js"),
+                ):
+                    if os.path.exists(cand):
+                        fpath = cand
+                        exists = True
+                        break
             if not exists:
                 nf = os.path.join(BASE, "404.html")
                 if os.path.exists(nf):

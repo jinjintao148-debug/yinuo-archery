@@ -3,9 +3,9 @@
   "email": "sales@yinuoarchery.com",
   "crmWebhook": "https://yinuo-archery-production.up.railway.app/lead",
   "highIntentScore": 70,
-  "ga4Id": "",
+  "ga4Id": "G-3Q6Y1YTBH6",
   "gtmId": "",
-  "siteUrl": "https://yinuoarchery.com",
+  "siteUrl": "https://yinuo-archery-production.up.railway.app",
   "defaultOgImage": "assets/images/archery/hero_factory.jpg",
   "edmForm": ""
 }

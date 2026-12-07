@@ -10,7 +10,6 @@
 <url><loc>http://127.0.0.1:8000/products/flying-cow.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
 <url><loc>http://127.0.0.1:8000/products/flying-dragon-recurved.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
 <url><loc>http://127.0.0.1:8000/products/flying-dragon.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
-<url><loc>http://127.0.0.1:8000/products/flying-elephant-recurved.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
 <url><loc>http://127.0.0.1:8000/products/flying-elephant.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
 <url><loc>http://127.0.0.1:8000/products/like-a-shadow.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
 <url><loc>http://127.0.0.1:8000/products/like-wind.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>

@@ -1,5 +1,5 @@
 /* ============================================================================
-   Yinuo Archery — Site Chat & Lead Capture Agent (v3)
+   Yinuo Archery — Site Chat & Lead Capture Agent (v4)
    - 7x24 in-site consultation, multilingual (10 langs auto-detect)
    - KB retrieval from assets/kb.json (products / specs / MOQ / lead time)
    - Price: indicative RANGE ONLY. Formal quote / contract / payment terms /
@@ -28,10 +28,19 @@
     lead.created = new Date().toISOString();
     leads.push(lead);
     try { localStorage.setItem(STORE_KEY, JSON.stringify(leads)); } catch (e) {}
+    // 1) Server-side CRM (primary): POST to /lead so sales can see it from any device.
+    //    localStorage below is only a client-side fallback, not the source of truth.
+    try {
+      fetch("/lead", { method: "POST", headers: { "Content": "application/json" }, body: JSON.stringify(lead) })
+        .then(function (r) { return r.json(); })
+        .then(function (j) { if (j && j.ok) lead.serverStored = true; })
+        .catch(function () { /* offline / static preview — localStorage fallback already written */ });
+    } catch (e) {}
+    // 2) Optional external CRM webhook (HubSpot / Salesforce / self-hosted).
     if (CFG.crmWebhook) {
-      try { fetch(CFG.crmWebhook, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(lead) }); } catch (e) {}
+      try { fetch(CFG.crmWebhook, { method: "POST", headers: { "Content": "application/json" }, body: JSON.stringify(lead) }); } catch (e) {}
     }
-    // GA4 conversion event — a captured lead is the site's primary conversion
+    // 3) GA4 conversion event — a captured lead is the site's primary conversion.
     try { if (window.yna && window.yna.track) window.yna.track("generate_lead", { why: lead.why || "", score: lead.score || 0, status: lead.status || "" }); } catch (e) {}
     return lead;
   }
@@ -250,7 +259,7 @@
       }
       // If they gave email+name but we only have one of the two, confirm briefly
       if (leadState.name || leadState.contact) {
-        return esc(phrase("lead_ask_more", lang) || ("Got it" + (leadState.name ? " — " + leadState.name : "") + (leadState.contact ? " · " + leadState.contact : "") + ". Anything else before I pass you to sales?")) + (leadState.contact ? " <em>(contact received ✓)</em>" : "");
+        return esc("Got it" + (leadState.name ? " — " + leadState.name : "") + (leadState.contact ? " · " + leadState.contact : "")) + " <em>(contact received ✓)</em><br>" + esc(phrase("lead_ask_more", lang));
       }
       return esc(phrase("lead_ask", lang));
     }
@@ -401,7 +410,7 @@
 
   /* ---------------- build widget ---------------- */
   function build() {
-    var floatBtn = el("button", "yn-fab", "<span class='yn-fab-ico'>&#128172;</span>");
+    var floatBtn = el("button", "yn-fab", "<svg viewBox='0 0 24 24' width='30' height='30' fill='none' stroke='#fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-label='customer service'><path d='M4 14v-3a8 8 0 0 1 16 0v3'/><path d='M4 14a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2z'/><path d='M20 14a2 2 0 0 0-2-2h-1a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2z'/><path d='M20 17v1a3 3 0 0 1-3 3h-4'/></svg>");
     floatBtn.setAttribute("aria-label", "Chat with Yinuo Archery");
     floatBtn.addEventListener("click", function () { toggle(); });
 

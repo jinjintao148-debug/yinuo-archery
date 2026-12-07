@@ -1,5 +1,5 @@
 /* ============================================================================
-   Yinuo Archery — Site Chat & Lead Capture Agent (v3)
+   Yinuo Archery — Site Chat & Lead Capture Agent (v4)
    - 7x24 in-site consultation, multilingual (10 langs auto-detect)
    - KB retrieval from assets/kb.json (products / specs / MOQ / lead time)
    - Price: indicative RANGE ONLY. Formal quote / contract / payment terms /
@@ -259,7 +259,7 @@
       }
       // If they gave email+name but we only have one of the two, confirm briefly
       if (leadState.name || leadState.contact) {
-        return esc(phrase("lead_ask_more", lang) || ("Got it" + (leadState.name ? " — " + leadState.name : "") + (leadState.contact ? " · " + leadState.contact : "") + ". Anything else before I pass you to sales?")) + (leadState.contact ? " <em>(contact received ✓)</em>" : "");
+        return esc("Got it" + (leadState.name ? " — " + leadState.name : "") + (leadState.contact ? " · " + leadState.contact : "")) + " <em>(contact received ✓)</em><br>" + esc(phrase("lead_ask_more", lang));
       }
       return esc(phrase("lead_ask", lang));
     }

@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "company": {
     "name_en": "Linyi Yinuo Archery Co., Ltd.",
     "brand": "Yinuo Archery",
@@ -1076,6 +1076,23 @@
       "nl": "Graag gedaan! ",
       "th": "ยินดีครับ! ",
       "vi": "Không có gì! "
+    },
+    "lead_ask_more": {
+      "en": "Anything else (quantity, target price, country) before I loop in our sales team?",
+      "zh": "在联系销售顾问之前，还有其他要补充的吗？（数量、目标价、国家）",
+      "es": "¿Algo más (cantidad, precio objetivo, país) antes de conectar con ventas?",
+      "fr": "Quelque chose d'autre (quantité, prix cible, pays) avant d'impliquer notre équipe commerciale ?",
+      "de": "Noch etwas (Menge, Zielpreis, Land), bevor ich unser Vertriebsteam einbeziehe?",
+      "ru": "Уточнить что-то ещё (количество, целевая цена, страна) перед подключением отдела продаж?",
+      "pt": "Algo mais (quantidade, preço-alvo, país) antes de acionar a nossa equipe de vendas?",
+      "ja": "営業担当につなぐ前に、他に（数量・目標価格・国）ございますか？",
+      "ko": "영업 팀에게 넘기기 전, 다른 사항(수량, 목표 가격, 국가)이 있으신가요?",
+      "ar": "هل هناك شيء آخر (الكمية، السعر المستهدف، الدولة) قبل إشراك فريق المبيعات؟",
+      "tr": "Satış ekibimizi dahil etmeden önce başka bir şey var mı (miktar, hedef fiyat, ülke)?",
+      "it": "Altro da specificare (quantità, prezzo target, paese) prima di coinvolgere il team vendite?",
+      "nl": "Nog iets (hoeveelheid, doelprijs, land) voordat ik ons verkoopteam betrek?",
+      "th": "มีอะไรเพิ่มเติม (จำนวน ราคาเป้าหมาย ประเทศ) ก่อนติดต่อทีมขายไหมครับ/คะ",
+      "vi": "Còn gì khác (số lượng, giá mục tiêu, quốc gia) trước khi kết nối đội kinh doanh không?"
     }
   },
   "category_names_zh": {

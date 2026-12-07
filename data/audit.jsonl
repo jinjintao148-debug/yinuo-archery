@@ -22,3 +22,6 @@
 {"ts": "2026-12-07T02:23:34.267081+00:00", "event": "lead", "detail": {"why": null, "score": null, "status": null}}
 {"ts": "2026-12-07T02:52:11.212875+00:00", "event": "lead", "detail": {"why": null, "score": null, "status": null}}
 {"ts": "2026-12-07T03:19:44.462248+00:00", "event": "lead", "detail": {"why": null, "score": null, "status": null}}
+{"ts": "2026-12-07T04:36:59.706767+00:00", "event": "lead", "detail": {"why": null, "score": null, "status": null}}
+{"ts": "2026-12-07T05:27:21.269972+00:00", "event": "lead", "detail": {"why": null, "score": null, "status": null}}
+{"ts": "2026-12-07T05:28:44.828578+00:00", "event": "image_upload", "detail": {"file": "p09_main.jpg", "size": 116060, "bust": "1796621324", "bust_ok": true}}

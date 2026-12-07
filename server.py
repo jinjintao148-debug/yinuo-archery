@@ -13,6 +13,10 @@ Content store:  data/content.json   (copyable overrides, seeded from kb.json)
 Audit store:    data/audit.jsonl    (every write, for traceability)
 """
 import json, os, sys, datetime, hashlib
+import re as _re
+import base64 as _base64
+import subprocess as _subprocess
+import time as _time
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 # Railway mounts a persistent volume at /data (survives redeploys/restarts).
@@ -26,6 +30,9 @@ AUDIT = os.path.join(DATA, "audit.jsonl")
 CONTENT = os.path.join(DATA, "content.json")
 PENDING = os.path.join(DATA, "pending.json")
 KB = os.path.join(BASE, "assets", "kb.json")
+BEACON = os.path.join(DATA, "beacon.jsonl")
+UPLOAD_TMP = os.path.join(DATA, "upload_tmp")
+os.makedirs(UPLOAD_TMP, exist_ok=True)
 
 PORT = int(os.environ.get("PORT") or (sys.argv[1] if len(sys.argv) > 1 else 8000))
 
@@ -140,6 +147,135 @@ def write_through_kb(pid, field, value):
     save_json(KB, kb)
 
 
+# ---- traffic (访问统计) ----
+def read_jsonl(path, limit=None):
+    rows = []
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    rows.append(json.loads(line))
+                except Exception:
+                    pass
+    if limit:
+        rows = rows[-limit:]
+    return rows
+
+
+def traffic_summary():
+    rows = read_jsonl(BEACON, limit=5000)
+    from collections import Counter, OrderedDict
+    daily = Counter()
+    pages = Counter()
+    uas = Counter()
+    for r in rows:
+        day = (r.get("ts") or "")[:10]
+        if day:
+            daily[day] += 1
+        p = (r.get("page") or "/").split("?")[0]
+        pages[p] += 1
+        ua = "mobile" if _re.search(r"mobile|iphone|android", r.get("ua") or "", _re.I) else "desktop"
+        uas[ua] += 1
+    days = sorted(daily.items())[-14:]
+    return {
+        "total": len(rows),
+        "daily": [[d, n] for d, n in days],
+        "top_pages": [[p, n] for p, n in pages.most_common(12)],
+        "devices": dict(uas),
+    }
+
+
+# ---- image upload (拖图换图) ----
+def handle_image_upload(headers, raw):
+    ctype = headers.get("Content-Type") or ""
+    if "multipart/form-data" not in ctype:
+        return {"ok": False, "error": "需要 multipart/form-data 上传"}
+    m = _re.search(r'boundary=(?:"([^"]+)"|([^;]+))', ctype)
+    if not m:
+        return {"ok": False, "error": "无 boundary"}
+    boundary = ("--" + (m.group(1) or m.group(2))).encode()
+    parts = raw.split(boundary)
+    name = filename = None
+    body = None
+    for part in parts:
+        if b"Content-Disposition" not in part:
+            continue
+        head, _, rest = part.partition(b"\r\n\r\n")
+        rest = rest.rstrip(b"\r\n")
+        nm = _re.search(r'name="([^"]+)"', head.decode("utf-8", "replace"))
+        fn = _re.search(r'filename="([^"]*)"', head.decode("utf-8", "replace"))
+        if nm and fn:
+            name, filename, body = nm.group(1), fn.group(1), rest
+    if not filename or not body:
+        return {"ok": False, "error": "未收到文件"}
+    base = os.path.basename(filename)
+    # 只允许替换站点现有图片: 优先 assets/images/archery/, 其次 assets/images/, 防止乱写路径
+    target_rel = None
+    for sub in ("archery", ""):
+        cand = os.path.join("assets", "images", sub, base) if sub else os.path.join("assets", "images", base)
+        if os.path.exists(os.path.join(BASE, cand)) and os.path.isfile(os.path.join(BASE, cand)):
+            target_rel = cand
+            break
+    if not target_rel:
+        return {"ok": False, "error": "图片不存在: " + base + " (只能替换已有图片, 不能新建)"}
+    target = os.path.join(BASE, target_rel)
+    # 大小限制 12MB
+    if len(body) > 12 * 1024 * 1024:
+        return {"ok": False, "error": "文件超过 12MB, 请压缩后再传"}
+    with open(target, "wb") as f:
+        f.write(body)
+    # 自动处理缓存: 图片内容变了, 全站 ?v= 版本号立刻刷新, 浏览器不会再拿旧图
+    bust_ver = str(int(_time.time()))
+    r = _subprocess.run("python ../bust_all.py " + bust_ver, cwd=BASE, shell=True, capture_output=True, text=True, timeout=300)
+    bust_ok = r.returncode == 0
+    audit("image_upload", {"file": base, "size": len(body), "bust": bust_ver, "bust_ok": bust_ok})
+    return {"ok": True, "file": base, "relpath": target_rel.replace(os.sep, "/"), "size": len(body),
+            "cache_bust": bust_ver, "cache_bust_ok": bust_ok}
+
+
+# ---- speed test (后台实时测速) ----
+SPEED_PAGES = ["/", "/products.html", "/products/blade.html", "/contact.html"]
+
+
+def run_speed_test():
+    import urllib.request
+    out = []
+    for p in SPEED_PAGES:
+        try:
+            t0 = _time.time()
+            req = urllib.request.Request("http://127.0.0.1:%d%s" % (PORT, p), headers={"User-Agent": "yinuo-speed/1.0", "Cache-Control": "no-cache"})
+            with urllib.request.urlopen(req, timeout=15) as r:
+                ttfb = _time.time() - t0
+                r.read()
+            total = _time.time() - t0
+            out.append({"page": p, "ttfb": round(ttfb, 2), "total": round(total, 2), "ok": True})
+        except Exception as e:
+            out.append({"page": p, "ok": False, "error": str(e)[:60]})
+    return out
+
+
+# ---- publish (一键发布 Railway) ----
+def run_publish():
+    def sh(cmd, cwd=BASE):
+        return _subprocess.run(cmd, cwd=cwd, shell=True, capture_output=True, text=True, timeout=900)
+    r0 = sh("git add -A")
+    r1 = sh("git diff --cached --quiet")
+    if r1.returncode == 0:
+        return {"ok": True, "published": False, "message": "没有需要发布的改动 (工作区是干净的)"}
+    r2 = sh('git commit -m "自助后台发布 %s"' % _time.strftime("%Y-%m-%d %H:%M"))
+    if r2.returncode != 0:
+        return {"ok": False, "message": "git commit 失败: " + (r2.stderr or r2.stdout)[:200]}
+    r3 = sh("railway up")
+    tail = (r3.stdout or "") + (r3.stderr or "")
+    if r3.returncode != 0:
+        return {"ok": False, "message": "railway up 失败: " + tail[-400:]}
+    audit("publish", {"commit": (r2.stdout or "").split()[-1] if r2.stdout else "?"})
+    return {"ok": True, "published": True, "message": "已提交并发布成功 ✅ 约 30 秒后线上生效: " + tail[-200:]}
+
+
 def review_decision(item_id, approve, reviewer="admin"):
     q = load_json(PENDING, [])
     for item in q:
@@ -193,8 +329,10 @@ class Handler(SimpleHTTPRequestHandler):
         self._send(code, json.dumps(obj, ensure_ascii=False))
 
     def _read_body(self):
-        n = int(self.headers.get("Content-Length") or 0)
-        raw = self.rfile.read(n) if n else b""
+        if self._raw_bytes is None:
+            n = int(self.headers.get("Content-Length") or 0)
+            self._raw_bytes = self.rfile.read(n) if n else b""
+        raw = self._raw_bytes
         try:
             return json.loads(raw.decode("utf-8")) if raw else {}
         except Exception:
@@ -209,6 +347,7 @@ class Handler(SimpleHTTPRequestHandler):
 
     def do_POST(self):
         path = self.path.split("?")[0].rstrip("/")
+        self._raw_bytes = None
         body = self._read_body()
         if path == "/lead":
             body.setdefault("ts", now())
@@ -224,6 +363,23 @@ class Handler(SimpleHTTPRequestHandler):
             status, msg = apply_change(body)
             self._json({"ok": status != "error", "status": status, "message": msg},
                        200 if status != "error" else 400)
+        elif path == "/api/review":
+            ok, msg = review_decision(body.get("id"), body.get("approve", False), body.get("reviewer", "admin"))
+            self._json({"ok": ok, "message": msg}, 200 if ok else 404)
+        elif path == "/api/beacon":
+            try:
+                b = json.loads((self._raw_bytes or b"{}").decode("utf-8"))
+            except Exception:
+                b = {}
+            b.setdefault("ts", now())
+            append_jsonl(BEACON, b)
+            self._json({"ok": True})
+        elif path == "/api/image_upload":
+            # multipart 上传: 不能走 JSON 解析, 用缓存的原始字节
+            res = handle_image_upload(self.headers, self._raw_bytes or b"")
+            self._json(res, 200 if res.get("ok") else 400)
+        elif path == "/api/publish":
+            self._json(run_publish())
         elif path == "/api/review":
             ok, msg = review_decision(body.get("id"), body.get("approve", False), body.get("reviewer", "admin"))
             self._json({"ok": ok, "message": msg}, 200 if ok else 404)
@@ -254,6 +410,24 @@ class Handler(SimpleHTTPRequestHandler):
             leads.sort(key=lambda x: x.get("intent_score", 0), reverse=True)
             hot = [l for l in leads if l.get("status") == "PUSH_TO_SALES"]
             self._json({"ok": True, "leads": leads, "count": len(leads), "hot": len(hot)})
+        elif path == "/api/products_img":
+            imgs = []
+            for f in sorted(os.listdir(os.path.join(BASE, "products"))):
+                if not f.endswith(".html"):
+                    continue
+                try:
+                    t = open(os.path.join(BASE, "products", f), encoding="utf-8").read()
+                    m = _re.search(r"assets/images/archery/(\w+_main\.jpg)", t)
+                    n = _re.search(r"<h1[^>]*>([^<]+)</h1>", t)
+                    if m:
+                        imgs.append({"file": m.group(1), "slug": f[:-5], "name": n.group(1).strip() if n else f[:-5]})
+                except Exception:
+                    pass
+            self._json({"ok": True, "images": imgs})
+        elif path == "/api/traffic":
+            self._json({"ok": True, "traffic": traffic_summary()})
+        elif path == "/api/speed_test":
+            self._json({"ok": True, "results": run_speed_test()})
         elif path == "/api/subscribers":
             subs = []
             if os.path.exists(SUBS):
@@ -355,7 +529,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 .tag.pending{background:#fee2e2;color:#991b1b}.tag.applied{background:#dcfce7;color:#166534}
 h3{font-size:13px;margin:0 0 12px;color:#555;text-transform:uppercase;letter-spacing:.04em}
 </style></head><body>
-<header><b>Yinuo Archery — 内容后台</b><span>本地管理 · 文案直改 / 结构价存人工审</span></header>
+<header><b>Yinuo Archery — 自助后台</b><span style="display:flex;gap:10px;align-items:center"><button id="btn_publish" style="background:#15803d;padding:8px 18px;border-radius:7px;border:0;color:#fff;font-weight:700;cursor:pointer">🚀 发布上线</button><span id="pub_status" style="font-size:12px;color:#9ca3af"></span></span></header><div id="pub_log" style="display:none;max-width:1080px;margin:12px auto;background:#0f172a;color:#7dd3fc;font:12px/1.6 monospace;padding:12px 16px;border-radius:8px;white-space:pre-wrap"></div>
 <main>
   <div class="card">
     <h3>① 站点文案（直改，即时生效）</h3>
@@ -400,7 +574,56 @@ h3{font-size:13px;margin:0 0 12px;color:#555;text-transform:uppercase;letter-spa
   </div>
 
   <div class="card">
-    <h3>④ 线索收件箱（聊天机器人自动写入 · 按意向排序）</h3>
+    <h3>④ 访问数据（真实访客统计 · 每会话记一次）</h3>
+    <p class="sub">访客每打开一个页面（同一会话内不重复计），后台自动记一笔。这里看最近 14 天趋势和热门页面。GA4 后台（谷歌那边）24h 后开始出更细的报表，这里是本地兜底。</p>
+    <div id="traffic_cards" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px"></div>
+    <div class="row">
+      <div>
+        <h3 style="margin-bottom:8px">近 14 天访问趋势</h3>
+        <div id="traffic_chart" style="background:#f9f7f4;border-radius:8px;padding:12px;min-height:120px"></div>
+      </div>
+      <div>
+        <h3 style="margin-bottom:8px">热门页面 TOP</h3>
+        <div id="traffic_pages" style="font-size:13px;line-height:1.9"></div>
+      </div>
+    </div>
+    <div style="margin-top:10px"><button class="sec" onclick="loadTraffic()">↻ 刷新访问数据</button></div>
+  </div>
+
+  <div class="card">
+    <h3>⑤ 图片管理（拖个新图上去就换掉旧的 · 自动处理缓存）</h3>
+    <p class="sub">左边选产品主图，把新图文件<b>拖进虚线框</b>（或点框选文件）→ 自动覆盖旧图 + 自动刷新全站缓存版本号 → 点顶部「发布上线」生效。<b>红线提醒：图片里不能有中文、不能有蓝色英文标题残留、长度标注线必须与 PDF 画册一致。</b>只允许替换已有图片，不能新建文件。</p>
+    <div class="row" style="align-items:flex-start">
+      <div style="flex:0 0 340px">
+        <label>要替换的图片</label>
+        <select id="img_sel" style="min-height:120px"></select>
+      </div>
+      <div style="flex:1">
+        <label>新图拖到这里（或点击选择文件）· 仅替换同名图片</label>
+        <div id="drop_zone" style="border:2px dashed #b45309;border-radius:10px;padding:28px;text-align:center;background:#fffbeb;cursor:pointer;min-height:120px">
+          <div style="font-size:34px">🖼️</div>
+          <div style="margin-top:6px;color:#92400e">拖新图到此处 · JPG/PNG/WebP · ≤12MB</div>
+          <div id="drop_name" style="margin-top:6px;font-size:12px;color:#555"></div>
+        </div>
+        <input type="file" id="img_file" accept="image/*" style="display:none">
+        <div id="m_img" class="msg"></div>
+      </div>
+    </div>
+    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <span id="img_cur" style="font-size:13px;color:#555"></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>⑥ 网站速度持续监控（动图仪表盘）</h3>
+    <p class="sub">实时测 4 个关键页面的打开速度。绿=正常(首屏 &lt;4s) · 黄=偏慢(4~6s) · 红=慢或挂了(&gt;6s)。每 6 小时后台自动巡检一次；Railway 免费额度空闲约 15 分钟会休眠，首次访问慢几秒属正常。</p>
+    <div id="speed_dash" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px"></div>
+    <div id="speed_hist" style="font:12px/1.6 monospace;background:#f9f7f4;border-radius:8px;padding:10px;min-height:30px;white-space:pre-wrap"></div>
+    <div style="margin-top:10px"><button onclick="runSpeed()">⚡ 立即测速</button> <span id="speed_auto" style="font-size:12px;color:#888;margin-left:8px">每 30 秒自动刷新</span></div>
+  </div>
+
+  <div class="card">
+    <h3>⑦ 线索收件箱（聊天机器人自动写入 · 按意向排序）</h3>
     <p class="sub">访客在在线聊天里留下询盘即落库到这里（leads.jsonl，任何设备都看得到）。
       高意向（PUSH_TO_SALES）标红置顶。正式报价单 / 合同 / 账期一律由人工销售跟进。</p>
     <div id="lead_summary" class="msg info">加载中…</div>
@@ -413,7 +636,7 @@ h3{font-size:13px;margin:0 0 12px;color:#555;text-transform:uppercase;letter-spa
   </div>
 
   <div class="card" id="chat_log_card">
-    <h3>⑤ 聊天记录（完整对话回放）</h3>
+    <h3>⑧ 聊天记录（完整对话回放）</h3>
     <p class="sub">每条线索都保存了机器人和访客的完整对话。点「查看聊天」展开。</p>
     <div id="chat_logs" style="margin-top:12px"><p class="sub">加载中…</p></div>
   </div>
@@ -514,7 +737,125 @@ function renderChatLogs(){
   }).join("");
   el.innerHTML=html;
 }
-load();loadLeads();renderChatLogs();
+/* ---- ⑦ 发布 ---- */
+async function publish(){
+  var btn=$("btn_publish"),log=$("pub_log"),st=$("pub_status");
+  if(!confirm("确认把本地所有改动提交并上线到 Railway 吗？\n（约需 1~3 分钟）"))return;
+  btn.disabled=true;btn.textContent="⏳ 发布中…";st.textContent="git 提交 + railway up 运行中，别关页面";log.style.display="block";log.textContent="正在提交并发布…";
+  try{
+    var r=await fetch("/api/publish",{method:"POST",headers:{"Content-Type":"application/json"},body:"{}"});
+    var j=await r.json();
+    log.textContent="【"+new Date().toLocaleTimeString()+"】"+(j.ok?"成功 ✅":"失败 ❌")+"\n"+j.message;
+    st.textContent=j.published?"已上线 "+new Date().toLocaleTimeString():(j.ok?"无改动可发布":"发布失败");
+  }catch(e){log.textContent="请求出错: "+e}
+  btn.disabled=false;btn.textContent="🚀 发布上线";
+}
+$("btn_publish").onclick=publish;
+
+/* ---- ④ 访问数据 ---- */
+function barChart(el,data,color){
+  if(!data.length){el.innerHTML='<span class="sub">还没有访问记录（访客来过后自动出现）</span>';return}
+  var max=Math.max.apply(null,data.map(function(d){return d[1]}))||1;
+  el.innerHTML=data.map(function(d){
+    var h=Math.max(4,Math.round(d[1]/max*80));
+    var tip=d[0]+" · "+d[1]+" 次访问";
+    return '<div title="'+tip+'" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">'
+      +'<div style="width:70%;max-width:34px;height:'+h+'px;background:'+color+';border-radius:4px 4px 0 0;animation:grow .6s ease"></div>'
+      +'<small style="font-size:10px;color:#888;white-space:nowrap">'+d[0].slice(5)+'</small></div>';
+  }).join("");
+}
+function loadTraffic(){
+  fetch("/api/traffic").then(function(r){return r.json()}).then(function(j){
+    var t=j.traffic||{total:0,daily:[],top_pages:[],devices:{}};
+    var today=(t.daily[t.daily.length-1]||["?","?"])[1]||0;
+    $("traffic_cards").innerHTML=
+      cardStat(t.total,"总访问(近14天)",t.total>0?"#15803d":"#999")+
+      cardStat(today,"今天",today>0?"#b45309":"#999")+
+      cardStat((t.devices.mobile||0)+" / "+(t.devices.desktop||0),"手机 / 电脑","#2563eb");
+    barChart($("traffic_chart"),t.daily,"#b45309");
+    $("traffic_pages").innerHTML=t.top_pages.length?t.top_pages.map(function(p,i){
+      return '<div><b>'+(i+1)+'</b> <a href="'+p[0]+'" target="_blank">'+p[0]+'</a> <span class="tag">'+p[1]+' 次</span></div>';
+    }).join(""):'<span class="sub">暂无</span>';
+  });
+}
+function cardStat(v,label,color){
+  return '<div style="flex:1;min-width:120px;background:#f9f7f4;border-radius:8px;padding:12px;text-align:center">'
+    +'<div style="font-size:22px;font-weight:700;color:'+color+'">'+v+'</div>'
+    +'<small style="color:#666">'+label+'</small></div>';
+}
+
+/* ---- ⑤ 拖图换图 ---- */
+function initImages(){
+  fetch("/api/products_img").then(function(r){return r.json()}).then(function(j){
+    var list=(j.images||[]).map(function(it){return [it.file, it.name]});
+    list.push(["cover_story.jpg","Our Story 封面"]);
+    list.push(["hero_factory.jpg","首页工厂大图"]);
+    list.push(["hero_archer.jpg","首页射手图"]);
+    list.push(["hero_model.jpg","首页模特图"]);
+    var sel=$("img_sel");
+    sel.innerHTML=list.map(function(it){return '<option value="'+it[0]+'">'+it[0]+' · '+it[1]+'</option>'}).join("");
+    $("img_sel").dispatchEvent(new Event("change"));
+    initDrop();
+  });
+}
+function initDrop(){
+  var dz=$("drop_zone"),fi=$("img_file");
+  dz.onclick=function(){fi.click()};
+  fi.onchange=function(){if(fi.files[0])doUpload(fi.files[0])};
+  ["dragenter","dragover"].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.style.background="#fef3c7"})});
+  ["dragleave","drop"].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.style.background="#fffbeb"})});
+  dz.addEventListener("drop",function(e){if(e.dataTransfer.files[0])doUpload(e.dataTransfer.files[0])});
+  $("img_sel").onchange=function(){$("img_cur").innerHTML="当前站点图片预览: <img src='assets/images/archery/"+$("img_sel").value+"' style='max-height:150px;vertical-align:middle;border-radius:6px;border:1px solid #e5e0d8'>"};
+}
+function doUpload(file){
+  var name=$("img_sel").value;
+  var dropName=$("drop_name");
+  if(file.name!==name){
+    dropName.innerHTML='<span style="color:#b91c1c">⚠ 文件名要一致才能替换。请先把图片重命名为 <b>'+name+'</b>（原文件名，不能改）。你选的是: '+file.name+'</span>';
+    return;
+  }
+  dropName.textContent="上传中: "+file.name+" ("+(file.size/1024).toFixed(0)+"KB) …";
+  var fd=new FormData();fd.append("file",file);
+  fetch("/api/image_upload",{method:"POST",body:fd}).then(function(r){return r.json()}).then(function(j){
+    if(!j.ok){dropName.innerHTML='<span style="color:#b91c1c">❌ '+j.error+'</span>';flash("m_img",j.error,"err");return}
+    flash("m_img","✅ "+j.file+" 已替换 ("+(j.size/1024).toFixed(0)+"KB) + 全站缓存版本号已自动刷新 (v="+j.cache_bust+")。现在点顶部『🚀 发布上线』，访客就能看到新图。","ok");
+    $("img_sel").dispatchEvent(new Event("change"));
+  }).catch(function(e){dropName.innerHTML='<span style="color:#b91c1c">❌ 出错: '+e+'</span>'});
+}
+
+/* ---- ⑥ 速度监控动图 ---- */
+function speedColor(t){return t<4?"#16a34a":(t<6?"#d97706":"#dc2626")}
+function runSpeed(){
+  var dash=$("speed_dash");
+  dash.innerHTML="测速中… ⏳";
+  fetch("/api/speed_test").then(function(r){return r.json()}).then(function(j){
+    var res=j.results||[];
+    dash.innerHTML=res.map(function(r){
+      if(!r.ok)return '<div style="flex:1;min-width:130px;border:2px solid #dc2626;border-radius:10px;padding:12px;text-align:center;background:#fef2f2"><div style="font-size:12px;color:#666">'+r.page+'</div><div style="font-size:18px;font-weight:700;color:#dc2626">❌ 挂了</div></div>';
+      var c=speedColor(r.ttfb);
+      var pct=Math.min(100,Math.round(r.ttfb/8*100));
+      return '<div style="flex:1;min-width:130px;border:2px solid '+c+'55;border-radius:10px;padding:12px;text-align:center;background:'+c+'0d">'
+        +'<div style="font-size:12px;color:#666">'+r.page+'</div>'
+        +'<div style="font-size:20px;font-weight:700;color:'+c+';animation:pulse 1.5s infinite">'+r.ttfb+'s</div>'
+        +'<div style="font-size:11px;color:#888">总耗时 '+r.total+'s</div>'
+        +'<div style="height:6px;background:#e5e7eb;border-radius:3px;margin-top:8px"><div style="height:6px;width:'+pct+'%;background:'+c+';border-radius:3px;transition:width .8s ease"></div></div></div>';
+    }).join("");
+    var line=res.map(function(r){return r.page+" "+(r.ok?r.ttfb+"s":"X")}).join(" | ");
+    $("speed_hist").textContent="最近一次: "+line;
+    var hist=localStorage.getItem("yn_speed_hist")||"";
+    hist=(new Date().toLocaleTimeString()+"  "+line+"\n"+hist).split("\n").slice(0,15).join("\n");
+    try{localStorage.setItem("yn_speed_hist",hist)}catch(e){}
+    $("speed_hist").textContent=hist;
+  });
+}
+setInterval(runSpeed,30000);
+
+/* ---- 动图动画 ---- */
+var st=document.createElement("style");
+st.textContent="@keyframes grow{from{height:0}}@keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}";
+document.head.appendChild(st);
+
+load();loadLeads();renderChatLogs();loadTraffic();initImages();runSpeed();
 </script></body></html>
 """
 

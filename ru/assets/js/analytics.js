@@ -10,7 +10,7 @@
 
   var ASSET = /\/products\/[^/]*\.html$/.test(location.pathname) ? "../assets/" : "assets/";
   var SITE = "https://yinuoarchery.com";
-  var DEFAULT_IMG = SITE + "/assets/images/archery/hero_factory.jpg?v=1796370136";
+  var DEFAULT_IMG = SITE + "/assets/images/archery/hero_factory.jpg?v=1796680000";
 
   function loadConfig(cb) {
     try {
@@ -36,6 +36,7 @@
 
     // page_view (GA4) + a lightweight internal counter for GTM-only setups
     track("page_view", { page_title: document.title, page_location: location.href });
+    _api_beacon();
     bindAutoEvents();
   }
 
@@ -55,6 +56,25 @@
     s.async = true;
     s.src = "https://www.googletagmanager.com/gtm.js?id=" + encodeURIComponent(id);
     document.head.appendChild(s);
+  }
+
+  /* ---------- 访问统计 beacon: 每会话首次访问该页, 上报后台 /api/beacon ---------- */
+  function _api_beacon() {
+    try {
+      var key = "yn_beacon_" + location.pathname;
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, "1");
+      var url = ASSET.replace(/\/$/, "") + "/../api/beacon";
+      if (/\/products\//.test(location.pathname)) url = "../api/beacon"; else url = "api/beacon";
+      var payload = JSON.stringify({
+        page: location.pathname,
+        ref: (document.referrer || "").slice(0, 120),
+        ua: (navigator.userAgent || "").slice(0, 80)
+      });
+      var blob = new Blob([payload], { type: "application/json" });
+      if (navigator.sendBeacon) navigator.sendBeacon(url, blob);
+      else fetch(url, { method: "POST", body: payload, headers: { "Content-Type": "application/json" }, keepalive: true });
+    } catch (e) {}
   }
 
   /* ---------- event API ---------- */

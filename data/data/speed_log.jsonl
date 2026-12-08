@@ -14,3 +14,11 @@
 {"url": "/products.html", "status": 200, "ttfb_s": 0.891, "total_s": 0.954, "bytes": 22765, "checked_at": "2026-12-08T18:55:23"}
 {"url": "/products/blade.html", "status": 200, "ttfb_s": 0.923, "total_s": 0.924, "bytes": 9553, "checked_at": "2026-12-08T18:55:23"}
 {"url": "/about.html", "status": 200, "ttfb_s": 0.972, "total_s": 0.972, "bytes": 9621, "checked_at": "2026-12-08T18:55:23"}
+{"url": "/", "status": 200, "ttfb_s": 0.844, "total_s": 0.921, "bytes": 19800, "checked_at": "2026-12-09T00:58:56"}
+{"url": "/products.html", "status": 200, "ttfb_s": 1.982, "total_s": 2.089, "bytes": 22765, "checked_at": "2026-12-09T00:58:56"}
+{"url": "/products/blade.html", "status": 200, "ttfb_s": 5.898, "total_s": 5.899, "bytes": 9553, "checked_at": "2026-12-09T00:58:56"}
+{"url": "/about.html", "status": 200, "ttfb_s": 1.037, "total_s": 1.038, "bytes": 9621, "checked_at": "2026-12-09T00:58:56"}
+{"url": "/", "status": 200, "ttfb_s": 0.805, "total_s": 0.878, "bytes": 19800, "checked_at": "2026-12-09T06:59:27"}
+{"url": "/products.html", "status": 200, "ttfb_s": 0.723, "total_s": 0.797, "bytes": 22765, "checked_at": "2026-12-09T06:59:27"}
+{"url": "/products/blade.html", "status": 200, "ttfb_s": 0.836, "total_s": 0.838, "bytes": 9553, "checked_at": "2026-12-09T06:59:27"}
+{"url": "/about.html", "status": 200, "ttfb_s": 0.854, "total_s": 0.855, "bytes": 9621, "checked_at": "2026-12-09T06:59:27"}

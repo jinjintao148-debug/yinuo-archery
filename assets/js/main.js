@@ -167,15 +167,28 @@
             }
           });
       } else {
-        // (zh) zh: zh (zh)
-        var mailto = "mailto:inquiry@yinuoarchery.com?subject=" +
-          encodeURIComponent("Inquiry from " + company) + "&body=" +
-          encodeURIComponent("Company: " + company + "\nCountry: " + country + "\n\n" + message);
-        window.location.href = mailto;
-        if (statusBox) {
-          statusBox.hidden = false;
-          statusBox.textContent = "Opening your email app… if nothing happens, use WhatsApp.";
-        }
+        // Post to the site's own lead API so inquiries land in /admin + leads.jsonl
+        if (statusBox) { statusBox.hidden = false; statusBox.textContent = "Sending…"; }
+        fetch("/lead", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        }).then(function (r) { return r.json(); })
+          .then(function (d) {
+            if (statusBox) {
+              statusBox.hidden = false;
+              statusBox.textContent = (d && d.ok)
+                ? "Thanks, " + name + "! Your inquiry has been received — we reply within one business day."
+                : "Something went wrong sending. Please email us directly or use WhatsApp.";
+            }
+            if (d && d.ok) form.reset();
+          })
+          .catch(function () {
+            if (statusBox) {
+              statusBox.hidden = false;
+              statusBox.textContent = "Network error. Please email us directly or use WhatsApp.";
+            }
+          });
       }
     });
   }

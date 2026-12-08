@@ -42,3 +42,5 @@
 {"ts": "2026-12-08T01:50:09.635637+00:00", "event": "lead", "detail": {"why": null, "score": null, "status": null}}
 {"ts": "2026-12-08T03:35:26.689703+00:00", "event": "lead", "detail": {"why": null, "score": null, "status": null}}
 {"ts": "2026-12-08T05:40:20.937843+00:00", "event": "blog_recycle", "detail": {"file": "_admin_test_tmp.html", "to": "C:\\Users\\Lenovo\\.nxnosv5-staff\\1c87e9980\\workspace\\foreign-site\\_blog_recycle\\_admin_test_tmp.html"}}
+{"ts": "2026-12-08T09:55:10.358436+00:00", "event": "lead", "detail": {"why": null, "score": null, "status": null}}
+{"ts": "2026-12-08T09:55:12.385927+00:00", "event": "lead", "detail": {"why": null, "score": null, "status": null}}

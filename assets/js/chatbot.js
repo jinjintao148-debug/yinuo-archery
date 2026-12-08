@@ -31,7 +31,7 @@
     // 1) Server-side CRM (primary): POST to /lead so sales can see it from any device.
     //    localStorage below is only a client-side fallback, not the source of truth.
     try {
-      fetch("/lead", { method: "POST", headers: { "Content": "application/json" }, body: JSON.stringify(lead) })
+      fetch("/lead", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(lead) })
         .then(function (r) { return r.json(); })
         .then(function (j) { if (j && j.ok) lead.serverStored = true; })
         .catch(function () { /* offline / static preview — localStorage fallback already written */ });
@@ -74,7 +74,8 @@
     return t
       .replace("{wa}", "https://wa.me/" + CFG.whatsapp)
       .replace("{email}", CFG.email)
-      .replace("{tags}", "{tags}");
+      .replace("{tags}", "")
+      .replace(/\{[a-z_]+\}/gi, "");  // safety: never leak raw placeholders to customers
   }
 
   /* ---------------- KB retrieval ---------------- */
@@ -104,23 +105,18 @@
       if (score > 0) scored.push({ p: p, s: score });
     }
     scored.sort(function (a, b) { return b.s - a.s; });
-    return scored.slice(0, 3).map(function (x) { return x.p; });
+    return scored.slice(0, 3);
   }
   function findCategory(text) {
     if (!KB) return null;
     var t = norm(text);
-    var names = ["Beginner Recurve Bows", "Hunter Recurve Bows", "Competition Recurve Bows", "Traditional Bows", "Youth Bows", "Arrows"];
-    for (var i = 0; i < names.length; i++) {
-      var words = names[i].split(" ");
-      var hit = 0;
-      for (var j = 0; j < words.length; j++) if (words[j].length >= 3 && t.indexOf(words[j].toLowerCase()) >= 0) hit++;
-      if (hit >= 2 || (words.length === 1 && t.indexOf(words[0].toLowerCase()) >= 0)) return names[i];
-    }
-    var loose = { recurve: /beginner/.test(t) ? "Beginner Recurve Bows" : (/\b(hunt|blade)/.test(t) ? "Hunter Recurve Bows" : /\bcomp/.test(t) ? "Competition Recurve Bows" : "Beginner Recurve Bows"),
-      trad: "Traditional Bows", youth: "Youth Bows", kids: "Youth Bows", teen: "Youth Bows",
-      arrow: "Arrows", carbon: "Arrows" };
-    for (var k in loose) if (t.indexOf(k) >= 0) return loose[k];
-    // Chinese category triggers
+    // 1) specific qualifiers first (word-boundary so "company" doesn't hit "comp")
+    if (/(youth|kid|kids|teen|children|child)/.test(t)) return "Youth Bows";
+    if (/\b(competi|comp)\b/i.test(t)) return "Competition Recurve Bows";
+    if (/\bhunt/.test(t)) return "Hunter Recurve Bows";
+    if (/\btrad/.test(t)) return "Traditional Bows";
+    if (/(arrow|arrows|carbon)/.test(t)) return "Arrows";
+    // 2) Chinese category triggers
     var zhCat = {
       "初学者": "Beginner Recurve Bows", "入门": "Beginner Recurve Bows",
       "狩猎": "Hunter Recurve Bows", "猎弓": "Hunter Recurve Bows",
@@ -131,9 +127,16 @@
     };
     var zhKeys = Object.keys(zhCat);
     for (var z = 0; z < zhKeys.length; z++) if (t.indexOf(zhKeys[z]) >= 0) return zhCat[zhKeys[z]];
-    // 反曲弓 → default to Beginner unless other qualifier present
     if (t.indexOf("反曲弓") >= 0 || t.indexOf("反曲") >= 0) return "Beginner Recurve Bows";
     if (t.indexOf("弓") >= 0) return "Traditional Bows";
+    // 3) generic name-word matching (recurve+bows → Beginner default)
+    var names = ["Beginner Recurve Bows", "Hunter Recurve Bows", "Competition Recurve Bows", "Traditional Bows", "Youth Bows", "Arrows"];
+    for (var i = 0; i < names.length; i++) {
+      var words = names[i].split(" ");
+      var hit = 0;
+      for (var j = 0; j < words.length; j++) if (words[j].length >= 3 && t.indexOf(words[j].toLowerCase()) >= 0) hit++;
+      if (hit >= 2 || (words.length === 1 && t.indexOf(words[0].toLowerCase()) >= 0)) return names[i];
+    }
     return null;
   }
 
@@ -148,7 +151,7 @@
     if (cat && tags[1] !== "product:" + cat.toLowerCase().replace(/ /g, "-")) { /* keep product tag if present */ }
     var qty = (text.match(/\b(\d[\d,\.]*)\s*(pcs|pieces|sets|units|dozen|cartons|tons?)\b/i) || [])[1];
     if (!qty) { var qz = text.match(/(\d[\d,\.]*)\s*(支|把|套|件|个|根|支装|把装|箱|吨|公斤|kg|kg)/i); if (qz) qty = qz[1]; }
-    if (qty) { score += 20; tags.push("qty:" + qty); }
+    if (qty) { var qn = Math.floor(String(qty).replace(/[^\d]/g, "") || 0) || 0; score += qn >= 100 ? 15 : (qn >= 50 ? 10 : 20); tags.push("qty:" + qty); }
     if (/\bmoq|minimal? order\b|起订量|起定量|最小起订|最低起订|起批/i.test(t)) score += 10;
     if (/\bprice|pricing|cost|how much|precio|preis|prix|fiyat|多少钱|多少块|价格|价位|报价|便宜|贵|价格范围|成本|单价/i.test(t)) { score += 8; tags.push("price"); }
     if (/\blead time|delivery|when.*ready|交货|納期|交期|发货|发货时间|多久能|几天|交货期|livraison|lieferung|entrega|teslimat\b/i.test(t)) { score += 5; tags.push("leadtime"); }
@@ -227,6 +230,20 @@
       offTopicStreak = 0;
     }
 
+    // FAST LEAD CAPTURE: buyer gives complete contact details in ONE message
+    // (name + email/WhatsApp + company, any 2 of 3) — finish immediately, no round-trip
+    var _fl_email = (text.match(/[\w.\-]+@[\w.\-]+\.\w{2,}/) || [null])[0];
+    var _fl_name = (text.match(/\bname\s*[:：]\s*([A-Za-z][A-Za-z.\- ]{1,40})/i) || [])[1];
+    var _fl_co = (text.match(/\bcompany\s*[:：]\s*([A-Za-z][A-Za-z.\- ]{1,40})/i) || [])[1];
+    var _fl_fields = [!!_fl_email, !!_fl_name, !!_fl_co].filter(Boolean).length;
+    if (_fl_fields >= 2 && !leadState && !window._ynLeadDone) {
+      var _a2 = analyze(text, []);
+      _a2.score = Math.max(_a2.score, 70);
+      leadState = { tags: _a2.tags, score: _a2.score, product: null, cat: _a2.cat, qty: _a2.qty, why: "lead-form", lang: lang, partial: " " + text, name: _fl_name ? _fl_name.trim() : null, company: _fl_co ? _fl_co.trim() : null, contact: _fl_email };
+      finishLead(lang);
+      return null;
+    }
+
     // lead info collection mode
     if (leadState) {
       leadState.partial = (leadState.partial || " ") + " " + text;
@@ -241,7 +258,7 @@
       var cm = text.match(/\bcompany\s*[:：]\s*([A-Za-z][A-Za-z.\- ]{1,40})/i);
       if (cm) leadState.company = cm[1].trim();
       else {
-        var c = text.split(/[,;\s]+/).filter(function (w) { return /^[A-Z][A-Z0-9 .&'-]{2,}$/.test(w) && !/^(PCS|MOQ|FOB|OEM|ODM|T\/T|US|UK|EU)$/i.test(w); }).slice(0, 1)[0];
+        var c = text.split(/[,;\s]+/).filter(function (w) { return /^[A-Z][A-Z0-9 .&'-]{2,}$/.test(w) && !/^[A-Z]\d+$/i.test(w) && !/^(PCS|MOQ|FOB|OEM|ODM|T\/T|US|UK|EU)$/i.test(w); }).slice(0, 1)[0];
         if (c) leadState.company = leadState.company || c;
       }
       var qm = text.match(/\b(\d[\d,\.]*)\s*(?:pcs|pieces|sets|units|dozen|cartons|tons?)\b/i);
@@ -264,7 +281,9 @@
       return esc(phrase("lead_ask", lang));
     }
 
-    var found = findProducts(text);
+    var _scored = findProducts(text);
+    var found = _scored.map(function (x) { return x.p; });
+    var topScore = _scored.length ? _scored[0].s : 0;
     var a = analyze(text, found);
 
     // hard handoff: formal docs (always force-capture the lead)
@@ -276,16 +295,28 @@
       queueLead(a, found, lang, "formal-terms", true, text);
       return handoffReply(a, lang);
     }
-    // product match
-    if (found.length) {
+    // category first: a clear category question with only a LOW-confidence product hit
+    // (no model match, topScore<6) should show the catalog, not a wrong single product
+    var cat = findCategory(t);
+    if (found.length && (topScore >= 6 || !cat)) {
       queueLead(a, found, lang, "product", null, text);
       return productReply(found[0], a, lang);
     }
-    // category / general capability questions
-    var cat = findCategory(t);
-    if (cat) { queueLead(a, found, lang, "category", null, text); return categoryReply(cat, lang); }
-    if (/\bmoq|minimal? order|minimum order|minimum quantity\b|起订量|起定量|最小起订|最低起订|起批/i.test(t)) { queueLead(a, found, lang, "moq", null, text); return phrase("moq_answer", lang) + esc(KB ? KB.policy.moq_default : "50 pcs (negotiable)") + " — negotiable for first orders to build a long-term partnership. Which product are you looking at? I can give you a price range too."; }
-    if (/\blead time|delivery time|how long|when.*arrive|how fast|production time|交货|納期|交期|发货时间|多久能|几天|交货期|d[eé]lai|lieferzeit|tiempo de entrega|teslimat/i.test(t)) { queueLead(a, found, lang, "leadtime", null, text); return phrase("leadtime_answer", lang); }
+    if (cat) {
+      if (found.length) { a.tags.push("product:" + found[0].category.toLowerCase().replace(/ /g, "-")); }
+      queueLead(a, found.length ? found : [], lang, "category", null, text);
+      return categoryReply(cat, lang);
+    }
+    var _isMoqQ = /\bmoq|minimal? order|minimum order|minimum quantity\b|起订量|起定量|最小起订|最低起订|起批/i.test(t);
+    var _isLtQ = /\blead time|delivery time|how long|when.*arrive|how fast|production time|交货|納期|交期|发货时间|多久能|几天|交货期|d[eé]lai|lieferzeit|tiempo de entrega|teslimat/i.test(t);
+    if (_isMoqQ || _isLtQ) {
+      queueLead(a, found, lang, _isMoqQ ? "moq" : "leadtime", null, text);
+      var _parts = [];
+      if (_isMoqQ) { var _mdef = (lang === "zh") ? (KB ? KB.policy.moq_default_zh : "50 支（首单可协商）") : (KB ? KB.policy.moq_default : "50 pcs (negotiable)"); _parts.push(phrase("moq_answer", lang) + esc(_mdef) + " " + phrase("moq_tail", lang)); }
+      if (_isLtQ) _parts.push(phrase("leadtime_answer", lang));
+      if (_parts.length < 2) _parts.push(phrase("lead_ask", lang));
+      return _parts.join("<br>");
+    }
     if (/\bprice|pricing|cost|how much|cheapest|precio|preis|prix|pre[çc]o|fiyat|多少钱|多少块|价格|价位|报价|便宜|贵|价格范围|成本|单价/i.test(t)) {
       queueLead(a, found, lang, "price", null, text);
       var cats = (KB ? KB.products : []);
@@ -310,13 +341,13 @@
       return phrase("greeting", lang);
     }
     if (/\bthank|thanks|merci|danke|gracias|obrigado|\u306f\u305a\u304b\u3057|\u591a\u8bda|谢谢|多谢|感谢/i.test(t)) {
-      return phrase("thanks_answer", lang) + phrase("lead_ask", lang);
+      return phrase("thanks_answer", lang) + (window._ynLeadDone ? "" : " " + phrase("lead_ask", lang));
     }
 
     // default: try category from product names, else greeting + lead ask
     queueLead(a, found, lang, "general", null, text);
-    var lines = [phrase("greeting", lang), phrase("lead_ask", lang)];
-    return lines.join("<br>");
+    var lines = [phrase("greeting", lang), window._ynLeadDone ? "" : phrase("lead_ask", lang)];
+    return lines.filter(Boolean).join("<br>");
   }
 
   /* lead capture: score-driven */
@@ -325,8 +356,8 @@
     var mid = a.score >= 45;
     if (force) { high = high || true; mid = true; }
     if (!high && !mid) return;
-    // if already collecting or already have contact, don't re-ask repeatedly
-    if (leadState) return;
+    // if already collecting / already captured this session, don't re-ask
+    if (leadState || window._ynLeadDone) return;
     if ((a.score >= 45 || force) && !window._ynLeadAsked) {
       window._ynLeadAsked = true;
       // Seed `partial` with the triggering message so any name/company/email/qty
@@ -341,7 +372,7 @@
   var pendingLead = null;
 
   function finishLead(lang) {
-    var ls = leadState; leadState = null;
+    var ls = leadState; leadState = null; window._ynLeadDone = true;
     // Safety net: re-scan the accumulated transcript for contact/name/company/qty that
     // the per-message pass may have missed (e.g. details given in the very first message).
     var partial = ls.partial || "";
@@ -373,11 +404,13 @@
       status: (ls.why === "formal-terms" || ls.score >= CFG.highIntentScore) ? "PUSH_TO_SALES" : "pending"
     };
     var saved = saveLead(lead);
-    var out = phrase("lead_saved", ls.lang || lang).replace("{tags}", saved.tags.join(", "));
+    var _whyL = { product: "product inquiry", category: "catalog inquiry", price: "price inquiry", moq: "MOQ inquiry", leadtime: "lead-time inquiry", oem: "OEM / customization", sample: "sample request", shipping: "shipping inquiry", payment: "payment inquiry", "formal-terms": "formal quote request", general: "inquiry" };
+    var _friendly = [ls.product, ls.qty ? ls.qty + " pcs" : "", _whyL[ls.why] || ""].filter(Boolean).join(" · ") || "inquiry";
+    var out = phrase("lead_saved", ls.lang || lang).replace("{tags}", _friendly);
     pushMsg("bot", esc(out), true);
-    // high intent -> push card to human sales
+    // high intent -> reinforce follow-up commitment (no internal IDs/tags to customer)
     if (lead.status === "PUSH_TO_SALES") {
-      pushMsg("bot", "<strong>PRIORITY LEAD</strong> # " + esc(saved.id) + " — intent score " + lead.intent_score + "<br>Tags: " + esc(saved.tags.join(", ")) + "<br><em>Flagged for the sales team — they will follow up within one business day. Urgent? <a href='https://wa.me/" + CFG.whatsapp + "'>WhatsApp us now</a>.</em>", true);
+      pushMsg("bot", "<em>" + esc(phrase("handoff", ls.lang || lang)) + "</em>", true);
     }
   }
 

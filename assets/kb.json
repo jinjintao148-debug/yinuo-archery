@@ -1,5 +1,5 @@
 {
- "version": "5",
+ "version": "2026-12-08-chatbot-v2",
  "company": {
   "name_en": "Linyi Yinuo Archery Co., Ltd.",
   "brand": "Yinuo Archery",
@@ -63,10 +63,7 @@
     "beginner recurve",
     "木质",
     "木弓",
-    "入门",
-    "初学者",
-    "wooden",
-    "recurve"
+    "wooden"
    ]
   },
   {
@@ -492,7 +489,8 @@
     "s 630",
     "teen",
     "青少年",
-    "儿童"
+    "儿童",
+    "youth"
    ]
   },
   {
@@ -521,7 +519,8 @@
     "s 630",
     "反曲",
     "青少年",
-    "儿童"
+    "儿童",
+    "youth"
    ]
   },
   {
@@ -837,7 +836,7 @@
    "nl": "Dit vraagt ons verkoopteam. Ik heb je aanvraag gemarkeerd als PRIORITEITS-lead. Neem rechtstreeks contact op met de verkoop voor het snelste antwoord:\nWhatsApp: {wa}\nEmail: {email}",
    "th": "เรื่องนี้อยู่ในความรับผิดชอบของทีมขายครับ ผมได้ทำเครื่องหมายคำขอของคุณเป็นลีดสำคัญ (PRIORITY) กรุณาติดต่อทีมขายโดยตรง:\nWhatsApp: {wa}\nEmail: {email}",
    "vi": "Việc này cần đội ngũ bán hàng của chúng tôi. Tôi đã đánh dấu yêu cầu của bạn là lead ƯU TIÊN. Vui lòng liên hệ trực tiếp bộ phận bán hàng:\nWhatsApp: {wa}\nEmail: {email}",
-   "zh": "已为您标记为高意向询盘（意向分 {score}）。我们的销售顾问会在 1 个工作日内联系您确认正式报价、合同与特殊付款条款。紧急可加 WhatsApp：{wa}，或发邮件 {email}。"
+   "zh": "您的咨询已标记为高意向询盘。我们的销售顾问会在 1 个工作日内联系您确认正式报价、合同与特殊付款条款。紧急可加 WhatsApp：{wa}，或发邮件 {email}。"
   },
   "lead_ask": {
    "en": "I can prepare your inquiry for our sales team. May I have your name, company and email (or WhatsApp) so they can follow up quickly?",
@@ -857,20 +856,20 @@
    "zh": "为了给您更准确的价格和交期，方便留下您的姓名、公司名称和邮箱/WhatsApp 吗？"
   },
   "lead_saved": {
-   "en": "Thank you! Your inquiry is saved as a lead with tag: {tags}. Our team will contact you shortly. For anything urgent, WhatsApp us at {wa}.",
-   "es": "¡Gracias! Tu consulta está guardada como lead con etiqueta: {tags}. Nuestro equipo te contactará pronto. Para urgencias, escríbenos por WhatsApp: {wa}",
-   "fr": "Merci ! Votre demande est enregistrée comme lead avec le tag : {tags}. Notre équipe vous contactera bientôt. Urgence : WhatsApp {wa}",
-   "de": "Danke! Ihre Anfrage ist als Lead gespeichert mit Tag: {tags}. Unser Team meldet sich bald. Für dringende Fragen: WhatsApp {wa}",
-   "ru": "Спасибо! Ваш запрос сохранён как лид с тегом: {tags}. Команда свяжется с вами скоро. Срочно — WhatsApp: {wa}",
-   "pt": "Obrigado! Sua consulta foi salva como lead com a etiqueta: {tags}. Nossa equipe entrará em contato em breve. Urgência: WhatsApp {wa}",
-   "ja": "ありがとうございます！ご照会をリードとして保存しました（タグ: {tags}）。担当者から連絡します。緊急は WhatsApp {wa}",
-   "ko": "감사합니다! 요청이 리드로 저장되었습니다 (태그: {tags}). 곧 연락드리겠습니다. 급할 시 WhatsApp: {wa}",
-   "ar": "شكراً! تم حفظ استفسارك كرئيسية مع وسم: {tags}. سيتواصل معك الفريق قريباً. للاستعجال: WhatsApp {wa}",
-   "tr": "Teşekkürler! Talebiniz şu etiketle kaydedildi: {tags}. Ekibimiz kısa süre içinde ulaşacak. Acil: WhatsApp {wa}",
-   "it": "Grazie! La tua richiesta è salvata come lead con il tag: {tags}. Il team ti contatterà a breve. Per urgenze, scrivici su WhatsApp: {wa}",
-   "nl": "Bedankt! Je aanvraag is opgeslagen als lead met tag: {tags}. Ons team contacteert je binnenkort. Voor spoed: WhatsApp {wa}",
-   "th": "ขอบคุณครับ! คำขอของคุณถูกเก็บเป็นลีด พร้อมแท็ก: {tags} ทีมงานจะติดต่อกลับในเร็วนี้ หากเร่งด่วน: WhatsApp {wa}",
-   "vi": "Cảm ơn! Yêu cầu của bạn đã được lưu với nhãn: {tags}. Đội ngũ sẽ liên hệ sớm. Việc gấp: WhatsApp {wa}",
+   "en": "Thank you! Your inquiry ({tags}) is saved. Our team will contact you shortly. For anything urgent, WhatsApp us at {wa}.",
+   "es": "¡Gracias! Tu consulta ({tags}) está guardada. Nuestro equipo te contactará pronto. Para urgencias, escríbenos por WhatsApp: {wa}",
+   "fr": "Merci ! Votre demande ({tags}) est enregistrée. Notre équipe vous contactera bientôt. Urgence : WhatsApp {wa}",
+   "de": "Danke! Ihre Anfrage ({tags}) ist gespeichert. Unser Team meldet sich bald. Für dringende Fragen: WhatsApp {wa}",
+   "ru": "Спасибо! Ваш запрос ({tags}) сохранён. Команда свяжется с вами скоро. Срочно — WhatsApp: {wa}",
+   "pt": "Obrigado! Sua consulta ({tags}) foi salva. Nossa equipe entrará em contato em breve. Urgência: WhatsApp {wa}",
+   "ja": "ありがとうございます！ご照会（{tags}）を保存しました。担当者から連絡します。緊急は WhatsApp {wa}",
+   "ko": "감사합니다! 요청({tags})이 저장되었습니다. 곧 연락드리겠습니다. 급할 시 WhatsApp: {wa}",
+   "ar": "شكراً! تم حفظ استفسارك ({tags}). سيتواصل معك الفريق قريباً. للاستعجال: WhatsApp {wa}",
+   "tr": "Teşekkürler! Talebiniz ({tags}) kaydedildi. Ekibimiz kısa süre içinde ulaşacak. Acil: WhatsApp {wa}",
+   "it": "Grazie! La tua richiesta ({tags}) è salvata. Il team ti contatterà a breve. Per urgenze, scrivici su WhatsApp: {wa}",
+   "nl": "Bedankt! Je aanvraag ({tags}) is opgeslagen. Ons team contacteert je binnenkort. Voor spoed: WhatsApp {wa}",
+   "th": "ขอบคุณครับ! คำขอของคุณ ({tags}) ถูกเก็บไว้แล้ว ทีมงานจะติดต่อกลับในเร็วนี้ หากเร่งด่วน: WhatsApp {wa}",
+   "vi": "Cảm ơn! Yêu cầu của bạn ({tags}) đã được lưu. Đội ngũ sẽ liên hệ sớm. Việc gấp: WhatsApp {wa}",
    "zh": "收到，{tags}。询盘已记录，我们会在 1 个工作日内回复您。"
   },
   "not_found": {
@@ -1093,6 +1092,40 @@
    "th": "คำถามที่ดี — ราคาสินค้าดูแลโดยทีมขายโดยตรงเพื่อให้คุณได้รับใบเสนอราคาที่รวดเร็วและแม่นยำ ฉันจะลงทะเบียนคำถามนี้为先优 ขอจำนวน ประเทศเป้าหมาย และอีเมลหรือWhatsApp จากคุณด้วยค่ะ\nWhatsApp: {wa}\nEmail: {email}",
    "vi": "Câu hỏi hay — giá cả do đội ngũ kinh doanh xử lý trực tiếp để bạn nhận báo giá nhanh và chính xác. Tôi đã đánh dấu yêu cầu này là ưu tiên. Vui lòng cho biết số lượng, thị trường và email hoặc WhatsApp.\nWhatsApp: {wa}\nEmail: {email}",
    "zh": "好问题——价格由我们的销售顾问亲自处理，为您快速提供准确报价。我已将本次询价标记为优先，请留下数量、目标市场和邮箱或WhatsApp，我们会尽快跟进。\nWhatsApp: {wa}\nEmail: {email}"
+  },
+  "price_intro": {
+   "en": "Here are our indicative price ranges (FOB, for reference only — formal quotes come from our sales team):",
+   "zh": "以下是我们的参考价格区间（FOB，仅供参考，正式报价由销售团队提供）：",
+   "es": "Estos son nuestros rangos de precio indicativos (FOB, solo de referencia — las ofertas formales las hace nuestro equipo de ventas):",
+   "fr": "Voici nos fourchettes de prix indicatives (FOB, à titre indicatif — les devis formels sont fournis par notre équipe commerciale) :",
+   "de": "Hier sind unsere unverbindlichen Preisspannen (FOB, nur als Richtwert — formelle Angebote stammen von unserem Vertriebsteam):",
+   "ru": "Вот наши ориентировочные ценовые диапазоны (FOB, только для справки — официальные предложения от нашего отдела продаж):",
+   "pt": "Here are our indicative price ranges (FOB, for reference only — formal quotes come from our sales team):",
+   "ja": "Here are our indicative price ranges (FOB, for reference only — formal quotes come from our sales team):",
+   "ko": "Here are our indicative price ranges (FOB, for reference only — formal quotes come from our sales team):",
+   "ar": "Here are our indicative price ranges (FOB, for reference only — formal quotes come from our sales team):",
+   "tr": "Here are our indicative price ranges (FOB, for reference only — formal quotes come from our sales team):",
+   "it": "Here are our indicative price ranges (FOB, for reference only — formal quotes come from our sales team):",
+   "nl": "Here are our indicative price ranges (FOB, for reference only — formal quotes come from our sales team):",
+   "th": "Here are our indicative price ranges (FOB, for reference only — formal quotes come from our sales team):",
+   "vi": "Here are our indicative price ranges (FOB, for reference only — formal quotes come from our sales team):"
+  },
+  "moq_tail": {
+   "en": "Negotiable for first orders to build a long-term partnership. Which product are you looking at?",
+   "zh": "首次订单可协商，我们看重长期合作。请问您在看哪款产品？",
+   "es": "Negociable para primeros pedidos. ¿Qué producto te interesa?",
+   "fr": "Négociable pour une première commande. Quel produit vous intéresse ?",
+   "de": "Verhandelbar für Erstbestellungen. Welches Produkt interessiert Sie?",
+   "ru": "Гибко при первом заказе. Какой продукт вас интересует?",
+   "pt": "Negotiable for first orders to build a long-term partnership. Which product are you looking at?",
+   "ja": "Negotiable for first orders to build a long-term partnership. Which product are you looking at?",
+   "ko": "Negotiable for first orders to build a long-term partnership. Which product are you looking at?",
+   "ar": "Negotiable for first orders to build a long-term partnership. Which product are you looking at?",
+   "tr": "Negotiable for first orders to build a long-term partnership. Which product are you looking at?",
+   "it": "Negotiable for first orders to build a long-term partnership. Which product are you looking at?",
+   "nl": "Negotiable for first orders to build a long-term partnership. Which product are you looking at?",
+   "th": "Negotiable for first orders to build a long-term partnership. Which product are you looking at?",
+   "vi": "Negotiable for first orders to build a long-term partnership. Which product are you looking at?"
   }
  },
  "category_names_zh": {

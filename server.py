@@ -257,10 +257,71 @@ def run_speed_test():
     return out
 
 
-# ---- publish (一键发布 Railway) ----
+# ---- blog management ----
+BLOG_DIR = os.path.join(BASE, "blog")
+BLOG_RECYCLE = os.path.join(BASE, "_blog_recycle")
+os.makedirs(BLOG_RECYCLE, exist_ok=True)
+
+
+def list_blog():
+    """Scan blog/*.html -> [{file, title, date}] (newest first). index.html excluded."""
+    out = []
+    if os.path.isdir(BLOG_DIR):
+        for f in sorted(os.listdir(BLOG_DIR)):
+            if not f.endswith(".html") or f == "index.html":
+                continue
+            full = os.path.join(BLOG_DIR, f)
+            title = f
+            try:
+                t = open(full, encoding="utf-8", errors="replace").read(4000)
+                m = _re.search(r"<title>([^<]+)</title>", t, _re.I)
+                if m:
+                    title = m.group(1).strip()
+            except Exception:
+                pass
+            out.append({"file": f, "title": title, "date": _time.strftime("%Y-%m-%d %H:%M",
+                                                                         _time.localtime(os.path.getmtime(full)))})
+    out.sort(key=lambda x: x["file"], reverse=True)
+    return out
+
+
+def blog_recycle(file_name):
+    """Move blog/<file_name> into _blog_recycle/. Returns (ok, message)."""
+    if not file_name or "/" in file_name or "\\" in file_name or file_name.startswith("."):
+        return False, "invalid file name"
+    src = os.path.join(BLOG_DIR, file_name)
+    if not os.path.isfile(src) or not file_name.endswith(".html") or file_name == "index.html":
+        return False, "file not found in blog/"
+    dest = os.path.join(BLOG_RECYCLE, file_name)
+    if os.path.exists(dest):
+        n = 1
+        stem, ext = os.path.splitext(file_name)
+        while os.path.exists(dest):
+            dest = os.path.join(BLOG_RECYCLE, "%s.%d%s" % (stem, n, ext))
+            n += 1
+    os.replace(src, dest)
+    audit("blog_recycle", {"file": file_name, "to": dest})
+    return True, "moved to _blog_recycle/"
+
+
+def run_regen_sitemap():
+    """Run scripts/regen_sitemap.py; returns (ok, message)."""
+    script = os.path.join(BASE, "scripts", "regen_sitemap.py")
+    try:
+        r = _subprocess.run([sys.executable, script], cwd=BASE,
+                            capture_output=True, text=True, timeout=120)
+        out = ((r.stdout or "") + (r.stderr or "")).strip()
+        return r.returncode == 0, out[-300:] or ("ok" if r.returncode == 0 else "failed")
+    except Exception as e:
+        return False, "regen_sitemap error: %s" % e
+
+
 def run_publish():
     def sh(cmd, cwd=BASE):
         return _subprocess.run(cmd, cwd=cwd, shell=True, capture_output=True, text=True, timeout=900)
+    # auto-regenerate sitemap.xml before committing (blog/ included)
+    sm_ok, sm_msg = run_regen_sitemap()
+    sm_note = ("sitemap 已自动更新 ✅\n" if sm_ok else "⚠ sitemap 重新生成失败(%s)\n" % sm_msg)
     r0 = sh("git add -A")
     r1 = sh("git diff --cached --quiet")
     if r1.returncode == 0:
@@ -273,7 +334,7 @@ def run_publish():
     if r3.returncode != 0:
         return {"ok": False, "message": "railway up 失败: " + tail[-400:]}
     audit("publish", {"commit": (r2.stdout or "").split()[-1] if r2.stdout else "?"})
-    return {"ok": True, "published": True, "message": "已提交并发布成功 ✅ 约 30 秒后线上生效: " + tail[-200:]}
+    return {"ok": True, "published": True, "message": sm_note + "已提交并发布成功 ✅ 约 30 秒后线上生效: " + tail[-200:]}
 
 
 def review_decision(item_id, approve, reviewer="admin"):
@@ -380,6 +441,11 @@ class Handler(SimpleHTTPRequestHandler):
             self._json(res, 200 if res.get("ok") else 400)
         elif path == "/api/publish":
             self._json(run_publish())
+        elif path == "/api/blog_delete":
+            ok, msg = blog_recycle(body.get("file", ""))
+            if ok:
+                run_regen_sitemap()  # keep sitemap in sync right away
+            self._json({"ok": ok, "message": msg}, 200 if ok else 400)
         elif path == "/api/review":
             ok, msg = review_decision(body.get("id"), body.get("approve", False), body.get("reviewer", "admin"))
             self._json({"ok": ok, "message": msg}, 200 if ok else 404)
@@ -441,6 +507,11 @@ class Handler(SimpleHTTPRequestHandler):
                         except Exception:
                             pass
             self._json({"ok": True, "subscribers": subs, "count": len(subs)})
+        elif path == "/api/blog_list":
+            self._json({"ok": True, "posts": list_blog()})
+        elif path == "/api/sitemap_regen":
+            ok, msg = run_regen_sitemap()
+            self._json({"ok": ok, "message": msg}, 200 if ok else 500)
         else:
             # serve static; fall back to 404.html for missing files
             fpath = os.path.join(BASE, path.lstrip("/"))
@@ -640,6 +711,17 @@ h3{font-size:13px;margin:0 0 12px;color:#555;text-transform:uppercase;letter-spa
     <p class="sub">每条线索都保存了机器人和访客的完整对话。点「查看聊天」展开。</p>
     <div id="chat_logs" style="margin-top:12px"><p class="sub">加载中…</p></div>
   </div>
+
+  <div class="card">
+    <h3>⑨ 博客管理（blog/ 目录）</h3>
+    <p class="sub">扫描 blog/ 下的文章：可预览、可删除。删除不直接删文件，而是移入 _blog_recycle/ 回收站（误删可手动恢复）。sitemap.xml 会在发布时自动重新生成（含 blog/ 全部文章）。</p>
+    <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <button class="sec" onclick="loadBlog()">↻ 刷新列表</button>
+      <button class="sec" onclick="regenSitemap()">🗺 立即重新生成 sitemap</button>
+      <span id="m_blog" class="msg" style="margin-top:0"></span>
+    </div>
+    <div id="blog_list" style="margin-top:12px"><p class="sub">加载中…</p></div>
+  </div>
 </main>
 <script>
 var DATA={content:null,pending:[]};
@@ -736,6 +818,31 @@ function renderChatLogs(){
     return tr;
   }).join("");
   el.innerHTML=html;
+}
+/* ---- ⑨ 博客管理 ---- */
+async function loadBlog(){
+  var el=$("blog_list");
+  try{
+    var r=await fetch("/api/blog_list");var j=await r.json();
+    var P=j.posts||[];
+    if(!P.length){el.innerHTML='<p class="sub">暂无博客（blog/ 目录下没有文章）。</p>';return;}
+    el.innerHTML="<table><tr><th>文件</th><th>标题</th><th>日期</th><th>操作</th></tr>"+P.map(function(p){
+      return "<tr><td><code>"+esc(p.file)+"</code></td><td>"+esc(p.title)+"</td><td>"+esc(p.date)+"</td>"
+        +"<td><a href=\"/blog/"+esc(p.file)+"\" target=\"_blank\" rel=\"noopener\">预览 ↗</a> "
+        +"<button class=\"no\" style=\"padding:5px 12px;font-size:12px\" onclick=\"delBlog('"+esc(p.file)+"')\">删除</button></td></tr>";
+    }).join("")+"</table>";
+  }catch(e){el.innerHTML='<p class="sub">加载失败: '+esc(e)+"</p>";}
+}
+function delBlog(file){
+  if(!confirm("确定删除这篇博客吗？\n\n"+file+"\n\n（不会直接删文件，移入 _blog_recycle/ 回收站，可手动恢复）"))return;
+  fetch("/api/blog_delete",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({file:file})})
+    .then(function(r){return r.json()})
+    .then(function(j){flash("m_blog",j.message,j.ok?"ok":"err");loadBlog();});
+}
+async function regenSitemap(){
+  flash("m_blog","正在重新生成 sitemap.xml …","info");
+  var r=await fetch("/api/sitemap_regen");var j=await r.json();
+  flash("m_blog",j.message+(j.ok?"":"（失败）"),j.ok?"ok":"err");
 }
 /* ---- ⑦ 发布 ---- */
 async function publish(){
@@ -855,7 +962,7 @@ var st=document.createElement("style");
 st.textContent="@keyframes grow{from{height:0}}@keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}";
 document.head.appendChild(st);
 
-load();loadLeads();renderChatLogs();loadTraffic();initImages();runSpeed();
+load();loadLeads();renderChatLogs();loadTraffic();initImages();runSpeed();loadBlog();
 </script></body></html>
 """
 

@@ -1,0 +1,37 @@
+{
+  "_说明": "任务卡契约 · 调度总控分派子任务的最小单位。子智能体收到的是带验收标准的结构化任务，不是自然语言。",
+  "_原则": "调度总控只能产出任务卡与'建议'，不可直接修改广告预算/发送正式报价/承诺价格账期(对齐V1.0文档红线)。",
+  "task_card": {
+    "task_id": "T-YYYY-NNNN",
+    "goal": "本卡服务的上级增长目标(引用目标ID)",
+    "decomposition": "目标拆解: 上级目标 → 本卡要达成的一层指标",
+    "agent": "执行子智能体ID (shichangseodongchazhinengti-ifc4 / neirongshengchanchafazhinengti / 付费广告 / senior-developer)",
+    "agent_role_doc": "对应V1.0文档角色名",
+    "action": "具体动作(动词开头，可执行)",
+    "input": {
+      "类目": "",
+      "地区": "",
+      "词表引用": "seo/下对应文件",
+      "素材引用": ""
+    },
+    "depends_on": ["前置task_id，无则[]"],
+    "budget": null,
+    "kpi": {
+      "输出物": "明确交付物(词表/5篇内容/3组广告)",
+      "完成时限": "24h / 72h"
+    },
+    "acceptance": "验收标准(对照 metrics_dict.json 指标名 + 具体数值)",
+    "iteration": {
+      "scale_up_if": "达标条件 → 调度'建议'放大(不直接执行花钱)",
+      "adjust_if": "不达标条件 → 调度'建议'调整方向",
+      "rollback_if": "异常/回滚条件"
+    },
+    "guardrail": {
+      "本卡是否涉及花钱": "true/false",
+      "是否涉及报价价格账期": "true/false",
+      "需人工审批": "涉及上述任一项则=true，列出审批事项"
+    },
+    "created_at": "ISO时间",
+    "created_by": "调度总控"
+  }
+}

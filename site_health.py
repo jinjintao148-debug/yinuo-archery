@@ -87,9 +87,10 @@ for page in pages:
         src = m.group(1).strip()
         if is_external(src) or src.startswith("data:"):
             continue
-        # resolve relative
+        # resolve relative (strip cache-buster ?v=... before filesystem check)
+        src_clean = src.split("?")[0]
         d = os.path.dirname(page)
-        ipath = os.path.normpath(os.path.join(d, src)).replace("\\", "/")
+        ipath = os.path.normpath(os.path.join(d, src_clean)).replace("\\", "/")
         if not os.path.exists(os.path.join(BASE, ipath)):
             report["broken_images"].append({"page": page, "src": src})
         else:

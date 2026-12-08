@@ -1,0 +1,84 @@
+{
+  "_说明": "全链路统一指标字典 · 唯一权威口径。任何智能体/大屏汇报指标必须带指标名并按此公式计算，禁止自定义口径。",
+  "_版本": "V1.0",
+  "_更新时间": "2026-12-08",
+  "_原则": "只读口径定义，不含业务数据。广告投放接入后必须沿用此字典，避免市场/内容/投放三方各算各的。",
+  "metrics": {
+    "pages_viewed": {
+      "name": "页面浏览量",
+      "formula": "beacon.jsonl 总记录数",
+      "source": "data/beacon.jsonl",
+      "owner": "独立站站内运营",
+      "alert_below": null
+    },
+    "unique_visitors_proxy": {
+      "name": "访客数(代理)",
+      "formula": "beacon.jsonl 去重(ts前8位+ua哈希)，GA4接入后替换为GA4真实UV",
+      "source": "data/beacon.jsonl",
+      "owner": "独立站站内运营",
+      "note": "GA4 接入前用代理值，接入后以GA4为准"
+    },
+    "conversion_rate": {
+      "name": "转化率",
+      "formula": "留资线索数(leads.jsonl) / 独立访客数",
+      "source": "data/leads.jsonl + data/beacon.jsonl",
+      "owner": "独立站站内运营",
+      "target_hint": "B2B外贸站 1%-3% 为健康区间(参考值，置信度需按实际校准)"
+    },
+    "high_intent_lead_rate": {
+      "name": "高意向线索占比",
+      "formula": "高意向线索数(score>=70 或 status=PUSH_TO_SALES) / 全部线索数",
+      "source": "data/leads.jsonl",
+      "owner": "到站咨询&线索承接",
+      "score_scale": "0-100，高意向阈值=70"
+    },
+    "lead_dry_days": {
+      "name": "线索断流天数",
+      "formula": "今天 - leads.jsonl最后一条ts",
+      "source": "data/leads.jsonl",
+      "owner": "调度总控",
+      "alert_above_days": 14
+    },
+    "subscribers_total": {
+      "name": "订阅/挽回人数",
+      "formula": "subscribers.jsonl 总记录数",
+      "source": "data/subscribers.jsonl",
+      "owner": "内容生产&分发"
+    },
+    "page_speed_ms": {
+      "name": "页面加载速度",
+      "formula": "speed_log.jsonl 最新采样(毫秒)",
+      "source": "data/speed_log.jsonl",
+      "owner": "独立站站内运营",
+      "alert_above_ms": 3000
+    },
+    "live_status": {
+      "name": "线上存活",
+      "formula": "线上URL探活，HTTP 200=存活",
+      "source": "线上URL",
+      "owner": "调度总控",
+      "alert": "非200或不可达=P0"
+    },
+    "ad_spend": {
+      "name": "广告花费",
+      "formula": "广告侧回流花费合计(待接入)",
+      "source": "data/ad_data.jsonl (待付费广告智能体接入后生成)",
+      "owner": "付费广告",
+      "status": "PENDING_INTAKE"
+    },
+    "cac": {
+      "name": "获客成本 CAC",
+      "formula": "广告花费 / 广告带来的新增客户数",
+      "source": "data/ad_data.jsonl + data/leads.jsonl (待广告接入)",
+      "owner": "付费广告",
+      "status": "PENDING_INTAKE"
+    },
+    "roas": {
+      "name": "广告投资回报率 ROAS",
+      "formula": "广告归因GMV / 广告花费",
+      "source": "data/ad_data.jsonl (待广告接入)",
+      "owner": "付费广告",
+      "status": "PENDING_INTAKE"
+    }
+  }
+}

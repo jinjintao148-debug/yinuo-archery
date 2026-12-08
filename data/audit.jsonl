@@ -27,3 +27,18 @@
 {"ts": "2026-12-07T05:28:44.828578+00:00", "event": "image_upload", "detail": {"file": "p09_main.jpg", "size": 116060, "bust": "1796621324", "bust_ok": true}}
 {"ts": "2026-12-07T06:14:20.176658+00:00", "event": "lead", "detail": {"why": null, "score": null, "status": null}}
 {"ts": "2026-12-07T06:58:25.943179+00:00", "event": "lead", "detail": {"why": null, "score": null, "status": null}}
+{"ts": "2026-12-07T07:44:27.748136+00:00", "event": "lead", "detail": {"why": null, "score": null, "status": null}}
+{"ts": "2026-12-07T08:34:33.238697+00:00", "event": "lead", "detail": {"why": null, "score": null, "status": null}}
+{"ts": "2026-12-07T08:53:54.523005+00:00", "event": "lead", "detail": {"why": null, "score": null, "status": null}}
+{"ts": "2026-12-07T09:23:47.474909+00:00", "event": "lead", "detail": {"why": "heartbeat-test", "score": 0, "status": "test"}}
+{"ts": "2026-12-07T09:26:32.236331+00:00", "event": "lead", "detail": {"why": null, "score": null, "status": null}}
+{"ts": "2026-12-07T09:44:16.380957+00:00", "event": "lead", "detail": {"why": null, "score": null, "status": null}}
+{"ts": "2026-12-07T10:42:50.235636+00:00", "event": "lead", "detail": {"why": null, "score": null, "status": null}}
+{"ts": "2026-12-07T11:18:24.378821+00:00", "event": "lead", "detail": {"why": null, "score": null, "status": null}}
+{"ts": "2026-12-07T12:28:42.065390+00:00", "event": "lead", "detail": {"why": null, "score": null, "status": null}}
+{"ts": "2026-12-07T13:25:54.182094+00:00", "event": "lead", "detail": {"why": null, "score": null, "status": null}}
+{"ts": "2026-12-07T13:37:58.837400+00:00", "event": "lead", "detail": {"why": null, "score": null, "status": null}}
+{"ts": "2026-12-07T17:57:07.755709+00:00", "event": "lead", "detail": {"why": null, "score": null, "status": null}}
+{"ts": "2026-12-08T01:50:09.635637+00:00", "event": "lead", "detail": {"why": null, "score": null, "status": null}}
+{"ts": "2026-12-08T03:35:26.689703+00:00", "event": "lead", "detail": {"why": null, "score": null, "status": null}}
+{"ts": "2026-12-08T05:40:20.937843+00:00", "event": "blog_recycle", "detail": {"file": "_admin_test_tmp.html", "to": "C:\\Users\\Lenovo\\.nxnosv5-staff\\1c87e9980\\workspace\\foreign-site\\_blog_recycle\\_admin_test_tmp.html"}}

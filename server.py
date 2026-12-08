@@ -17,6 +17,11 @@ import re as _re
 import base64 as _base64
 import subprocess as _subprocess
 import time as _time
+import shutil as _shutil
+try:
+    from PIL import Image  # 后台换图自动调规格 (requirements.txt 已声明; 缺失则降级原样直写)
+except ImportError:
+    Image = None
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 # Railway mounts a persistent volume at /data (survives redeploys/restarts).
@@ -188,7 +193,72 @@ def traffic_summary():
     }
 
 
-# ---- image upload (拖图换图) ----
+# ---- image upload (拖图换图 + 自动调规格) ----
+MAIN_SPEC = (900, 1218)    # 主图规格: 全站主图41%的主流尺寸 (900x1218 竖图)
+DETAIL_SPEC = (900, 900)   # 细节图规格: 全站细节图主流为900x900方图
+HERO_SPEC_W = 1600         # 大图类(cover/hero): 只限宽, 保留原比例
+
+
+def _auto_fit(img, kind):
+    """把任意图片自动调成站点规格: 居中裁剪到目标比例 -> 缩放到目标尺寸 -> RGB白底.
+    返回 (new_img, notes). kind: 'main'/'detail'/'other'."""
+    notes = []
+    w, h = img.size
+    if kind == "main":
+        tw, th = MAIN_SPEC
+    elif kind == "detail":
+        tw, th = DETAIL_SPEC
+    else:
+        tw, th = (w, h)
+        if w > HERO_SPEC_W:
+            th = int(h * HERO_SPEC_W / w)
+            tw = HERO_SPEC_W
+    # 1) 居中裁剪到目标比例 (保住中间主体, 裁掉多余边)
+    target_ratio = tw / th
+    cur_ratio = w / h
+    if abs(cur_ratio - target_ratio) > 0.02:
+        if cur_ratio > target_ratio:  # 图太宽 -> 裁左右
+            nw = int(h * target_ratio)
+            x0 = (w - nw) // 2
+            img = img.crop((x0, 0, x0 + nw, h))
+            notes.append("宽图居中裁剪: %dx%d 去左右各%dpx" % (w, h, (w - nw) // 2))
+        else:  # 图太长 -> 裁上下
+            nh = int(w / target_ratio)
+            y0 = (h - nh) // 2
+            img = img.crop((0, y0, w, y0 + nh))
+            notes.append("长图居中裁剪: %dx%d 去上下各%dpx" % (w, h, (h - nh) // 2))
+    # 2) 缩放到目标尺寸
+    img = img.resize((tw, th), Image.LANCZOS)
+    notes.append("缩放定稿: %dx%d" % (tw, th))
+    # 3) 白底压平 (透明/灰底/彩底 -> 统一白底, 符合商品图红线)
+    if img.mode in ("RGBA", "LA", "PA") or (img.mode == "P" and "transparency" in img.info):
+        bg = Image.new("RGB", img.size, (255, 255, 255))
+        bg.paste(img, mask=img.convert("RGBA").split()[-1])
+        img = bg
+        notes.append("透明底已压成白底")
+    elif img.mode != "RGB":
+        img = img.convert("RGB")
+    return img, notes
+
+
+def _redline_qc(img, kind):
+    """商品图红线自动预检. 返回 (issues, warnings)."""
+    issues, warns = [], []
+    w, h = img.size
+    if kind == "main" and (w, h) != MAIN_SPEC:
+        issues.append("主图尺寸 %dx%d 与规格 %dx%d 不一致" % (w, h, MAIN_SPEC[0], MAIN_SPEC[1]))
+    if kind == "detail" and (w, h) != DETAIL_SPEC:
+        issues.append("细节图尺寸 %dx%d 与规格 %dx%d 不一致" % (w, h, DETAIL_SPEC[0], DETAIL_SPEC[1]))
+    px = img.convert("RGB")
+    corners = [px.getpixel(p) for p in ((2, 2), (w - 3, 2), (2, h - 3), (w - 3, h - 3))]
+    nonwhite = sum(1 for r, g, b in corners if min(r, g, b) < 235)
+    if nonwhite >= 3:
+        issues.append("四角%d处非白底 — 商品图红线要求白底 (原图可能带背景色/阴影, 换一张或先抠图)" % nonwhite)
+    elif nonwhite:
+        warns.append("部分角点非纯白(%d/4), 已放行, 建议人工瞄一眼" % nonwhite)
+    return issues, warns
+
+
 def handle_image_upload(headers, raw):
     ctype = headers.get("Content-Type") or ""
     if "multipart/form-data" not in ctype:
@@ -200,40 +270,85 @@ def handle_image_upload(headers, raw):
     parts = raw.split(boundary)
     name = filename = None
     body = None
+    fields = {}
     for part in parts:
         if b"Content-Disposition" not in part:
             continue
         head, _, rest = part.partition(b"\r\n\r\n")
         rest = rest.rstrip(b"\r\n")
-        nm = _re.search(r'name="([^"]+)"', head.decode("utf-8", "replace"))
-        fn = _re.search(r'filename="([^"]*)"', head.decode("utf-8", "replace"))
-        if nm and fn:
-            name, filename, body = nm.group(1), fn.group(1), rest
+        head_s = head.decode("utf-8", "replace")
+        nm = _re.search(r'name="([^"]+)"', head_s)
+        fn = _re.search(r'filename="([^"]*)"', head_s)
+        if not nm:
+            continue
+        if fn and fn.group(1):
+            name, filename, body = nm.group(1), fn.group(1), rest      # 文件部件
+        else:
+            fields[nm.group(1)] = rest.decode("utf-8", "replace")       # 文本字段(如 target)
     if not filename or not body:
         return {"ok": False, "error": "未收到文件"}
     base = os.path.basename(filename)
-    # 只允许替换站点现有图片: 优先 assets/images/archery/, 其次 assets/images/, 防止乱写路径
+    target_name = fields.get("target") or ""
+    def _find(sub, fname):
+        cand = os.path.join("assets", "images", sub, fname) if sub else os.path.join("assets", "images", fname)
+        return cand if os.path.isfile(os.path.join(BASE, cand)) else None
     target_rel = None
     for sub in ("archery", ""):
-        cand = os.path.join("assets", "images", sub, base) if sub else os.path.join("assets", "images", base)
-        if os.path.exists(os.path.join(BASE, cand)) and os.path.isfile(os.path.join(BASE, cand)):
-            target_rel = cand
+        if target_name and _find(sub, target_name):
+            target_rel = _find(sub, target_name)        # 前端指定: 任意图名 -> 替换指定目标
+        elif _find(sub, base):
+            target_rel = _find(sub, base)               # 回退: 同名替换
+        if target_rel:
             break
     if not target_rel:
-        return {"ok": False, "error": "图片不存在: " + base + " (只能替换已有图片, 不能新建)"}
+        return {"ok": False, "error": "目标图片不存在: " + (target_name or base) + " (只能替换已有图片, 不能新建)"}
     target = os.path.join(BASE, target_rel)
     # 大小限制 12MB
     if len(body) > 12 * 1024 * 1024:
         return {"ok": False, "error": "文件超过 12MB, 请压缩后再传"}
+    # ---- 自动调规格管线: 任意图 -> 居中裁到站点比例 -> 缩放定稿 -> 白底 -> 红线预检 (PIL 缺失则原样直写) ----
+    notes, issues, warns = [], [], []
+    proc = "raw(PIL缺失,已原样直写)"
+    try:
+        import io as _io
+        from PIL import Image as _Img
+        img = _Img.open(_io.BytesIO(body))
+        img.load()
+        tname = os.path.basename(target_rel)
+        if "_main" in tname:
+            kind = "main"
+        elif _re.search(r"_d\d\.(jpg|jpeg|png|webp)$", tname, _re.I):
+            kind = "detail"
+        else:
+            kind = "other"
+        img, notes = _auto_fit(img, kind)
+        issues, warns = _redline_qc(img, kind)
+        if issues:
+            return {"ok": False, "error": "红线预检未过: " + "; ".join(issues) + " — 已放弃写入, 请换一张更合适的图", "qc": notes + issues}
+        buf = _io.BytesIO()
+        img.save(buf, "JPEG", quality=85, optimize=True)
+        body = buf.getvalue()
+        proc = "auto(" + kind + ")->%dx%d" % img.size
+    except ImportError:
+        warns = ["环境缺 Pillow, 未自动调规格"]
+    except Exception as e:
+        return {"ok": False, "error": "图片解析失败(不是有效图片?): " + str(e)[:120]}
+    # 写入前备份旧图 (同目录 _img_backup_<ts>/, 可回滚)
+    try:
+        bdir = os.path.join(os.path.dirname(target), "_img_backup_%d" % int(_time.time()))
+        os.makedirs(bdir, exist_ok=True)
+        _shutil.copy2(target, os.path.join(bdir, os.path.basename(target)))
+    except Exception:
+        pass
     with open(target, "wb") as f:
         f.write(body)
     # 自动处理缓存: 图片内容变了, 全站 ?v= 版本号立刻刷新, 浏览器不会再拿旧图
     bust_ver = str(int(_time.time()))
     r = _subprocess.run("python ../bust_all.py " + bust_ver, cwd=BASE, shell=True, capture_output=True, text=True, timeout=300)
     bust_ok = r.returncode == 0
-    audit("image_upload", {"file": base, "size": len(body), "bust": bust_ver, "bust_ok": bust_ok})
-    return {"ok": True, "file": base, "relpath": target_rel.replace(os.sep, "/"), "size": len(body),
-            "cache_bust": bust_ver, "cache_bust_ok": bust_ok}
+    audit("image_upload", {"file": os.path.basename(target_rel), "from": base, "size": len(body), "proc": proc, "qc": notes + warns, "bust": bust_ver, "bust_ok": bust_ok})
+    return {"ok": True, "file": os.path.basename(target_rel), "from": base, "relpath": target_rel.replace(os.sep, "/"), "size": len(body),
+            "processed": proc, "auto_notes": notes + warns, "cache_bust": bust_ver, "cache_bust_ok": bust_ok}
 
 
 # ---- speed test (后台实时测速) ----
@@ -670,10 +785,10 @@ h3{font-size:13px;margin:0 0 12px;color:#555;text-transform:uppercase;letter-spa
         <select id="img_sel" style="min-height:120px"></select>
       </div>
       <div style="flex:1">
-        <label>新图拖到这里（或点击选择文件）· 仅替换同名图片</label>
+        <label>新图拖到这里（或点击选择文件）· 随便什么文件名都行，自动调成站点规格</label>
         <div id="drop_zone" style="border:2px dashed #b45309;border-radius:10px;padding:28px;text-align:center;background:#fffbeb;cursor:pointer;min-height:120px">
           <div style="font-size:34px">🖼️</div>
-          <div style="margin-top:6px;color:#92400e">拖新图到此处 · JPG/PNG/WebP · ≤12MB</div>
+          <div style="margin-top:6px;color:#92400e">拖新图到此处 · 任意文件名/JPG/PNG · ≤12MB · 自动裁规格+白底+红线预检</div>
           <div id="drop_name" style="margin-top:6px;font-size:12px;color:#555"></div>
         </div>
         <input type="file" id="img_file" accept="image/*" style="display:none">
@@ -917,15 +1032,12 @@ function initDrop(){
 function doUpload(file){
   var name=$("img_sel").value;
   var dropName=$("drop_name");
-  if(file.name!==name){
-    dropName.innerHTML='<span style="color:#b91c1c">⚠ 文件名要一致才能替换。请先把图片重命名为 <b>'+name+'</b>（原文件名，不能改）。你选的是: '+file.name+'</span>';
-    return;
-  }
-  dropName.textContent="上传中: "+file.name+" ("+(file.size/1024).toFixed(0)+"KB) …";
-  var fd=new FormData();fd.append("file",file);
+  dropName.textContent="上传中: "+file.name+" → 替换 "+name+"（自动调规格）…";
+  var fd=new FormData();fd.append("file",file);fd.append("target",name);
   fetch("/api/image_upload",{method:"POST",body:fd}).then(function(r){return r.json()}).then(function(j){
     if(!j.ok){dropName.innerHTML='<span style="color:#b91c1c">❌ '+j.error+'</span>';flash("m_img",j.error,"err");return}
-    flash("m_img","✅ "+j.file+" 已替换 ("+(j.size/1024).toFixed(0)+"KB) + 全站缓存版本号已自动刷新 (v="+j.cache_bust+")。现在点顶部『🚀 发布上线』，访客就能看到新图。","ok");
+    var auto=(j.auto_notes&&j.auto_notes.length)?"（已自动处理: "+j.auto_notes.join("，")+"）":"";
+    flash("m_img","✅ "+file.name+" 已替换 "+j.file+"（"+(j.size/1024).toFixed(0)+"KB）"+auto+" · 全站缓存版本号已自动刷新 (v="+j.cache_bust+")。现在点顶部『🚀 发布上线』，访客就能看到新图。","ok");
     $("img_sel").dispatchEvent(new Event("change"));
   }).catch(function(e){dropName.innerHTML='<span style="color:#b91c1c">❌ 出错: '+e+'</span>'});
 }

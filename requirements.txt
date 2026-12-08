@@ -1,3 +1,5 @@
-# No third-party deps — server.py uses Python stdlib only (http.server).
-# This file exists so Render recognizes the project as Python.
+# No third-party runtime deps required — server.py uses Python stdlib (http.server).
+# Pillow: 后台"拖图换图"自动调规格管线(居中裁切/缩放/白底/红线预检)。
+# 缺失时自动降级为原图直写(不阻断上传), 但装了才能真正"免手动调"。
+Pillow>=10.0.0
 # Python version: 3.11+ (see .python-version)

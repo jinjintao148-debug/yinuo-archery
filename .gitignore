@@ -7,3 +7,9 @@ dist/
 deploy-static/
 *.zip
 assets/images/archery/_dbg/
+# 临时诊断/备份 (2026-12-08 加, 防误部署)
+assets/images/archery/_diag/
+assets/images/archery/_backup_*/
+assets/images/archery/_img_backup_*/
+_*.py
+_*.jpg

@@ -56,3 +56,4 @@
 {"ts": "2026-12-08T23:17:36.095252+00:00", "event": "lead", "detail": {"why": null, "score": null, "status": null}}
 {"ts": "2026-12-08T23:30:45.226673+00:00", "event": "lead", "detail": {"why": null, "score": null, "status": null}}
 {"ts": "2026-12-08T23:43:19.471325+00:00", "event": "lead", "detail": {"why": null, "score": null, "status": null}}
+{"ts": "2026-12-09T09:39:43.268603+00:00", "event": "lead", "detail": {"why": "auto-test", "score": 1, "status": "TEST_DELETE_ME"}}

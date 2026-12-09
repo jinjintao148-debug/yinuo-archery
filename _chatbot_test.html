@@ -1,0 +1,79 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>chatbot-test</title></head>
+<body>
+<pre id="out">loading...</pre>
+<script src="assets/js/chatbot.js"></script>
+<script>
+var _capturedLeads = [];
+var _origFetch = window.fetch;
+window.fetch = function(url, opts){
+  if (url === "/lead" && opts && opts.method === "POST") {
+    try { _capturedLeads.push(JSON.parse(opts.body)); } catch(e){}
+  }
+  return _origFetch.apply(this, arguments);
+};
+
+function resetSession(){
+  try { delete window._ynLeadDone; delete window._ynLeadAsked; } catch(e){}
+  _capturedLeads.length = 0;
+  var panel = document.querySelector(".yn-panel");
+  if (panel) panel.innerHTML="";
+}
+function botMsgs(){
+  var panel = document.querySelector(".yn-panel");
+  if (!panel) return [];
+  var arr=[];
+  panel.querySelectorAll(".yn-msg.bot").forEach(function(m){ arr.push(m.textContent); });
+  return arr;
+}
+function waitKB(cb){
+  var n=0; var iv=setInterval(function(){ n++; if (window._ynKBLoaded || n>60){ clearInterval(iv); cb(); } }, 80);
+}
+
+var scenarios = [
+  { s:"S1-product-EN",    in:"Do you make recurve bows?",                          exp:"product/category reply EN" },
+  { s:"S1b-category-EN",  in:"show me your competition recurve bows",              exp:"competition category catalog (not one wrong product)" },
+  { s:"S1c-moq-EN",       in:"what is your MOQ?",                                 exp:"MOQ answer EN" },
+  { s:"S2-fastlead-EN",   in:"Name: John Smith, email: john@abc.com, Company: ABC Sports, we need 200 recurve bows", exp:"lead captured in one message, no round-trip" },
+  { s:"S3-price-EN",      in:"what is the price range?",                          exp:"price intro + ranges, no specific quote" },
+  { s:"S4-formalterms-EN",in:"I need a formal quote and contract with net 30 payment terms", exp:"handoff to sales + lead pushed to sales" },
+  { s:"S5-moq-ZH",        in:"你们最低起订量是多少？",                              exp:"pure Chinese MOQ answer (50 支)" },
+  { s:"S5b-product-ZH",   in:"你们有竞技反曲弓吗？",                                exp:"competition recurve catalog (Chinese)" },
+  { s:"S5c-fastlead-ZH",  in:"Name: 张伟, email: zhang@huayu.com, Company: 华体育, 要150支反曲弓", exp:"zh lead captured" },
+  { s:"S6-emoji",         in:"😍🏹🏹",                                           exp:"emoji reply" },
+  { s:"S6b-offtopic",     in:"tell me a joke about politics and bitcoin",         exp:"off-topic deflection back to products" },
+  { s:"S6c-greeting",     in:"hello",                                             exp:"greeting EN" },
+  { s:"S7-multi-EN",      in:"Hi, we are a distributor in Germany, we want to buy 300 arrows, please send your catalog and I need a formal quote. Contact me: mark@gb-sport.de, Company GB Sport GmbH, Name Mark Weber", exp:"single-shot multi-intent: lead fast-captured (contact present)" }
+];
+
+var results = [];
+function stepRun(idx, cb){
+  if (idx >= scenarios.length) { cb(); return; }
+  var sc = scenarios[idx];
+  resetSession();
+  window.YNChat.send(sc.in);
+  var waited = 0;
+  var iv = setInterval(function(){
+    waited += 150;
+    if (waited > 6000) {
+      clearInterval(iv);
+      var actual = botMsgs().join(" || ");
+      var lead = _capturedLeads.length ? JSON.parse(JSON.stringify(_capturedLeads[_capturedLeads.length-1])) : null;
+      results.push({ s:sc.s, in:sc.in, exp:sc.exp, actual:actual, lead:lead, nLeads:_capturedLeads.length });
+      stepRun(idx+1, cb);
+    }
+  }, 150);
+}
+
+window.runTests = function(){
+  waitKB(function(){
+    if (!window.YNChat){ document.getElementById("out").textContent="ERROR: YNChat not ready"; return; }
+    stepRun(0, function(){
+      window._TEST_DONE = { results: results, allLeads: _capturedLeads };
+      document.getElementById("out").textContent = "===DONE===" + JSON.stringify(window._TEST_DONE);
+    });
+  });
+};
+window.runTests();
+</script>
+</body></html>

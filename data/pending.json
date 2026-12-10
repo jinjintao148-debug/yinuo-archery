@@ -19,6 +19,8 @@
     "product_id": "m99",
     "field": "price_range",
     "value": "$42.00 - $65.00 / pc",
-    "status": "pending"
+    "status": "approved",
+    "reviewer": "admin",
+    "reviewed_at": "2026-12-10T05:06:07.113751+00:00"
   }
 ]

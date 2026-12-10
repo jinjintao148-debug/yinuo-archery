@@ -41,6 +41,82 @@ os.makedirs(UPLOAD_TMP, exist_ok=True)
 
 PORT = int(os.environ.get("PORT") or (sys.argv[1] if len(sys.argv) > 1 else 8000))
 
+# ---- 后台登录 (可选, 公网部署强烈建议开启) ----
+# 本地不设 = 完全现状 (演示零影响); 设了 YINUO_ADMIN_PASSWORD = /admin 需登录 + 敏感 API 要凭证
+ADMIN_PASSWORD = os.environ.get("YINUO_ADMIN_PASSWORD", "")
+try:
+    import secrets as _secrets
+    import hmac as _hmac
+    import http.cookies as _cookies
+except Exception:
+    _secrets, _hmac, _cookies = None, None, None
+_ADMIN_SESSIONS = {}  # token_hash -> 过期时间戳
+_ADMIN_TTL = 7 * 86400  # 7 天
+
+# 敏感 API: 未认证访问直接 401。前台 (/lead /subscribe /api/content) 保持公开
+PROTECTED_POST = {"/api/update", "/api/review", "/api/image_upload",
+                  "/api/publish", "/api/blog_delete"}
+PROTECTED_GET = {"/api/leads", "/api/review", "/api/subscribers", "/api/traffic",
+                 "/api/speed_test", "/api/blog_list", "/api/sitemap_regen"}
+
+
+def _admin_token_hash():
+    import hashlib as _h
+    return _h.sha256(ADMIN_PASSWORD.encode("utf-8")).hexdigest()
+
+
+def _admin_issue_token():
+    import hashlib as _h
+    tok = _secrets.token_urlsafe(32)
+    _ADMIN_SESSIONS[_h.sha256(tok.encode()).hexdigest()] = _time.time() + _ADMIN_TTL
+    return tok
+
+
+def _admin_authenticated(self):
+    if not ADMIN_PASSWORD or _secrets is None:
+        return True  # 未开启登录
+    for key, val in self.headers.items():
+        if key.lower() == "x-admin-token":
+            if _hmac.compare_digest(val.strip(), ADMIN_PASSWORD):
+                return True
+    cookie = _cookies.SimpleCookie(self.headers.get("Cookie", ""))
+    if "yinuo_admin" in cookie:
+        import hashlib as _h
+        t = cookie["yinuo_admin"].value
+        h = _h.sha256(t.encode()).hexdigest()
+        exp = _ADMIN_SESSIONS.get(h)
+        if exp and _time.time() < exp:
+            return True
+    return False
+
+
+def _admin_login_page():
+    return (
+        '<!DOCTYPE html><html lang="zh"><head><meta charset="UTF-8">'
+        '<meta name="robots" content="noindex,nofollow">'
+        '<meta name="viewport" content="width=device-width,initial-scale=1">'
+        '<title>Yinuo Archery — 后台登录</title><style>'
+        'body{font:15px/1.6 -apple-system,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif;'
+        'margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;'
+        'background:#1a1a1a;color:#eee}'
+        '.box{background:#262626;border:1px solid #3a3a3a;border-radius:12px;padding:36px 32px;width:320px}'
+        'h1{font-size:17px;margin:0 0 6px}p{font-size:12px;color:#9ca3af;margin:0 0 18px}'
+        'input{width:100%;padding:10px 12px;border:1px solid #4b4b4b;border-radius:7px;'
+        'background:#1a1a1a;color:#eee;font:inherit;box-sizing:border-box}'
+        'button{width:100%;margin-top:12px;padding:10px;border:0;border-radius:7px;'
+        'background:#b45309;color:#fff;font:inherit;font-weight:600;cursor:pointer}'
+        '.err{color:#f87171;font-size:13px;margin-top:10px;display:none}'
+        '</style></head><body><form class="box" onsubmit="return login()">'
+        '<h1>Yinuo Archery — 自助后台</h1><p>请输入后台密码</p>'
+        '<input type="password" name="pw" placeholder="密码" autofocus>'
+        '<button type="submit">登录</button><div class="err" id="e">密码错误, 请重试</div>'
+        '</form><script>async function login(){var f=document.querySelector("form");'
+        'var pw=f.pw.value;var r=await fetch("/api/login",{method:"POST",'
+        'headers:{"Content-Type":"application/json"},body:JSON.stringify({password:pw})});'
+        'if(r.ok){location.reload();return false}document.getElementById("e").style.display="block";'
+        'f.pw.value="";f.pw.focus();return false}</script></body></html>'
+    )
+
 # ---- change classification ----
 # direct = 文案/标签 (immediate apply)
 # review = 结构/售价/库存 (manual approval required)
@@ -115,6 +191,8 @@ def apply_change(change):
         return "error", f"unknown field: {field}"
 
     if field in DIRECT_KEYS:
+        if kind == "product" and not pid:
+            return "error", "product_id is required for product changes"
         c = seed_content()
         if kind == "site":
             c.setdefault("site", {})[field] = value
@@ -525,6 +603,31 @@ class Handler(SimpleHTTPRequestHandler):
         path = self.path.split("?")[0].rstrip("/")
         self._raw_bytes = None
         body = self._read_body()
+        if path == "/api/login":
+            # 登录: 正确密码 -> 发 session cookie; 未开启登录 -> 直接 ok
+            if not ADMIN_PASSWORD:
+                self._json({"ok": True, "auth": "off"})
+                return
+            pw = body.get("password", "")
+            if _hmac.compare_digest(pw, ADMIN_PASSWORD):
+                tok = _admin_issue_token()
+                audit("admin_login", {"ip": self.client_address[0]})
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json; charset=utf-8")
+                self.send_header("Set-Cookie", "yinuo_admin=" + tok +
+                                 "; Path=/; HttpOnly; SameSite=Lax; Max-Age=" + str(_ADMIN_TTL))
+                self.send_header("Cache-Control", "no-store")
+                self.end_headers()
+                self.wfile.write(b'{"ok": true}')
+            else:
+                import time as _t
+                _t.sleep(1.0)  # 慢一点, 提高爆破成本
+                audit("admin_login_failed", {"ip": self.client_address[0]})
+                self._json({"ok": False, "error": "bad password"}, 401)
+            return
+        if path in PROTECTED_POST and not _admin_authenticated(self):
+            self._json({"ok": False, "error": "unauthorized"}, 401)
+            return
         if path == "/lead":
             body.setdefault("ts", now())
             body.setdefault("source", "site-chatbot")
@@ -571,12 +674,21 @@ class Handler(SimpleHTTPRequestHandler):
         path = self.path.split("?")[0].rstrip("/")
         if path == "/admin":
             # 后台: 自己生成, 保持原样(no-store), 不走静态缓存逻辑
+            if not _admin_authenticated(self):
+                self._send(200, _admin_login_page(), "text/html; charset=utf-8")
+                return
             self._send(200, render_admin(), "text/html; charset=utf-8")
         elif path == "/api/review":
+            if not _admin_authenticated(self):
+                self._json({"ok": False, "error": "unauthorized"}, 401)
+                return
             self._json({"ok": True, "pending": load_json(PENDING, [])})
         elif path == "/api/content":
             self._json({"ok": True, "content": seed_content(), "pending": load_json(PENDING, [])})
         elif path == "/api/leads":
+            if not _admin_authenticated(self):
+                self._json({"ok": False, "error": "unauthorized"}, 401)
+                return
             leads = []
             if os.path.exists(LEADS):
                 with open(LEADS, encoding="utf-8") as f:
@@ -592,6 +704,9 @@ class Handler(SimpleHTTPRequestHandler):
             hot = [l for l in leads if l.get("status") == "PUSH_TO_SALES"]
             self._json({"ok": True, "leads": leads, "count": len(leads), "hot": len(hot)})
         elif path == "/api/products_img":
+            if not _admin_authenticated(self):
+                self._json({"ok": False, "error": "unauthorized"}, 401)
+                return
             imgs = []
             for f in sorted(os.listdir(os.path.join(BASE, "products"))):
                 if not f.endswith(".html"):
@@ -606,10 +721,19 @@ class Handler(SimpleHTTPRequestHandler):
                     pass
             self._json({"ok": True, "images": imgs})
         elif path == "/api/traffic":
+            if not _admin_authenticated(self):
+                self._json({"ok": False, "error": "unauthorized"}, 401)
+                return
             self._json({"ok": True, "traffic": traffic_summary()})
         elif path == "/api/speed_test":
+            if not _admin_authenticated(self):
+                self._json({"ok": False, "error": "unauthorized"}, 401)
+                return
             self._json({"ok": True, "results": run_speed_test()})
         elif path == "/api/subscribers":
+            if not _admin_authenticated(self):
+                self._json({"ok": False, "error": "unauthorized"}, 401)
+                return
             subs = []
             if os.path.exists(SUBS):
                 with open(SUBS, encoding="utf-8") as f:
@@ -623,8 +747,14 @@ class Handler(SimpleHTTPRequestHandler):
                             pass
             self._json({"ok": True, "subscribers": subs, "count": len(subs)})
         elif path == "/api/blog_list":
+            if not _admin_authenticated(self):
+                self._json({"ok": False, "error": "unauthorized"}, 401)
+                return
             self._json({"ok": True, "posts": list_blog()})
         elif path == "/api/sitemap_regen":
+            if not _admin_authenticated(self):
+                self._json({"ok": False, "error": "unauthorized"}, 401)
+                return
             ok, msg = run_regen_sitemap()
             self._json({"ok": ok, "message": msg}, 200 if ok else 500)
         else:

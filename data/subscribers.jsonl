@@ -4,5 +4,3 @@
 {"email": "probe@heartbeat.local", "note": "heartbeat-verify", "ts": "2026-12-05T03:14:15.573114+00:00"}
 {"ts": "2026-12-05T03:56:57.607563+00:00"}
 {"email": "smoke0740@test.invalid", "ts": "2026-12-09T22:39:57.279333+00:00"}
-{"email": "auth@test.com", "ts": "2026-12-10T01:29:05.110498+00:00"}
-{"email": "auth@test.com", "ts": "2026-12-10T01:48:13.843004+00:00"}

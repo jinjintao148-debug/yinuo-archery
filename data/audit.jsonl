@@ -71,3 +71,6 @@
 {"ts": "2026-12-10T01:48:13.830982+00:00", "event": "lead", "detail": {"why": null, "score": null, "status": null}}
 {"ts": "2026-12-10T01:48:14.875858+00:00", "event": "admin_login_failed", "detail": {"ip": "127.0.0.1"}}
 {"ts": "2026-12-10T01:48:14.888299+00:00", "event": "admin_login", "detail": {"ip": "127.0.0.1"}}
+{"ts": "2026-12-10T02:39:27.617523+00:00", "event": "publish", "detail": {"commit": "logs/server_8000.log"}}
+{"ts": "2026-12-10T02:43:15.587942+00:00", "event": "lead", "detail": {"why": null, "score": null, "status": null}}
+{"ts": "2026-12-10T05:06:07.122757+00:00", "event": "review", "detail": {"id": "208f241e8a01", "approve": true, "reviewer": "admin"}}

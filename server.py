@@ -378,8 +378,15 @@ def handle_image_upload(headers, raw):
             target_rel = _find(sub, base)               # 回退: 同名替换
         if target_rel:
             break
+    is_new = False
     if not target_rel:
-        return {"ok": False, "error": "目标图片不存在: " + (target_name or base) + " (只能替换已有图片, 不能新建)"}
+        # 目标图不存在: 允许新建, 直接写进 archery 目录 (文件名必须合法: 字母数字下划线+图片扩展名)
+        new_name = target_name or base
+        if _re.fullmatch(r"[A-Za-z0-9_\-]+\.(jpg|jpeg|png|webp)", new_name, _re.I):
+            target_rel = os.path.join("assets", "images", "archery", new_name)
+            is_new = True
+        else:
+            return {"ok": False, "error": "目标图片不存在且文件名不合法, 无法新建: " + (target_name or base) + " (允许格式如 p01_main.jpg)"}
     target = os.path.join(BASE, target_rel)
     # 大小限制 12MB
     if len(body) > 12 * 1024 * 1024:
@@ -411,13 +418,14 @@ def handle_image_upload(headers, raw):
         warns = ["环境缺 Pillow, 未自动调规格"]
     except Exception as e:
         return {"ok": False, "error": "图片解析失败(不是有效图片?): " + str(e)[:120]}
-    # 写入前备份旧图 (同目录 _img_backup_<ts>/, 可回滚)
-    try:
-        bdir = os.path.join(os.path.dirname(target), "_img_backup_%d" % int(_time.time()))
-        os.makedirs(bdir, exist_ok=True)
-        _shutil.copy2(target, os.path.join(bdir, os.path.basename(target)))
-    except Exception:
-        pass
+    # 写入前备份旧图 (同目录 _img_backup_<ts>/, 可回滚); 新建图无旧图可备, 跳过
+    if not is_new:
+        try:
+            bdir = os.path.join(os.path.dirname(target), "_img_backup_%d" % int(_time.time()))
+            os.makedirs(bdir, exist_ok=True)
+            _shutil.copy2(target, os.path.join(bdir, os.path.basename(target)))
+        except Exception:
+            pass
     with open(target, "wb") as f:
         f.write(body)
     # 自动处理缓存: 图片内容变了, 全站 ?v= 版本号立刻刷新, 浏览器不会再拿旧图

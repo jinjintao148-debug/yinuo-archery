@@ -9,3 +9,5 @@
 {"page": "/products/s630.html", "ref": "", "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)", "ts": "2026-12-08T15:06:33.467401+00:00"}
 {"page": "/products/s630.html", "ref": "", "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)", "ts": "2026-12-08T15:22:41.938512+00:00"}
 {"page": "/products/s630.html", "ref": "", "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)", "ts": "2026-12-08T15:31:07.256347+00:00"}
+{"page": "/", "ref": "", "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)", "ts": "2026-12-10T04:48:09.024649+00:00"}
+{"page": "/products.html", "ref": "http://localhost:8000/", "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)", "ts": "2026-12-10T04:50:27.981846+00:00"}

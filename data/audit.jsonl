@@ -63,3 +63,11 @@
 {"ts": "2026-12-09T22:52:54.689706+00:00", "event": "lead", "detail": {"why": null, "score": null, "status": null}}
 {"ts": "2026-12-09T22:52:54.760879+00:00", "event": "lead", "detail": {"why": null, "score": null, "status": null}}
 {"ts": "2026-12-10T00:14:19.442850+00:00", "event": "lead", "detail": {"why": null, "score": null, "status": null}}
+{"ts": "2026-12-10T01:29:02.639823+00:00", "event": "apply_direct", "detail": {"actor": "admin", "kind": "product", "product_id": null, "field": "copy"}}
+{"ts": "2026-12-10T01:29:05.096461+00:00", "event": "lead", "detail": {"why": null, "score": null, "status": null}}
+{"ts": "2026-12-10T01:29:06.127504+00:00", "event": "admin_login_failed", "detail": {"ip": "127.0.0.1"}}
+{"ts": "2026-12-10T01:29:06.130510+00:00", "event": "admin_login", "detail": {"ip": "127.0.0.1"}}
+{"ts": "2026-12-10T01:48:11.414040+00:00", "event": "apply_direct", "detail": {"actor": "admin", "kind": "product", "product_id": null, "field": "copy"}}
+{"ts": "2026-12-10T01:48:13.830982+00:00", "event": "lead", "detail": {"why": null, "score": null, "status": null}}
+{"ts": "2026-12-10T01:48:14.875858+00:00", "event": "admin_login_failed", "detail": {"ip": "127.0.0.1"}}
+{"ts": "2026-12-10T01:48:14.888299+00:00", "event": "admin_login", "detail": {"ip": "127.0.0.1"}}

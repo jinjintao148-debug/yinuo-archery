@@ -35,8 +35,9 @@ for ln in diff.splitlines():
     path = parts[-1]
     if st == "R":
         continue
-    if path in ("_token_dialog.ps1", "push_github_api.py", "logs/server_8000.log"):
-        continue  # 本机辅助/日志, 不入远程
+    if path in ("_token_dialog.ps1", "push_github_api.py", "logs/server_8000.log",
+                "data/beacon.jsonl", "data/data/speed_log.jsonl"):
+        continue  # 本机辅助/日志/纯埋点, 不入远程
     if os.path.exists(os.path.join(SITE, path)):
         files.append(path)
     else:

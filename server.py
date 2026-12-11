@@ -55,7 +55,7 @@ _ADMIN_TTL = 7 * 86400  # 7 天
 
 # 敏感 API: 未认证访问直接 401。前台 (/lead /subscribe /api/content) 保持公开
 PROTECTED_POST = {"/api/update", "/api/review", "/api/image_upload",
-                  "/api/publish", "/api/blog_delete"}
+                  "/api/publish", "/api/blog_delete", "/api/lead_update"}
 PROTECTED_GET = {"/api/leads", "/api/review", "/api/subscribers", "/api/traffic",
                  "/api/speed_test", "/api/blog_list", "/api/sitemap_regen",
                  "/api/overview", "/api/activity"}
@@ -676,6 +676,36 @@ class Handler(SimpleHTTPRequestHandler):
         elif path == "/api/review":
             ok, msg = review_decision(body.get("id"), body.get("approve", False), body.get("reviewer", "admin"))
             self._json({"ok": ok, "message": msg}, 200 if ok else 404)
+        elif path == "/api/lead_update":
+            # 线索跟进: 按 ts 定位, 改 status / 加 note (原子重写 jsonl)
+            ts = (body.get("ts") or "").strip()
+            if not ts:
+                self._json({"ok": False, "error": "ts required"}, 400)
+                return
+            rows = read_jsonl(LEADS)
+            hit = None
+            for row in rows:
+                if row.get("ts") == ts:
+                    hit = row
+                    break
+            if not hit:
+                self._json({"ok": False, "error": "lead not found"}, 404)
+                return
+            if body.get("status"):
+                hit["status"] = body["status"]
+            if body.get("note") is not None:
+                hit.setdefault("notes", [])
+                if isinstance(hit["notes"], str):
+                    hit["notes"] = [hit["notes"]]
+                hit["notes"].append({"ts": now(), "text": body["note"]})
+            hit["updated_ts"] = now()
+            tmp = LEADS + ".tmp"
+            with open(tmp, "w", encoding="utf-8") as f:
+                for row in rows:
+                    f.write(json.dumps(row, ensure_ascii=False) + "\n")
+            os.replace(tmp, LEADS)
+            audit("lead_update", {"ts": ts, "status": hit.get("status"), "note": (body.get("note") or "")[:120]})
+            self._json({"ok": True, "lead": hit})
         else:
             self._json({"ok": False, "error": "unknown endpoint"}, 404)
 

@@ -57,7 +57,8 @@ _ADMIN_TTL = 7 * 86400  # 7 天
 PROTECTED_POST = {"/api/update", "/api/review", "/api/image_upload",
                   "/api/publish", "/api/blog_delete"}
 PROTECTED_GET = {"/api/leads", "/api/review", "/api/subscribers", "/api/traffic",
-                 "/api/speed_test", "/api/blog_list", "/api/sitemap_regen"}
+                 "/api/speed_test", "/api/blog_list", "/api/sitemap_regen",
+                 "/api/overview", "/api/activity"}
 
 
 def _admin_token_hash():
@@ -765,8 +766,83 @@ class Handler(SimpleHTTPRequestHandler):
                 return
             ok, msg = run_regen_sitemap()
             self._json({"ok": ok, "message": msg}, 200 if ok else 500)
+        elif path == "/api/overview":
+            if not _admin_authenticated(self):
+                self._json({"ok": False, "error": "unauthorized"}, 401)
+                return
+            import datetime as _dt
+            now_iso = now()
+            cutoff = lambda days: _dt.datetime.now(_dt.timezone.utc) - _dt.timedelta(days=days)
+            leads = read_jsonl(LEADS)
+            def _in_days(ts, days):
+                if not ts:
+                    return False
+                try:
+                    return _dt.datetime.fromisoformat(ts.replace("Z", "+00:00")) >= cutoff(days)
+                except Exception:
+                    return False
+            status_dist = {}
+            for l in leads:
+                st = l.get("status") or "NEW"
+                status_dist[st] = status_dist.get(st, 0) + 1
+            subs = read_jsonl(SUBS)
+            pending = load_json(PENDING, [])
+            content = seed_content()
+            products = content.get("products", []) if isinstance(content, dict) else []
+            self._json({
+                "ok": True, "server_time": now_iso,
+                "leads": {
+                    "total": len(leads),
+                    "last_7d": sum(1 for l in leads if _in_days(l.get("ts"), 7)),
+                    "last_30d": sum(1 for l in leads if _in_days(l.get("ts"), 30)),
+                    "status_dist": status_dist,
+                    "hot": sum(1 for l in leads if l.get("status") == "PUSH_TO_SALES"),
+                },
+                "traffic": traffic_summary(),
+                "subscribers": {"total": len(subs)},
+                "pending_review": len(pending),
+                "products": len(products),
+                "recent_leads": leads[-10:][::-1],
+            })
+        elif path == "/api/activity":
+            if not _admin_authenticated(self):
+                self._json({"ok": False, "error": "unauthorized"}, 401)
+                return
+            import datetime as _dt
+            cutoff = lambda days: _dt.datetime.now(_dt.timezone.utc) - _dt.timedelta(days=days)
+            def _in_days(ts, days):
+                if not ts:
+                    return False
+                try:
+                    return _dt.datetime.fromisoformat(ts.replace("Z", "+00:00")) >= cutoff(days)
+                except Exception:
+                    return False
+            from urllib.parse import urlsplit, parse_qs
+            q = parse_qs(urlsplit(self.path).query)
+            days = min(int(q.get("days", ["30"])[0]), 90)
+            items = []
+            for l in read_jsonl(LEADS):
+                if _in_days(l.get("ts"), days):
+                    items.append({"ts": l.get("ts"), "type": "lead",
+                                  "title": "%s <%s> %s" % (l.get("name") or l.get("email") or "?", l.get("status") or "NEW", (l.get("message") or "")[:80])})
+            for r in read_jsonl(BEACON, limit=5000):
+                if _in_days(r.get("ts"), days):
+                    items.append({"ts": r.get("ts"), "type": "pageview",
+                                  "title": "%s (%s)" % (r.get("page", "/"), (r.get("ua") or "")[:40])})
+            for a in read_jsonl(AUDIT, limit=1000):
+                if _in_days(a.get("ts"), days):
+                    items.append({"ts": a.get("ts"), "type": "audit",
+                                  "title": "%s: %s" % (a.get("event"), a.get("detail", ""))})
+            for p in load_json(PENDING, []):
+                if not isinstance(p, dict):
+                    p = {"text": str(p)}
+                ts = p.get("ts")
+                if _in_days(ts, days):
+                    items.append({"ts": ts or "", "type": "pending",
+                                  "title": (p.get("text") or p.get("title") or str(p))[:80]})
+            items.sort(key=lambda x: x.get("ts") or "", reverse=True)
+            self._json({"ok": True, "count": len(items), "items": items[:300]})
         else:
-            # serve static; fall back to 404.html for missing files
             fpath = os.path.join(BASE, path.lstrip("/"))
             is_dir = os.path.isdir(fpath)
             if is_dir:

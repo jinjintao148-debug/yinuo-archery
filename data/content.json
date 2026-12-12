@@ -1,7 +1,8 @@
 {
   "site": {
-    "description": "Yinuo OEM factory",
-    "tags": []
+    "description": "Yinuo OEM factory - dash publish e2e",
+    "tags": [],
+    "hero_sub": ""
   },
   "products": {
     "p03": {
@@ -20,7 +21,8 @@
         "recurve"
       ],
       "tags": [],
-      "copy": ""
+      "copy": "",
+      "price": "12.50"
     },
     "p04": {
       "name_display": "NAVIGATOR",

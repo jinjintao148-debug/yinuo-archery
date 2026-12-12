@@ -11,3 +11,10 @@
 {"page": "/products/s630.html", "ref": "", "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)", "ts": "2026-12-08T15:31:07.256347+00:00"}
 {"page": "/", "ref": "", "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)", "ts": "2026-12-10T04:48:09.024649+00:00"}
 {"page": "/products.html", "ref": "http://localhost:8000/", "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)", "ts": "2026-12-10T04:50:27.981846+00:00"}
+{"page": "/", "ref": "", "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)", "ts": "2026-12-11T03:12:14.064720+00:00"}
+{"page": "/about.html", "ref": "http://127.0.0.1:8000/", "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)", "ts": "2026-12-11T08:22:04.122495+00:00"}
+{"page": "/index.html", "ref": "http://127.0.0.1:8000/about.html", "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)", "ts": "2026-12-11T08:22:04.963898+00:00"}
+{"page": "/products.html", "ref": "http://127.0.0.1:8000/index.html", "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)", "ts": "2026-12-11T08:55:45.783682+00:00"}
+{"page": "/products/m122.html", "ref": "http://127.0.0.1:8000/products.html", "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)", "ts": "2026-12-11T08:55:49.969708+00:00"}
+{"page": "/contact.html", "ref": "http://127.0.0.1:8000/products/m122.html", "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)", "ts": "2026-12-11T09:00:11.455291+00:00"}
+{"page": "/", "ref": "", "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)", "ts": "2026-12-11T10:10:21.626578+00:00"}

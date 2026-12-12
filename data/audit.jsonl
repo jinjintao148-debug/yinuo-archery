@@ -74,3 +74,20 @@
 {"ts": "2026-12-10T02:39:27.617523+00:00", "event": "publish", "detail": {"commit": "logs/server_8000.log"}}
 {"ts": "2026-12-10T02:43:15.587942+00:00", "event": "lead", "detail": {"why": null, "score": null, "status": null}}
 {"ts": "2026-12-10T05:06:07.122757+00:00", "event": "review", "detail": {"id": "208f241e8a01", "approve": true, "reviewer": "admin"}}
+{"ts": "2026-12-11T06:16:40.040674+00:00", "event": "lead_update", "detail": {"ts": "2026-12-01T06:42:10.444639+00:00", "status": "PUSH_TO_SALES", "note": "dash integration e2e test"}}
+{"ts": "2026-12-11T08:21:31.156426+00:00", "event": "admin_login_failed", "detail": {"ip": "127.0.0.1"}}
+{"ts": "2026-12-11T08:21:33.940938+00:00", "event": "admin_login_failed", "detail": {"ip": "127.0.0.1"}}
+{"ts": "2026-12-11T08:21:51.263345+00:00", "event": "admin_login_failed", "detail": {"ip": "127.0.0.1"}}
+{"ts": "2026-12-12T07:42:15.762201+00:00", "event": "image_upload", "detail": {"file": "p09_main.jpg", "from": "p09_main.jpg", "size": 47431, "proc": "auto(main)->900x1218", "qc": ["长图居中裁剪: 1200x3365 去上下各870px", "缩放定稿: 900x1218"], "bust": "1797061334", "bust_ok": true}}
+{"ts": "2026-12-12T11:09:05.083136+00:00", "event": "image_upload", "detail": {"file": "p03_main.jpg", "from": "p03_main.jpg", "size": 38699, "proc": "auto(main)->900x1218", "qc": ["长图居中裁剪: 1200x3431 去上下各903px", "缩放定稿: 900x1218"], "bust": "1797073744", "bust_ok": true}}
+{"ts": "2026-12-12T11:27:24.733591+00:00", "event": "apply_direct", "detail": {"actor": "admin", "kind": "site", "product_id": null, "field": "hero_sub"}}
+{"ts": "2026-12-12T11:40:45.011930+00:00", "event": "apply_direct", "detail": {"actor": "admin", "kind": "site", "product_id": null, "field": "hero_sub"}}
+{"ts": "2026-12-12T11:40:46.566779+00:00", "event": "apply_direct", "detail": {"actor": "admin", "kind": "site", "product_id": null, "field": "hero_sub"}}
+{"ts": "2026-12-12T11:43:52.346767+00:00", "event": "queue_review", "detail": {"id": "276aeda9f5a1", "actor": "admin", "field": "price"}}
+{"ts": "2026-12-12T11:43:52.382433+00:00", "event": "review", "detail": {"id": "276aeda9f5a1", "approve": true, "reviewer": "admin"}}
+{"ts": "2026-12-12T11:43:53.401969+00:00", "event": "queue_review", "detail": {"id": "fd96b683cb7f", "actor": "admin", "field": "price"}}
+{"ts": "2026-12-12T11:43:53.413478+00:00", "event": "review", "detail": {"id": "fd96b683cb7f", "approve": true, "reviewer": "admin"}}
+{"ts": "2026-12-12T11:55:31.478339+00:00", "event": "image_upload", "detail": {"file": "dash_e2e_test.jpg", "from": "dash_e2e_test.jpg", "size": 404, "proc": "auto(other)->120x160", "qc": ["缩放定稿: 120x160"], "bust": "1797076531", "bust_ok": true}}
+{"ts": "2026-12-12T12:11:38.518885+00:00", "event": "image_upload", "detail": {"file": "p03_main.jpg", "from": "p03_main.jpg", "size": 38827, "proc": "auto(main)->900x1218", "qc": ["缩放定稿: 900x1218"], "bust": "1797077498", "bust_ok": true}}
+{"ts": "2026-12-12T12:12:03.399717+00:00", "event": "image_upload", "detail": {"file": "p04_main.jpg", "from": "p04_main.jpg", "size": 6867, "proc": "auto(main)->900x1218", "qc": ["缩放定稿: 900x1218"], "bust": "1797077522", "bust_ok": true}}
+{"ts": "2026-12-12T12:12:44.075029+00:00", "event": "apply_direct", "detail": {"actor": "admin", "kind": "site", "product_id": null, "field": "description"}}

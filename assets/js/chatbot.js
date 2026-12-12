@@ -246,7 +246,20 @@
 
     // lead info collection mode
     if (leadState) {
-      leadState.partial = (leadState.partial || " ") + " " + text;
+      // ESCAPE HATCH (P1 fix): if the buyer is asking a real product/info QUESTION
+      // (not feeding contact details), fall through to the main answer pipeline below
+      // and answer it normally — that pipeline already re-asks for contact at the end.
+      var _isQuestion = /[?？]\s*$/.test(text)
+        || /^\s*\b(what|which|how|why|when|where|can you|could you|do you|does|is|are|should|recommend|suggest|tell me|any|help)\b/i.test(text);
+      var _hasNewContact = /[^\s@.]+@[^\s@.]+\.[a-z]{2,}/i.test(text)
+        || /\b(name|company|email|whatsapp)\s*[:：]/i.test(text);
+      if (_isQuestion && !_hasNewContact) {
+        // answer via the main pipeline (reaches product/category/MOQ/price branches
+        // which all end with their own lead-ask); fall through by NOT returning here
+        leadState._skipCollect = true;
+      }
+      if (leadState._skipCollect) { leadState._skipCollect = false; }
+      else {
       // 1) email / WhatsApp — always captured, highest priority
       var m = text.match(/[\w\.\-]+@[\w\.\-]+\.\w{2,}/);
       if (m) leadState.contact = leadState.contact || m[0];
@@ -279,6 +292,7 @@
         return esc("Got it" + (leadState.name ? " — " + leadState.name : "") + (leadState.contact ? " · " + leadState.contact : "")) + " <em>(contact received ✓)</em><br>" + esc(phrase("lead_ask_more", lang));
       }
       return esc(phrase("lead_ask", lang));
+      }
     }
 
     var _scored = findProducts(text);

@@ -58,3 +58,35 @@
 {"url": "/products.html", "status": 200, "ttfb_s": 0.939, "total_s": 1.186, "bytes": 22765, "checked_at": "2026-12-12T19:41:50"}
 {"url": "/products/blade.html", "status": 200, "ttfb_s": 0.956, "total_s": 0.988, "bytes": 9553, "checked_at": "2026-12-12T19:41:50"}
 {"url": "/about.html", "status": 200, "ttfb_s": 1.121, "total_s": 1.141, "bytes": 9621, "checked_at": "2026-12-12T19:41:50"}
+{"url": "/", "status": 200, "ttfb_s": 1.033, "total_s": 1.246, "bytes": 19829, "checked_at": "2026-12-14T10:02:13"}
+{"url": "/products.html", "status": 200, "ttfb_s": 0.934, "total_s": 1.157, "bytes": 22765, "checked_at": "2026-12-14T10:02:13"}
+{"url": "/products/blade.html", "status": 200, "ttfb_s": 0.873, "total_s": 0.888, "bytes": 9553, "checked_at": "2026-12-14T10:02:13"}
+{"url": "/about.html", "status": 200, "ttfb_s": 0.915, "total_s": 0.929, "bytes": 9621, "checked_at": "2026-12-14T10:02:13"}
+{"url": "/", "status": 200, "ttfb_s": 1.107, "total_s": 1.186, "bytes": 19829, "checked_at": "2026-12-14T16:04:47"}
+{"url": "/products.html", "status": 200, "ttfb_s": 0.879, "total_s": 1.014, "bytes": 22765, "checked_at": "2026-12-14T16:04:47"}
+{"url": "/products/blade.html", "status": 200, "ttfb_s": 1.722, "total_s": 1.724, "bytes": 9553, "checked_at": "2026-12-14T16:04:47"}
+{"url": "/about.html", "status": 200, "ttfb_s": 0.948, "total_s": 0.949, "bytes": 9621, "checked_at": "2026-12-14T16:04:47"}
+{"url": "/", "status": 200, "ttfb_s": 4.498, "total_s": 5.493, "bytes": 19829, "checked_at": "2026-12-14T22:08:07"}
+{"url": "/products.html", "status": 200, "ttfb_s": 2.885, "total_s": 3.23, "bytes": 22765, "checked_at": "2026-12-14T22:08:07"}
+{"url": "/products/blade.html", "status": 200, "ttfb_s": 4.287, "total_s": 4.314, "bytes": 9553, "checked_at": "2026-12-14T22:08:07"}
+{"url": "/about.html", "status": 200, "ttfb_s": 3.229, "total_s": 3.807, "bytes": 9621, "checked_at": "2026-12-14T22:08:07"}
+{"url": "/", "status": "ERR", "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of ", "ttfb_s": -1, "total_s": -1, "bytes": 0, "checked_at": "2026-12-15T04:09:19"}
+{"url": "/products.html", "status": "ERR", "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of ", "ttfb_s": -1, "total_s": -1, "bytes": 0, "checked_at": "2026-12-15T04:09:19"}
+{"url": "/products/blade.html", "status": "ERR", "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of ", "ttfb_s": -1, "total_s": -1, "bytes": 0, "checked_at": "2026-12-15T04:09:19"}
+{"url": "/about.html", "status": "ERR", "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of ", "ttfb_s": -1, "total_s": -1, "bytes": 0, "checked_at": "2026-12-15T04:09:19"}
+{"url": "/", "status": 200, "ttfb_s": 11.923, "total_s": 15.642, "bytes": 19829, "checked_at": "2026-12-15T10:15:11"}
+{"url": "/products.html", "status": 200, "ttfb_s": 18.48, "total_s": 22.284, "bytes": 22765, "checked_at": "2026-12-15T10:15:11"}
+{"url": "/products/blade.html", "status": 200, "ttfb_s": 6.773, "total_s": 7.922, "bytes": 9553, "checked_at": "2026-12-15T10:15:11"}
+{"url": "/about.html", "status": 200, "ttfb_s": 7.206, "total_s": 8.19, "bytes": 9621, "checked_at": "2026-12-15T10:15:11"}
+{"url": "/", "status": 200, "ttfb_s": 11.574, "total_s": 12.265, "bytes": 19829, "checked_at": "2026-12-15T16:33:22"}
+{"url": "/products.html", "status": 200, "ttfb_s": 5.356, "total_s": 7.296, "bytes": 22765, "checked_at": "2026-12-15T16:33:22"}
+{"url": "/products/blade.html", "status": 200, "ttfb_s": 5.632, "total_s": 6.489, "bytes": 9553, "checked_at": "2026-12-15T16:33:22"}
+{"url": "/about.html", "status": 200, "ttfb_s": 6.281, "total_s": 6.283, "bytes": 9621, "checked_at": "2026-12-15T16:33:22"}
+{"url": "/", "status": 200, "ttfb_s": 0.882, "total_s": 0.929, "bytes": 19829, "checked_at": "2026-12-16T15:28:41"}
+{"url": "/products.html", "status": 200, "ttfb_s": 0.794, "total_s": 0.828, "bytes": 22765, "checked_at": "2026-12-16T15:28:41"}
+{"url": "/products/blade.html", "status": 200, "ttfb_s": 0.814, "total_s": 0.83, "bytes": 9553, "checked_at": "2026-12-16T15:28:41"}
+{"url": "/about.html", "status": 200, "ttfb_s": 0.879, "total_s": 0.886, "bytes": 9621, "checked_at": "2026-12-16T15:28:41"}
+{"url": "/", "status": 200, "ttfb_s": 0.985, "total_s": 4.705, "bytes": 19829, "checked_at": "2026-12-16T21:30:55"}
+{"url": "/products.html", "status": 200, "ttfb_s": 1.436, "total_s": 1.502, "bytes": 22765, "checked_at": "2026-12-16T21:30:55"}
+{"url": "/products/blade.html", "status": 200, "ttfb_s": 0.997, "total_s": 1.015, "bytes": 9553, "checked_at": "2026-12-16T21:30:55"}
+{"url": "/about.html", "status": 200, "ttfb_s": 5.568, "total_s": 6.153, "bytes": 9621, "checked_at": "2026-12-16T21:30:55"}

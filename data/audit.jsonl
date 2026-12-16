@@ -92,3 +92,7 @@
 {"ts": "2026-12-12T12:12:03.399717+00:00", "event": "image_upload", "detail": {"file": "p04_main.jpg", "from": "p04_main.jpg", "size": 6867, "proc": "auto(main)->900x1218", "qc": ["缩放定稿: 900x1218"], "bust": "1797077522", "bust_ok": true}}
 {"ts": "2026-12-12T12:12:44.075029+00:00", "event": "apply_direct", "detail": {"actor": "admin", "kind": "site", "product_id": null, "field": "description"}}
 {"ts": "2026-12-12T12:15:55.501911+00:00", "event": "publish", "detail": {"commit": "\"seo/\\350\\266\\213\\345\\212\\277\\346\\212\\245\\345\\221\\212/\\345\\274\\223\\347\\256\\255\\350\\241\\214\\344\\270\\232\\350\\266\\213\\345\\212\\277_2026-12-10.md\""}}
+{"ts": "2026-12-16T11:26:49.050010+00:00", "event": "lead", "detail": {"why": "hb", "score": 50, "status": null}}
+{"ts": "2026-12-16T12:24:27.371560+00:00", "event": "lead", "detail": {"why": "smoke", "score": 10, "status": null}}
+{"ts": "2026-12-16T12:38:16.313411+00:00", "event": "lead", "detail": {"why": null, "score": null, "status": null}}
+{"ts": "2026-12-16T14:39:12.357844+00:00", "event": "lead", "detail": {"why": null, "score": null, "status": null}}

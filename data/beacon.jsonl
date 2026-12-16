@@ -21,3 +21,20 @@
 {"page": "/", "ref": "", "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)", "ts": "2026-12-12T12:22:16.855018+00:00"}
 {"page": "/config.json", "ref": "", "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)", "ts": "2026-12-12T12:22:33.188970+00:00"}
 {"page": "/", "ref": "", "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)", "ts": "2026-12-12T12:23:44.418693+00:00"}
+{"page": "/", "ref": "", "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)", "ts": "2026-12-14T05:49:43.743646+00:00"}
+{"page": "/", "ref": "", "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)", "ts": "2026-12-14T05:57:52.656630+00:00"}
+{"page": "/", "ref": "", "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)", "ts": "2026-12-14T05:58:02.741633+00:00"}
+{"page": "/", "ref": "", "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)", "ts": "2026-12-14T05:58:11.415469+00:00"}
+{"page": "/", "ref": "", "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)", "ts": "2026-12-14T05:58:16.953041+00:00"}
+{"page": "/", "ref": "", "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)", "ts": "2026-12-14T06:42:53.600033+00:00"}
+{"page": "/", "ref": "", "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)", "ts": "2026-12-14T06:45:00.364181+00:00"}
+{"page": "/", "ref": "", "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)", "ts": "2026-12-14T08:54:38.759073+00:00"}
+{"page": "/index.html", "ref": "", "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)", "ts": "2026-12-15T07:43:23.647054+00:00"}
+{"page": "/products.html", "ref": "http://127.0.0.1:8000/index.html", "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)", "ts": "2026-12-15T07:43:25.755688+00:00"}
+{"page": "/", "ref": "", "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)", "ts": "2026-12-16T04:41:56.553792+00:00"}
+{"event": "hb_smoke", "source": "heartbeat-1216", "ts": "2026-12-16T12:00:14.241938+00:00"}
+{"event": "hb_smoke", "source": "heartbeat-1216-night", "ts": "2026-12-16T12:24:12.065707+00:00"}
+{"page": "/", "ref": "", "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)", "ts": "2026-12-16T13:06:35.209423+00:00"}
+{"page": "/", "ref": "", "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)", "ts": "2026-12-16T14:31:21.791952+00:00"}
+{"page": "/contact.html", "ref": "", "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)", "ts": "2026-12-16T14:37:02.074124+00:00"}
+{"page": "/contact.html", "ref": "", "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)", "ts": "2026-12-16T14:38:53.041535+00:00"}

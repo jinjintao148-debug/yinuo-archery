@@ -1,0 +1,14 @@
+Yinuo B2B site server: http://127.0.0.1:8000  (admin: /admin)
+  局域网访问:   http://192.168.10.36:8000   (手机/同WiFi设备用这个)
+Traceback (most recent call last):
+  File "C:\Users\Lenovo\.nxnosv5-staff\1c87e9980\profiles\mentor-renxiaotao\run_server8000.py", line 7, in <module>
+    import server  # serve_forever blocks
+    ^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'server'
+Traceback (most recent call last):
+  File "C:\Users\Lenovo\.nxnosv5-staff\1c87e9980\profiles\mentor-renxiaotao\run_server8000.py", line 7, in <module>
+    import server  # serve_forever blocks
+    ^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'server'
+Yinuo B2B site server: http://127.0.0.1:8000  (admin: /admin)
+  局域网访问:   http://192.168.10.36:8000   (手机/同WiFi设备用这个)

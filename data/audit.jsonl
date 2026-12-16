@@ -96,3 +96,4 @@
 {"ts": "2026-12-16T12:24:27.371560+00:00", "event": "lead", "detail": {"why": "smoke", "score": 10, "status": null}}
 {"ts": "2026-12-16T12:38:16.313411+00:00", "event": "lead", "detail": {"why": null, "score": null, "status": null}}
 {"ts": "2026-12-16T14:39:12.357844+00:00", "event": "lead", "detail": {"why": null, "score": null, "status": null}}
+{"ts": "2026-12-16T17:27:00.967768+00:00", "event": "lead", "detail": {"why": null, "score": null, "status": null}}

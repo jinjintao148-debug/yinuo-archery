@@ -217,9 +217,15 @@
   shown.forEach(function(p){ if(cats.indexOf(p.category)<0) cats.push(p.category); });
   sel.innerHTML = cats.map(function(c2){return '<option>'+esc(c2)+'</option>';}).join('') + (de?'<option>Allgemein</option>':'<option>General</option>');
 
-  // footer markets
+  // footer markets (当前地区外的其他市场做成链接，方便跳转)
   var mk = (window.__MARKETS__||[]);
-  el('rFootMarkets').textContent = mk.map(function(m){return m.code.toUpperCase();}).join(' · ');
+  var froot = el('rFootMarkets');
+  if (froot) {
+    froot.innerHTML = mk.map(function(m){
+      if (m.code === (R.code||'')) return m.code.toUpperCase() + ' (current)';
+      return '<a href="/' + m.code + '" style="color:inherit;text-decoration:underline">' + m.code.toUpperCase() + '</a>';
+    }).join(' · ');
+  }
 
   // lead form -> POST /lead with region
   el('leadForm').addEventListener('submit', function(ev){

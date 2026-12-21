@@ -111,6 +111,15 @@ def render_region_page(code):
                         'content="%s"' % r.get("market_desc", "").replace('"', "'"))
     html = html.replace('<html lang="en">', '<html lang="%s">' % r.get("lang", "en"))
     html = html.replace("</head>", '<link rel="canonical" href="https://yinuo-archery-production.up.railway.app/%s">\n</head>' % code, 1)
+    # hreflang: 三地区页互为 alternate（Google 按访问者地区/语言分发正确版本）
+    alternates = []
+    for c, v in regions.items():
+        if not (isinstance(v, dict) and v.get("enabled")):
+            continue
+        tag = v.get("lang_tag") or v.get("lang", "en")  # 如 en-us / en-gb / de
+        alternates.append('<link rel="alternate" hreflang="%s" href="https://yinuo-archery-production.up.railway.app/%s">' % (tag, c))
+    alternates.append('<link rel="alternate" hreflang="x-default" href="https://yinuo-archery-production.up.railway.app/">')
+    html = html.replace("</head>", "\n".join(alternates) + "\n</head>", 1)
     return html
 
 

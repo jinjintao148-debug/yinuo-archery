@@ -21,7 +21,18 @@
         "National Bowhunter Month (Sep) — hunting line focus"
       ]
     },
-    "product_ids": ["p10", "p12", "p15", "p03", "p04", "p21", "p23", "p27", "p34", "p36"],
+    "product_ids": [
+      "p10",
+      "p12",
+      "p15",
+      "p03",
+      "p04",
+      "p21",
+      "p23",
+      "p27",
+      "p34",
+      "p36"
+    ],
     "product_note": "US mix: hunting recurves up front, carbon arrows for club restock. Traditional-style lines are not shown here — they are not the fit for the US market.",
     "hidden_skus_note": "Traditional (Chinese-style) bows are excluded from this market page.",
     "payment": [
@@ -48,7 +59,8 @@
       "privacy": "US Privacy Notice (Cal. CCPA/CPRA): we collect only what your inquiry needs; no sale of personal data; opt-out anytime.",
       "invoices": "US invoices: FOB terms, no sales tax on cross-border B2B exports.",
       "certs_note": "Product certifications for the kids line: CPSIA-compliant materials and labeling."
-    }
+    },
+    "lang_tag": "en-us"
   },
   "uk": {
     "enabled": true,
@@ -72,7 +84,17 @@
         "Summer season (May–Aug) — range & league opening orders"
       ]
     },
-    "product_ids": ["p03", "p04", "p15", "p10", "p21", "p25", "p34", "p36", "p41"],
+    "product_ids": [
+      "p03",
+      "p04",
+      "p15",
+      "p10",
+      "p21",
+      "p25",
+      "p34",
+      "p36",
+      "p41"
+    ],
     "product_note": "UK mix: beginner & competition recurves for clubs and ranges, youth line for schools, kids arrow series for first-year shooters.",
     "hidden_skus_note": "Hunting-only and traditional (Chinese-style) lines are de-emphasised for the UK market.",
     "payment": [
@@ -99,7 +121,8 @@
       "privacy": "UK GDPR: we store inquiry data on EU/UK-region servers, use it only to answer your request, and delete on request. No marketing without consent.",
       "invoices": "UK invoices: FOB terms; UK import duties & VAT apply on the buyer's side at entry.",
       "certs_note": "CE marking declarations available per product; kids line tested to EN 71."
-    }
+    },
+    "lang_tag": "en-gb"
   },
   "de": {
     "enabled": true,
@@ -123,7 +146,17 @@
         "Saisonstart (März–Apr) — Vereinsnachschub vor der Freiliftsaison"
       ]
     },
-    "product_ids": ["p15", "p03", "p04", "p12", "p34", "p36", "p37", "p21", "p25"],
+    "product_ids": [
+      "p15",
+      "p03",
+      "p04",
+      "p12",
+      "p34",
+      "p36",
+      "p37",
+      "p21",
+      "p25"
+    ],
     "product_note": "DE-Mix: Ziel- und Recurve-Bögen für den organisierten Bogensport, präzise Carbon-Pfeile, Kinderbögen für Vereinsnachwuchs. Jagdlinien sind hier nicht gelistet — Bogenschießen zu Jagdzwecken ist in Deutschland nicht der reguläre Markt.",
     "hidden_skus_note": "Jagd- und Traditionsbögen (chinesischer Stil) sind für den DE-Markt ausgeblendet.",
     "payment": [
@@ -151,6 +184,7 @@
       "invoices": "Rechnung: FOB-Konditionen; deutsche Einfuhrumsatzsteuer & Zoll beim Import auf Käuferseite. Rechnungen mit ausgewiesener USt-Struktur auf Anfrage (Gestellung ins Drittland).",
       "certs_note": "CE- und UKCA-Konformitätserklärungen pro Produkt verfügbar; Kinderlinie nach EN 71 geprüft.",
       "imprint": "Impressum: Linyi Yinuo Archery Co., Ltd. · Industrial Zone, Linyi City, Shandong Province, China · Vertreten durch die Geschäftsführung · Kontakt: de-verkauf@yinuoarchery.com · USt-IdNr. (DE-EU): auf Anfrage"
-    }
+    },
+    "lang_tag": "de"
   }
 }

@@ -102,3 +102,31 @@
 {"url": "/products.html", "status": 200, "ttfb_s": 1.115, "total_s": 1.153, "bytes": 22765, "checked_at": "2026-12-17T15:45:45"}
 {"url": "/products/blade.html", "status": 200, "ttfb_s": 3.648, "total_s": 3.656, "bytes": 9553, "checked_at": "2026-12-17T15:45:45"}
 {"url": "/about.html", "status": 200, "ttfb_s": 4.712, "total_s": 4.727, "bytes": 9621, "checked_at": "2026-12-17T15:45:45"}
+{"url": "/", "status": "ERR", "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of ", "ttfb_s": -1, "total_s": -1, "bytes": 0, "checked_at": "2026-12-21T09:26:43"}
+{"url": "/products.html", "status": "ERR", "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of ", "ttfb_s": -1, "total_s": -1, "bytes": 0, "checked_at": "2026-12-21T09:26:43"}
+{"url": "/products/blade.html", "status": "ERR", "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of ", "ttfb_s": -1, "total_s": -1, "bytes": 0, "checked_at": "2026-12-21T09:26:43"}
+{"url": "/about.html", "status": "ERR", "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of ", "ttfb_s": -1, "total_s": -1, "bytes": 0, "checked_at": "2026-12-21T09:26:43"}
+{"url": "/", "status": "ERR", "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of ", "ttfb_s": -1, "total_s": -1, "bytes": 0, "checked_at": "2026-12-21T09:29:53"}
+{"url": "/products.html", "status": "ERR", "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of ", "ttfb_s": -1, "total_s": -1, "bytes": 0, "checked_at": "2026-12-21T09:29:53"}
+{"url": "/products/blade.html", "status": "ERR", "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of ", "ttfb_s": -1, "total_s": -1, "bytes": 0, "checked_at": "2026-12-21T09:29:53"}
+{"url": "/about.html", "status": "ERR", "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of ", "ttfb_s": -1, "total_s": -1, "bytes": 0, "checked_at": "2026-12-21T09:29:53"}
+{"url": "/", "status": "ERR", "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of ", "ttfb_s": -1, "total_s": -1, "bytes": 0, "checked_at": "2026-12-21T09:33:42"}
+{"url": "/products.html", "status": "ERR", "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of ", "ttfb_s": -1, "total_s": -1, "bytes": 0, "checked_at": "2026-12-21T09:33:42"}
+{"url": "/products/blade.html", "status": "ERR", "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of ", "ttfb_s": -1, "total_s": -1, "bytes": 0, "checked_at": "2026-12-21T09:33:42"}
+{"url": "/about.html", "status": "ERR", "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of ", "ttfb_s": -1, "total_s": -1, "bytes": 0, "checked_at": "2026-12-21T09:33:42"}
+{"url": "/", "status": "ERR", "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of ", "ttfb_s": -1, "total_s": -1, "bytes": 0, "checked_at": "2026-12-21T09:34:44"}
+{"url": "/products.html", "status": "ERR", "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of ", "ttfb_s": -1, "total_s": -1, "bytes": 0, "checked_at": "2026-12-21T09:34:44"}
+{"url": "/products/blade.html", "status": "ERR", "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of ", "ttfb_s": -1, "total_s": -1, "bytes": 0, "checked_at": "2026-12-21T09:34:44"}
+{"url": "/about.html", "status": "ERR", "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of ", "ttfb_s": -1, "total_s": -1, "bytes": 0, "checked_at": "2026-12-21T09:34:44"}
+{"url": "/", "status": 200, "ttfb_s": 0.734, "total_s": 0.78, "bytes": 19829, "checked_at": "2026-12-21T09:55:56"}
+{"url": "/products.html", "status": 200, "ttfb_s": 0.914, "total_s": 0.959, "bytes": 22765, "checked_at": "2026-12-21T09:55:56"}
+{"url": "/products/blade.html", "status": 200, "ttfb_s": 0.812, "total_s": 0.821, "bytes": 9553, "checked_at": "2026-12-21T09:55:56"}
+{"url": "/about.html", "status": 200, "ttfb_s": 0.769, "total_s": 0.774, "bytes": 9621, "checked_at": "2026-12-21T09:55:56"}
+{"url": "/", "status": 200, "ttfb_s": 0.884, "total_s": 0.93, "bytes": 19829, "checked_at": "2026-12-21T09:58:54"}
+{"url": "/products.html", "status": 200, "ttfb_s": 0.737, "total_s": 0.777, "bytes": 22765, "checked_at": "2026-12-21T09:58:54"}
+{"url": "/products/blade.html", "status": 200, "ttfb_s": 0.743, "total_s": 0.745, "bytes": 9553, "checked_at": "2026-12-21T09:58:54"}
+{"url": "/about.html", "status": 200, "ttfb_s": 0.767, "total_s": 0.778, "bytes": 9621, "checked_at": "2026-12-21T09:58:54"}
+{"url": "/", "status": 200, "ttfb_s": 0.758, "total_s": 0.798, "bytes": 19829, "checked_at": "2026-12-21T10:01:47"}
+{"url": "/products.html", "status": 200, "ttfb_s": 0.729, "total_s": 0.772, "bytes": 22765, "checked_at": "2026-12-21T10:01:47"}
+{"url": "/products/blade.html", "status": 200, "ttfb_s": 0.831, "total_s": 0.835, "bytes": 9553, "checked_at": "2026-12-21T10:01:47"}
+{"url": "/about.html", "status": 200, "ttfb_s": 0.733, "total_s": 0.737, "bytes": 9621, "checked_at": "2026-12-21T10:01:47"}

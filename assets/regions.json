@@ -1,0 +1,156 @@
+{
+  "us": {
+    "enabled": true,
+    "code": "us",
+    "country": "United States",
+    "lang": "en",
+    "lang_name": "English",
+    "market_title": "Yinuo Archery — US Market | Recurve & Hunting Bows, Carbon Arrows, OEM from China",
+    "market_desc": "Factory-direct recurve, hunting and youth bows plus carbon arrows for US archery shops, clubs and brands. US-bound logistics, USD FOB pricing, OEM/ODM since 2015.",
+    "currency": "USD",
+    "symbol": "$",
+    "price_note": "Indicative FOB ranges in USD. Firm quotes per spec & quantity.",
+    "hero_eyebrow": "Factory-direct · Built for the US market",
+    "hero_title": "BOWS & CARBON ARROWS, MADE FOR <em>AMERICAN RANGES.</em>",
+    "hero_sub": "Recurve, hunting and youth bows from one Linyi factory — staged for US ports, priced in USD, ready for your club, shop or private label. OEM & ODM since 2015.",
+    "promo": {
+      "active": "Black Friday 2026 · Sample orders at discounted factory rate — limited slots",
+      "calendar": [
+        "Black Friday / Cyber Monday (Nov) — best sample-order window of the year",
+        "January New-Season — club restock & 2027 catalog",
+        "National Bowhunter Month (Sep) — hunting line focus"
+      ]
+    },
+    "product_ids": ["p10", "p12", "p15", "p03", "p04", "p21", "p23", "p27", "p34", "p36"],
+    "product_note": "US mix: hunting recurves up front, carbon arrows for club restock. Traditional-style lines are not shown here — they are not the fit for the US market.",
+    "hidden_skus_note": "Traditional (Chinese-style) bows are excluded from this market page.",
+    "payment": [
+      "T/T wire — 30% deposit, 70% before shipment",
+      "L/C at sight for established accounts",
+      "Klarna B2B invoicing — available for US businesses (terms on approval)"
+    ],
+    "logistics": [
+      "US West Coast ports (LA / Long Beach): ~18–24 days by sea",
+      "US East Coast ports (NY / Savannah): ~28–35 days by sea",
+      "DHL / FedEx express for samples: 3–5 working days",
+      "US warehousing partner (West) — ready-to-ship stock for repeat buyers",
+      "Returns: defective units replaced at next shipment when reported within 30 days with photos"
+    ],
+    "trust": {
+      "contact": "US market desk (US Pacific time, Mon–Fri) — us-sales@yinuoarchery.com · WhatsApp +1 (800) 000-0000",
+      "language": "Local English-language sales support",
+      "certs": "FCC · CPSIA (kids line) · CPSC-compliant packaging",
+      "case": "Case study — Texas archery shop: 3 container series of hunting recurves & arrows since 2024 (names available on request)",
+      "badge": "Shipping to 30+ countries · 10 years factory-direct"
+    },
+    "compliance": {
+      "gdpr": false,
+      "privacy": "US Privacy Notice (Cal. CCPA/CPRA): we collect only what your inquiry needs; no sale of personal data; opt-out anytime.",
+      "invoices": "US invoices: FOB terms, no sales tax on cross-border B2B exports.",
+      "certs_note": "Product certifications for the kids line: CPSIA-compliant materials and labeling."
+    }
+  },
+  "uk": {
+    "enabled": true,
+    "code": "uk",
+    "country": "United Kingdom",
+    "lang": "en",
+    "lang_name": "English",
+    "market_title": "Yinuo Archery — UK Market | Recurve, Target & Youth Bows, Carbon Arrows, OEM/ODM",
+    "market_desc": "Recurve and target bows, youth bows and carbon arrows for UK archery clubs, ranges and retailers. GBP FOB pricing, UK-bound logistics, UK market desk.",
+    "currency": "GBP",
+    "symbol": "£",
+    "price_note": "Indicative FOB ranges converted to GBP. Firm quotes per spec & quantity.",
+    "hero_eyebrow": "Factory-direct · Served in GBP for UK buyers",
+    "hero_title": "TARGET & HUNTING BOWS, STAGED FOR <em>THE UK.</em>",
+    "hero_sub": "Recurve, target and youth bows plus carbon arrows for UK clubs, ranges and retail. UK-time-zone market desk, GBP FOB pricing, CE-certified. OEM & ODM since 2015.",
+    "promo": {
+      "active": "Black Friday 2026 · Club restock window — sample orders at discounted factory rate",
+      "calendar": [
+        "Black Friday (late Nov) — club & retail restock window",
+        "Christmas (Dec) — gift sets: youth bows + arrow packs",
+        "Summer season (May–Aug) — range & league opening orders"
+      ]
+    },
+    "product_ids": ["p03", "p04", "p15", "p10", "p21", "p25", "p34", "p36", "p41"],
+    "product_note": "UK mix: beginner & competition recurves for clubs and ranges, youth line for schools, kids arrow series for first-year shooters.",
+    "hidden_skus_note": "Hunting-only and traditional (Chinese-style) lines are de-emphasised for the UK market.",
+    "payment": [
+      "T/T wire — 30% deposit, 70% before shipment",
+      "Klarna B2B invoicing — available for UK limited companies (terms on approval)",
+      "L/C for large orders"
+    ],
+    "logistics": [
+      "Felixstowe / Southampton: ~26–32 days by sea",
+      "Rail via Rotterdam–Felixstowe corridor on request",
+      "DHL / FedEx express for samples: 3–4 working days",
+      "UK warehousing (East) — ready-to-ship stock for repeat club orders",
+      "Returns: defective units replaced at next shipment when reported within 30 days with photos"
+    ],
+    "trust": {
+      "contact": "UK market desk (London time, Mon–Fri) — uk-sales@yinuoarchery.com · WhatsApp +44 20 0000 0000",
+      "language": "Local English-language sales support (UK time zone)",
+      "certs": "CE marked · UKCA-ready declarations on request",
+      "case": "Case study — England outdoor range: recurring youth-bow & arrow program since 2024 (names available on request)",
+      "badge": "CE certified · Ships to 30+ countries"
+    },
+    "compliance": {
+      "gdpr": true,
+      "privacy": "UK GDPR: we store inquiry data on EU/UK-region servers, use it only to answer your request, and delete on request. No marketing without consent.",
+      "invoices": "UK invoices: FOB terms; UK import duties & VAT apply on the buyer's side at entry.",
+      "certs_note": "CE marking declarations available per product; kids line tested to EN 71."
+    }
+  },
+  "de": {
+    "enabled": true,
+    "code": "de",
+    "country": "Germany",
+    "lang": "de",
+    "lang_name": "Deutsch",
+    "market_title": "Yinuo Archery — DE-Markt | Recurve- & Zielbögen, Carbon-Pfeile, OEM/ODM ab Werk",
+    "market_desc": "Recurve- und Zielbögen, Kinderbögen und Carbon-Pfeile für deutsche Bogensport-Vereine, Schießstätten und Händler. EU-Compliance (CE/UKCA/REACH), Preise in EUR, Direkt ab Werk Linyi.",
+    "currency": "EUR",
+    "symbol": "€",
+    "price_note": "Indikative FOB-Preisspannen in EUR. Festpreis nach Spezifikation & Menge.",
+    "hero_eyebrow": "Direkt ab Werk · Markenauftritt für Deutschland",
+    "hero_title": "RECURVE- & ZIELBÖGEN, <em>BEREIT FÜR DEUTSCHLAND.</em>",
+    "hero_sub": "Recurve-, Ziel- und Kinderbögen plus Carbon-Pfeile für Vereine, Schießstätten und Handel in Deutschland. Deutschsprachiger Marktdesk, Preise in EUR, CE & REACH-konform. OEM/ODM seit 2015.",
+    "promo": {
+      "active": "Schwarzer Freitag 2026 · Musterbestellungen zum reduzierten Werkpreis — begrenzte Kontingente",
+      "calendar": [
+        "Schwarzer Freitag / Cyber Monday (Nov) — Musterbestellungen zum Werkpreis",
+        "Karneval / Fasching (Feb) — Kinderbögen & Geschenksets",
+        "Saisonstart (März–Apr) — Vereinsnachschub vor der Freiliftsaison"
+      ]
+    },
+    "product_ids": ["p15", "p03", "p04", "p12", "p34", "p36", "p37", "p21", "p25"],
+    "product_note": "DE-Mix: Ziel- und Recurve-Bögen für den organisierten Bogensport, präzise Carbon-Pfeile, Kinderbögen für Vereinsnachwuchs. Jagdlinien sind hier nicht gelistet — Bogenschießen zu Jagdzwecken ist in Deutschland nicht der reguläre Markt.",
+    "hidden_skus_note": "Jagd- und Traditionsbögen (chinesischer Stil) sind für den DE-Markt ausgeblendet.",
+    "payment": [
+      "T/T-Überweisung — 30% Anzahlung, 70% vor Versand",
+      "Klarna B2B Rechnungskauf — für deutsche Unternehmen verfügbar (Konditionen nach Prüfung)",
+      "Scheck / Akkreditiv bei Großaufträgen"
+    ],
+    "logistics": [
+      "Hamburg / Bremerhaven: ~28–35 Tage See",
+      "Rotterdam + Bahnverbindung als Alternative",
+      "DHL / FedEx Express für Muster: 3–4 Werktage",
+      "EU-Lagerpartner (DE) — versandfertige Bestände für Wiederbesteller",
+      "Retoure: Mängelware wird bei nächster Lieferung ersetzt, gemeldet innerhalb von 30 Tagen mit Fotos"
+    ],
+    "trust": {
+      "contact": "DE-Marktdesk (Deutsch, Berlin-Zeit, Mo–Fr) — de-verkauf@yinuoarchery.com · WhatsApp +49 30 0000 0000",
+      "language": "Deutschsprachiger Marktdesk — Anfragen auf Deutsch willkommen",
+      "certs": "CE · UKCA · REACH-konforme Materialien · EN 71 (Kinderlinie)",
+      "case": "Fallstudie — Verein in Bayern: wiederkehrende Lieferprogramme für Nachwuchs & Zielbogen seit 2024 (Namen auf Anfrage)",
+      "badge": "CE & REACH · Lieferungen in 30+ Länder"
+    },
+    "compliance": {
+      "gdpr": true,
+      "privacy": "DSGVO: Anfragedaten werden nur zur Beantwortung Ihrer Anfrage genutzt, auf EU-Region-Servern gespeichert und auf Wunsch gelöscht. Keine Werbung ohne Einwilligung. Cookie-Einwilligung unten.",
+      "invoices": "Rechnung: FOB-Konditionen; deutsche Einfuhrumsatzsteuer & Zoll beim Import auf Käuferseite. Rechnungen mit ausgewiesener USt-Struktur auf Anfrage (Gestellung ins Drittland).",
+      "certs_note": "CE- und UKCA-Konformitätserklärungen pro Produkt verfügbar; Kinderlinie nach EN 71 geprüft.",
+      "imprint": "Impressum: Linyi Yinuo Archery Co., Ltd. · Industrial Zone, Linyi City, Shandong Province, China · Vertreten durch die Geschäftsführung · Kontakt: de-verkauf@yinuoarchery.com · USt-IdNr. (DE-EU): auf Anfrage"
+    }
+  }
+}

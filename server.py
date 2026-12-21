@@ -39,6 +39,91 @@ BEACON = os.path.join(DATA, "beacon.jsonl")
 UPLOAD_TMP = os.path.join(DATA, "upload_tmp")
 os.makedirs(UPLOAD_TMP, exist_ok=True)
 
+# ---- 地区本地化市场页 (方案A: 一个站 + 地区路由) ----
+# assets/regions.json 定义各地区: 产品组合/货币/支付/物流/信任/合规/促销
+# 页面由 templates/region.html 服务端注入 regions.json 数据渲染, 不改静态页
+REGIONS_FILE = os.path.join(BASE, "assets", "regions.json")
+REGION_TEMPLATE = os.path.join(BASE, "templates", "region.html")
+
+
+def _load_regions():
+    try:
+        return load_json(REGIONS_FILE, {})
+    except Exception:
+        return {}
+
+
+def _region_products():
+    """kb.json 产品列表 + 详情页实际引用图 (与 /api/products_img 同款扫描)"""
+    prods = []
+    try:
+        kb = load_json(KB, {})
+    except Exception:
+        kb = {}
+    for p in kb.get("products", []):
+        if not isinstance(p, dict):
+            continue
+        img = ""
+        pf = os.path.join(BASE, "products", p.get("slug", "") + ".html")
+        if os.path.exists(pf):
+            try:
+                t = open(pf, encoding="utf-8").read()
+                m = _re.search(r"assets/images/archery/([\w-]+\.(?:jpg|png))", t)
+                img = m.group(1) if m else ""
+            except Exception:
+                pass
+        prods.append({"id": p.get("id"), "slug": p.get("slug"), "name": p.get("name"),
+                      "category": p.get("category"), "specs": p.get("specs", {}), "img": img})
+    return prods
+
+
+def render_region_page(code):
+    regions = _load_regions()
+    r = regions.get(code)
+    if not isinstance(r, dict) or not r.get("enabled"):
+        return None
+    if not os.path.exists(REGION_TEMPLATE):
+        return None
+    tpl = open(REGION_TEMPLATE, encoding="utf-8").read()
+    # 只保留该产品组合内且 slug 唯一的条目 (kb 里有重复 id)
+    ids = [i for i in (r.get("product_ids") or [])]
+    prods = _region_products()
+    by_id = {}
+    for p in prods:
+        by_id.setdefault(p["id"], p)
+    picks = [by_id[i] for i in ids if i in by_id]
+    # 去重 slug
+    seen, final = set(), []
+    for p in picks:
+        if p["slug"] and p["slug"] not in seen:
+            seen.add(p["slug"])
+            final.append(p)
+    region_json = json.dumps(r, ensure_ascii=False).replace("</", "<\\/")  # 防 </script> 提前闭合
+    products_json = json.dumps(final, ensure_ascii=False).replace("</", "<\\/")
+    markets_json = json.dumps([{"code": c} for c, v in regions.items() if isinstance(v, dict) and v.get("enabled")])
+    html = (tpl.replace("@@DATA_REGION@@", region_json)
+                .replace("@@DATA_PRODUCTS@@", products_json)
+                .replace("@@DATA_MARKETS@@", markets_json))
+    # 每个地区独立 title/description/canonical (SEO: 地区页互不为重复内容)
+    html = html.replace("<title>Yinuo Archery</title>",
+                        "<title>%s</title>" % r.get("market_title", "Yinuo Archery"))
+    html = html.replace('content="Yinuo Archery regional market page."',
+                        'content="%s"' % r.get("market_desc", "").replace('"', "'"))
+    html = html.replace('<html lang="en">', '<html lang="%s">' % r.get("lang", "en"))
+    html = html.replace("</head>", '<link rel="canonical" href="https://yinuo-archery-production.up.railway.app/%s">\n</head>' % code, 1)
+    return html
+
+
+def tag_lead_region(body, path, query=""):
+    """POST /lead: 带上地区标记 (source=region-page-us 或 ?utm_geo=de)"""
+    src = str(body.get("source") or "")
+    if src.startswith("region-page-"):
+        body.setdefault("region", src[len("region-page-"):])
+    if "utm_geo=" in query:
+        geo = query.split("utm_geo=", 1)[1].split("&", 1)[0].strip()
+        if geo:
+            body.setdefault("utm_geo", geo)
+
 PORT = int(os.environ.get("PORT") or (sys.argv[1] if len(sys.argv) > 1 else 8000))
 
 # ---- 后台登录 (可选, 公网部署强烈建议开启) ----
@@ -640,6 +725,7 @@ class Handler(SimpleHTTPRequestHandler):
         if path == "/lead":
             body.setdefault("ts", now())
             body.setdefault("source", "site-chatbot")
+            tag_lead_region(body, path, self.path.split("?", 1)[1] if "?" in self.path else "")
             append_jsonl(LEADS, body)
             audit("lead", {"why": body.get("why"), "score": body.get("score"), "status": body.get("status")})
             self._json({"ok": True, "stored": "leads.jsonl"})
@@ -711,6 +797,20 @@ class Handler(SimpleHTTPRequestHandler):
 
     def do_GET(self):
         path = self.path.split("?")[0].rstrip("/")
+        # 地区本地化市场页: /us /uk /de (方案A 短路径) 及 /region/us 等长路径
+        m_region = _re.fullmatch(r"/(region/)?([a-z]{2})\b", path or "/")
+        if m_region and m_region.group(2) in _load_regions():
+            html = render_region_page(m_region.group(2))
+            if html:
+                self._send(200, html.encode("utf-8"), "text/html; charset=utf-8")
+            else:
+                self._send(404, b"<h1>404 Not Found</h1>", "text/html; charset=utf-8")
+            return
+        if path == "/api/regions":
+            self._json({"ok": True, "regions": {c: {"enabled": isinstance(v, dict) and v.get("enabled", False),
+                                                    "country": (v or {}).get("country") if isinstance(v, dict) else None,
+                                                    "currency": (v or {}).get("currency") if isinstance(v, dict) else None}
+                                          for c, v in _load_regions().items()}})
         if path == "/admin":
             # 后台: 自己生成, 保持原样(no-store), 不走静态缓存逻辑
             if not _admin_authenticated(self):

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index, follow">
+<title>Yinuo Archery</title>
+<meta name="description" content="Yinuo Archery regional market page.">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script>/* region data injected server-side */window.__REGION__=@@DATA_REGION@@;window.__PRODUCTS__=@@DATA_PRODUCTS@@;window.__MARKETS__=@@DATA_MARKETS@@;</script>
+<script type="application/ld+json">{"@context":"https://***@type":"Organization","name":"Linyi Yinuo Archery Co., Ltd.","alternateName":"Yinuo Archery","address":{"@type":"PostalAddress","addressLocality":"Linyi","addressRegion":"Shandong","addressCountry":"CN"}}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/" class="logo">Yinuo<span>Archery</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main-nav" id="mainNav">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/products.html">All Products</a>
+      <a href="/contact.html">Contact</a>
+      <a href="#inquiry" class="btn btn-primary btn-sm">Get a Quote</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO (region-specific copy) -->
+  <section class="hero-home texture-dark">
+    <div class="container">
+      <div>
+        <p class="hero-eyebrow" id="rEyebrow"></p>
+        <h1 class="hero-title" id="rTitle"></h1>
+        <p class="hero-sub" id="rSub"></p>
+        <div class="hero-ctas">
+          <a href="#rProducts" class="btn btn-primary">See This Market's Catalog</a>
+          <a href="#inquiry" class="btn btn-ghost">Request Quote</a>
+        </div>
+        <p class="hero-badge" style="display:inline-block" id="rBadge"></p>
+      </div>
+      <figure class="hero-figure">
+        <img src="/assets/images/archery/hero_archer.jpg?v=1797077522" alt="Yinuo Archery archer drawing a recurve bow" onerror="this.onerror=null;this.src='/assets/images/archery/hero_factory.jpg?v=1797077522'">
+        <div class="hero-badge"><strong>2015</strong>Factory in Linyi, Shandong</div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- PROMO (region-specific rhythm) -->
+  <section class="section" id="rPromo" style="padding-top:0">
+    <div class="container">
+      <div class="card" style="border-left:4px solid var(--accent,#c9a227)">
+        <h3 id="rPromoActive"></h3>
+        <ul id="rPromoCal" style="margin:10px 0 0 18px;color:var(--muted-foreground,#666)"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARKET CATALOG (curated SKU mix for this region) -->
+  <section class="section" id="rProducts">
+    <div class="container">
+      <h2 class="section-title" id="rCatTitle"></h2>
+      <p class="hero-sub" id="rCatNote" style="max-width:760px"></p>
+      <div class="grid-3 product-grid" id="rProductGrid"></div>
+      <p class="count-line" id="rHiddenNote" style="margin-top:18px"></p>
+    </div>
+  </section>
+
+  <!-- LOCAL TRUST (contact / certs / case) -->
+  <section class="section" id="rTrust" style="background:var(--card,#f7f7f5)">
+    <div class="container">
+      <h2 class="section-title" id="rTrustTitle"></h2>
+      <div class="grid-3" style="gap:16px">
+        <div class="card"><h3 id="rTContactTitle"></h3><p id="rTContact"></p></div>
+        <div class="card"><h3 id="rTCertTitle"></h3><p id="rTCert"></p><p id="rTCertNote" style="color:var(--muted-foreground,#666);font-size:.9em"></p></div>
+        <div class="card"><h3 id="rTCaseTitle"></h3><p id="rTCase"></p><p id="rTLang" style="color:var(--muted-foreground,#666);font-size:.9em"></p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOGISTICS & PAYMENT (region-specific) -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title" id="rLogPayTitle"></h2>
+      <div class="grid-3" style="grid-template-columns:1fr 1fr;gap:16px">
+        <div class="card"><h3 id="rLogTitle"></h3><ul id="rLogList" style="margin:10px 0 0 18px"></ul></div>
+        <div class="card"><h3 id="rPayTitle"></h3><ul id="rPayList" style="margin:10px 0 0 18px"></ul></div>
+      </div>
+      <div class="card" style="margin-top:16px"><h3 id="rPriceTitle"></h3><p id="rPriceNote"></p></div>
+    </div>
+  </section>
+
+  <!-- COMPLIANCE (region-specific) -->
+  <section class="section" id="rCompliance" style="background:var(--card,#f7f7f5)">
+    <div class="container">
+      <h2 class="section-title" id="rCompTitle"></h2>
+      <div class="card"><p id="rCompPrivacy"></p><p id="rCompInvoice"></p><p id="rCompImprint" style="font-size:.9em;color:var(--muted-foreground,#666)"></p></div>
+    </div>
+  </section>
+
+  <!-- INQUIRY (lead form, region-tagged) -->
+  <section class="section" id="inquiry">
+    <div class="container" style="max-width:720px">
+      <h2 class="section-title" id="rInqTitle"></h2>
+      <p class="hero-sub" id="rInqSub" style="max-width:720px"></p>
+      <form id="leadForm" style="display:grid;gap:12px">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <input name="name" type="text" required placeholder="<span class='rq-ph-name'></span>" style="padding:12px;border:1px solid var(--border,#ccc);border-radius:8px">
+          <input name="company" type="text" placeholder="<span class='rq-ph-company'></span>" style="padding:12px;border:1px solid var(--border,#ccc);border-radius:8px">
+        </div>
+        <input name="email" type="email" required placeholder="<span class='rq-ph-email'></span>" style="padding:12px;border:1px solid var(--border,#ccc);border-radius:8px">
+        <select name="interest" id="rInqInterest" style="padding:12px;border:1px solid var(--border,#ccc);border-radius:8px"></select>
+        <textarea name="message" rows="4" placeholder="<span class='rq-ph-msg'></span>" style="padding:12px;border:1px solid var(--border,#ccc);border-radius:8px"></textarea>
+        <button type="submit" class="btn btn-primary" id="rInqBtn"></button>
+        <p id="rInqStatus" style="font-size:.9em"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-bottom" style="padding:14px 0">
+    <span>Yinuo Archery · Linyi, Shandong, China · <a href="/privacy.html" style="color:inherit">Privacy</a></span>
+    <span id="rFootMarkets"></span>
+  </div>
+</footer>
+
+<!-- GDPR cookie banner (EU/UK regions only) -->
+<div id="cookieBanner" style="display:none;position:fixed;left:0;right:0;bottom:0;background:#111;color:#fff;padding:14px 18px;z-index:999;font-size:.92em;align-items:center;gap:14px">
+  <span id="cookieText"></span>
+  <button id="cookieOk" style="background:#c9a227;border:0;color:#111;padding:8px 16px;border-radius:6px;cursor:pointer;font-weight:600"></button>
+  <button id="cookieNo" style="background:transparent;border:1px solid #666;color:#ddd;padding:8px 16px;border-radius:6px;cursor:pointer"></button>
+</div>
+
+<script src="/assets/js/analytics.js"></script>
+<script>
+(function(){
+  var R = window.__REGION__ || {};
+  var PRODUCTS = window.__PRODUCTS__ || [];
+  function el(id){return document.getElementById(id);}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+
+  // hero
+  el('rEyebrow').textContent = R.hero_eyebrow||'';
+  el('rTitle').innerHTML = R.hero_title||'';
+  el('rSub').textContent = R.hero_sub||'';
+  el('rBadge').textContent = (R.trust||{}).badge||'';
+
+  // promo
+  el('rPromoActive').textContent = (R.promo||{}).active||'';
+  var cal = (R.promo||{}).calendar||[];
+  el('rPromoCal').innerHTML = cal.map(function(t){return '<li>'+esc(t)+'</li>';}).join('');
+
+  // catalog
+  var shown = (R.product_ids||[]).map(function(id){
+    return PRODUCTS.filter(function(p){return p.id===id && p.slug;})[0];
+  }).filter(Boolean);
+  el('rCatTitle').textContent = R.country + (R.lang==='de' ? ' — Produktlinie' : ' — Market Catalog');
+  el('rCatNote').textContent = R.product_note||'';
+  el('rHiddenNote').textContent = R.hidden_skus_note||'';
+  el('rProductGrid').innerHTML = shown.map(function(p){
+    var d = (p.specs||{})['Draw Weight'] || (p.specs||{})['Bow Length'] || '';
+    return '<a href="/products/'+esc(p.slug)+'.html" class="product-card" data-cat="'+esc(p.category)+'">'
+      + '<div class="product-thumb"><img src="/assets/images/archery/'+esc(p.img||'')+'" alt="'+esc(p.name)+'" loading="lazy"></div>'
+      + '<div class="product-body"><p class="product-cat">'+esc(p.category)+'</p><h3>'+esc(p.name)+'</h3>'
+      + '<p class="product-desc">'+esc(p.name)+(d?(' · '+d):'')+'</p>'
+      + '<div class="product-meta"><span>OEM / ODM</span><span>MOQ on request</span></div></div></a>';
+  }).join('');
+
+  // trust
+  var t = R.trust||{};
+  var de = R.lang==='de';
+  el('rTrustTitle').textContent = de ? 'Lokale Verlässlichkeit' : 'Local Trust, Local Desk';
+  el('rTContactTitle').textContent = de ? 'Marktdesk' : 'Market desk';
+  el('rTContact').textContent = t.contact||'';
+  el('rTCertTitle').textContent = de ? 'Zertifizierungen' : 'Certifications';
+  el('rTCert').textContent = t.certs||'';
+  el('rTCertNote').textContent = (R.compliance||{}).certs_note||'';
+  el('rTCaseTitle').textContent = de ? 'Fallstudie' : 'Case study';
+  el('rTCase').textContent = t.case||'';
+  el('rTLang').textContent = t.language||'';
+
+  // logistics & payment
+  el('rLogPayTitle').textContent = de ? 'Logistik & Zahlung' : 'Logistics & Payment';
+  el('rLogTitle').textContent = de ? 'Logistik & Retoure' : 'Logistics & Returns';
+  el('rLogList').innerHTML = (R.logistics||[]).map(function(x){return '<li>'+esc(x)+'</li>';}).join('');
+  el('rPayTitle').textContent = de ? 'Zahlungsarten' : 'Payment methods';
+  el('rPayList').innerHTML = (R.payment||[]).map(function(x){return '<li>'+esc(x)+'</li>';}).join('');
+  el('rPriceTitle').textContent = de ? 'Preise' : 'Pricing';
+  el('rPriceNote').textContent = (R.currency||'')+' — '+(R.price_note||'');
+
+  // compliance
+  var c = R.compliance||{};
+  el('rCompTitle').textContent = de ? 'Compliance & Datenschutz' : 'Compliance & Privacy';
+  el('rCompPrivacy').textContent = c.privacy||'';
+  el('rCompInvoice').textContent = c.invoices||'';
+  el('rCompImprint').textContent = c.imprint||'';
+
+  // inquiry
+  var ph = {
+    en:{name:'Name',company:'Company',email:'Work email',msg:'What would you like to buy? Quantity, specs, target market…',btn:'Send inquiry'},
+    de:{name:'Name',company:'Firma',email:'Geschäftliche E-Mail',msg:'Was möchten Sie bestellen? Menge, Spezifikation, Zielmarkt…',btn:'Anfrage senden'}
+  };
+  var P = ph[de?'de':'en'];
+  document.querySelectorAll('.rq-ph-name').forEach(function(e){e.textContent=P.name});
+  document.querySelectorAll('.rq-ph-company').forEach(function(e){e.textContent=P.company});
+  document.querySelectorAll('.rq-ph-email').forEach(function(e){e.textContent=P.email});
+  document.querySelectorAll('.rq-ph-msg').forEach(function(e){e.textContent=P.msg});
+  el('rInqBtn').textContent = P.btn;
+  el('rInqTitle').textContent = de ? 'Anfrage stellen — ' + R.country : 'Inquiry — ' + R.country;
+  el('rInqSub').textContent = de ? 'Ihre Anfrage wird mit Region ' + R.country + ' markiert — unser lokales Desk antwortet in ' + (t.language||'English') + '.' : 'Your inquiry is tagged with region ' + R.country + ' — our local desk replies in ' + (t.language||'English') + '.';
+  var sel = el('rInqInterest');
+  var cats = [];
+  shown.forEach(function(p){ if(cats.indexOf(p.category)<0) cats.push(p.category); });
+  sel.innerHTML = cats.map(function(c2){return '<option>'+esc(c2)+'</option>';}).join('') + (de?'<option>Allgemein</option>':'<option>General</option>');
+
+  // footer markets
+  var mk = (window.__MARKETS__||[]);
+  el('rFootMarkets').textContent = mk.map(function(m){return m.code.toUpperCase();}).join(' · ');
+
+  // lead form -> POST /lead with region
+  el('leadForm').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var f = ev.target, status = el('rInqStatus');
+    var data = {
+      name: f.name.value.trim(), company: f.company.value.trim(),
+      email: f.email.value.trim(), interest: f.interest.value,
+      message: f.message.value.trim(),
+      region: R.code, country: R.country,
+      source: 'region-page-'+R.code, page: location.pathname
+    };
+    status.textContent = '';
+    fetch('/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+      .then(function(r){return r.json();})
+      .then(function(j){ status.style.color = j.ok?'#2e7d32':'#c62828'; status.textContent = j.ok ? (de?'Danke! Ihre Anfrage ist eingegangen — Antwort innerhalb von 1–2 Werktagen.':'Thanks! Your inquiry is in — expect a reply within 1–2 working days.') : (de?'Fehler beim Senden. Bitte E-Mail an: ':'Error sending. Please email: ')+(t.contact||'sales@yinuoarchery.com'); })
+      .catch(function(){ status.style.color='#c62828'; status.textContent = (de?'Fehler beim Senden. Bitte E-Mail an: ':'Error sending. Please email: ')+(t.contact||'sales@yinuoarchery.com'); });
+  });
+
+  // GDPR cookie consent (EU/UK)
+  if (c.gdpr) {
+    var KEY='yn_cookie_'+(R.code||'');
+    var has = false;
+    try{ has = !!localStorage.getItem(KEY); }catch(e){}
+    if (!has) {
+      el('cookieBanner').style.display='flex';
+      var gde = de;
+      el('cookieText').textContent = gde ? 'Wir nutzen nur notwendige Cookies und einen Seitenaufruf-Beacon zu Statistiken. Details siehe Datenschutzerklärung unten.' : 'We use only necessary cookies plus a page-view beacon for statistics. See the privacy notice below.';
+      el('cookieOk').textContent = gde ? 'Einwilligen' : 'Accept';
+      el('cookieNo').textContent = gde ? 'Ablehnen' : 'Decline';
+      function decide(v){ try{localStorage.setItem(KEY,v);}catch(e){} el('cookieBanner').style.display='none'; }
+      el('cookieOk').onclick = function(){decide('yes');};
+      el('cookieNo').onclick = function(){decide('no');};
+    }
+  }
+
+  // nav toggle
+  var tg = el('navToggle'), nav = el('mainNav');
+  if (tg) tg.addEventListener('click', function(){ nav.classList.toggle('open'); tg.classList.toggle('active'); });
+})();
+</script>
+</body>
+</html>

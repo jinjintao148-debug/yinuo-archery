@@ -16,6 +16,27 @@
     <meta property="og:url" content="https://yinuo-archery-production.up.railway.app/index.html">
     <meta property="og:title" content="Yinuo Archery — Archery Equipment Manufacturer from China">
     <meta property="og:image" content="https://yinuo-archery-production.up.railway.app/assets/images/archery/hero_archer.jpg?v=1797077522">
+<!-- IP geo auto-redirect: 按访问者 IP 国家自动进入对应地区页（静默，失败不干预；爬虫不跳） -->
+<script>
+(function(){
+  try{
+    var ua=navigator.userAgent||"";
+    if(/bot|crawl|spider|slurp|preview|lighthouse/i.test(ua))return;           // 爬虫/预览不跳
+    if(sessionStorage.getItem("geo_done"))return;                               // 本次会话已判定过，不再跳
+    sessionStorage.setItem("geo_done","1");
+    var m={US:"/us",GB:"/uk",DE:"/de"};
+    function go(c){var t=m[c];if(t&&location.pathname!==t)location.replace(t+"?utm_geo="+c.toLowerCase());}
+    function d(c){setTimeout(function(){go(c);},120);}
+    // ?geo_sim=XX 调试参数：手动模拟某国买家视角（如 /?geo_sim=de）
+    var sim=(location.search.match(/geo_sim=([a-z]{2})/i)||[])[1];
+    if(sim){d(sim.toUpperCase());return;}
+    var x=new XMLHttpRequest();x.open("GET","https://ipwho.is/",true);
+    x.timeout=4000;x.onload=function(){try{if(x.status===200){var j=JSON.parse(x.responseText);if(j.success){var cc=(j.country||"").toUpperCase();d(cc);}}}catch(e){}};
+    x.onerror=function(){var t=m[navigator.language.slice(0,2).toUpperCase()];if(t&&location.pathname!==t)location.replace(t+"?utm_geo="+navigator.language.slice(0,2).toLowerCase());};
+    x.send();
+  }catch(e){}
+})();
+</script>
 </head>
 <body>
 

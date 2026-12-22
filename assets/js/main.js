@@ -141,6 +141,15 @@
         name: name, company: company, email: email,
         country: country, message: message, subject: "Inquiry from " + company
       };
+      // UTM / referral 来源捕获 (投流归因): 提交时带进 leads.jsonl
+      try {
+        var qs = new URLSearchParams(location.search);
+        ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach(function (k) {
+          var v = qs.get(k);
+          if (v) payload[k] = v;
+        });
+        if (!payload.source && document.referrer) payload.referrer = document.referrer;
+      } catch (eUtm) {}
       if (w3) {
         // (zh) Web3Forms: zh, zh
         if (statusBox) { statusBox.hidden = false; statusBox.textContent = "Sending…"; }
@@ -159,6 +168,7 @@
                 : "Something went wrong sending. Please email us directly or use WhatsApp.";
             }
             if (d.success) form.reset();
+            try { if (window.yna && window.yna.track) window.yna.track("generate_lead", { form: "inquiry", channel: "web3forms" }); } catch (er) {}
           })
           .catch(function () {
             if (statusBox) {
@@ -182,6 +192,7 @@
                 : "Something went wrong sending. Please email us directly or use WhatsApp.";
             }
             if (d && d.ok) form.reset();
+            try { if (d && d.ok && window.yna && window.yna.track) window.yna.track("generate_lead", { form: "inquiry", channel: "site-lead-api" }); } catch (er) {}
           })
           .catch(function () {
             if (statusBox) {

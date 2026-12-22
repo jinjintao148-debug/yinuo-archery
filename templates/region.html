@@ -238,10 +238,17 @@
       region: R.code, country: R.country,
       source: 'region-page-'+R.code, page: location.pathname
     };
+    // UTM 来源捕获 (投流归因)
+    try {
+      var q = new URLSearchParams(location.search);
+      ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){
+        var v = q.get(k); if (v) data[k] = v;
+      });
+    } catch (eU) {}
     status.textContent = '';
     fetch('/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
       .then(function(r){return r.json();})
-      .then(function(j){ status.style.color = j.ok?'#2e7d32':'#c62828'; status.textContent = j.ok ? (de?'Danke! Ihre Anfrage ist eingegangen — Antwort innerhalb von 1–2 Werktagen.':'Thanks! Your inquiry is in — expect a reply within 1–2 working days.') : (de?'Fehler beim Senden. Bitte E-Mail an: ':'Error sending. Please email: ')+(t.contact||'sales@yinuoarchery.com'); })
+      .then(function(j){ status.style.color = j.ok?'#2e7d32':'#c62828'; status.textContent = j.ok ? (de?'Danke! Ihre Anfrage ist eingegangen — Antwort innerhalb von 1–2 Werktagen.':'Thanks! Your inquiry is in — expect a reply within 1–2 working days.') : (de?'Fehler beim Senden. Bitte E-Mail an: ':'Error sending. Please email: ')+(t.contact||'sales@yinuoarchery.com'); if (j.ok) { try { if (window.yna && window.yna.track) window.yna.track('generate_lead', { form: 'inquiry', channel: 'region-page', region: R.code }); } catch (er) {} } })
       .catch(function(){ status.style.color='#c62828'; status.textContent = (de?'Fehler beim Senden. Bitte E-Mail an: ':'Error sending. Please email: ')+(t.contact||'sales@yinuoarchery.com'); });
   });
 

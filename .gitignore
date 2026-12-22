@@ -17,3 +17,5 @@ _*.jpg
 *.bak20261208
 *.bak2026120*
 nul
+data/*.bak-*
+logs/server.log

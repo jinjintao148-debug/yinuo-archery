@@ -1,0 +1,81 @@
+/* Yinuo Archery — ES Theme: Iberian Heat */
+/* Warm Spanish red-orange, olive earth, Mediterranean tilework energy.
+   Loads after style.css. */
+
+/* ---- Palette & tokens ---- */
+:root {
+  --ink: #2a1a12;
+  --ink-2: #362318;
+  --ink-3: #422c1e;
+  --cream: #f7f1e8;
+  --paper: #fdf9f3;
+  --line: #e2d5c3;
+  --text: #2a2018;
+  --muted: #8a7a6a;
+  --accent: #d4451a;
+  --accent-dark: #b3360f;
+  --rad: 12px;
+  --shadow: 0 8px 26px rgba(42,26,18,.10);
+  --shadow-lift: 0 16px 40px rgba(42,26,18,.16);
+  --font: "Verdana","Tahoma","Segoe UI",sans-serif;
+}
+
+/* ---- Base ---- */
+body { background: var(--cream); }
+
+/* ---- Hero texture: Mediterranean tilework crosshatch + sunrise glow ---- */
+.texture-dark {
+  background-color: var(--ink);
+  background-image:
+    repeating-linear-gradient(45deg, rgba(255,255,255,.025) 0 1px, transparent 1px 12px),
+    repeating-linear-gradient(-45deg, rgba(255,255,255,.025) 0 1px, transparent 1px 12px),
+    radial-gradient(1100px 500px at 50% -12%, rgba(212,69,26,.20), transparent 62%),
+    radial-gradient(880px 420px at 6% 112%, rgba(66,44,30,.9), transparent 64%);
+}
+
+/* ---- Header / footer / badge ---- */
+.site-header {
+  background: rgba(42,26,18,.92);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.site-footer { background: var(--ink); }
+.hero-badge {
+  background: rgba(42,26,18,.88);
+  border: 1px solid rgba(212,69,26,.3);
+  border-radius: 10px;
+}
+
+/* ---- Typography: warm, bold, friendly ---- */
+.hero-title {
+  font-weight: 800;
+  letter-spacing: -.015em;
+  line-height: 1.0;
+}
+.section-title { font-weight: 800; letter-spacing: -.015em; }
+.hero-eyebrow { letter-spacing: .28em; }
+.count-line { letter-spacing: .22em; }
+
+/* ---- Buttons: warm red-orange, rounded, energetic ---- */
+.btn-primary {
+  background: var(--accent);
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(212,69,26,.32);
+  transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(212,69,26,.45); filter: brightness(1.06); }
+.btn-ghost {
+  border-color: rgba(255,255,255,.45);
+  border-radius: 10px;
+  transition: background .25s ease, transform .25s ease;
+}
+.btn-ghost:hover { background: rgba(255,255,255,.08); transform: translateY(-2px); }
+
+/* ---- Cards: rounded, warm glow on hover ---- */
+.product-card {
+  border: 1px solid var(--line);
+  border-radius: var(--rad);
+  box-shadow: var(--shadow);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.product-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
+.product-thumb { background: #f8f2e8; }

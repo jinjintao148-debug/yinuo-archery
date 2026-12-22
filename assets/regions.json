@@ -186,5 +186,212 @@
       "imprint": "Impressum: Linyi Yinuo Archery Co., Ltd. · Industrial Zone, Linyi City, Shandong Province, China · Vertreten durch die Geschäftsführung · Kontakt: sales@yinuoarchery.com"
     },
     "lang_tag": "de"
+  },
+  "fr": {
+    "enabled": true,
+    "code": "fr",
+    "country": "France",
+    "lang": "fr",
+    "lang_name": "Français",
+    "market_title": "Yinuo Archery — Marché France | Arcs à Poulies & Recourbés, Flèches Carbone, OEM/ODM",
+    "market_desc": "Arcs à poulies, recurvé et jeunes archers + flèches carbone pour clubs, stands et revendeurs français. Conformité UE (CE/REACH), prix en EUR, direct usine Linyi.",
+    "currency": "EUR",
+    "symbol": "€",
+    "price_note": "Fourchettes FOB indicatives en EUR. Prix ferme selon spécification et quantité.",
+    "hero_eyebrow": "Direct usine · Conçu pour la France",
+    "hero_title": "ARCS RECOUMBÉS & CIBLE, <em>PRÊTS POUR LA FRANCE.</em>",
+    "hero_sub": "Arcs recurvé, target et jeunesse plus flèches carbone pour les clubs, stands et commerce en France. Desk marché en français, prix en EUR, CE & REACH. OEM/ODM depuis 2015.",
+    "promo": {
+      "active": "Vendredi Noir 2026 · Commandes échantillons au tarif usine réduit — places limitées",
+      "calendar": [
+        "Vendredi Noir / Cyber Monday (nov.) — échantillons au tarif usine",
+        "Fêtes (déc.) — coffrets cadeaux : arcs jeunesse + sets de flèches",
+        "Saison (mars–juin) — réapprovisionnement clubs avant saison extérieure"
+      ]
+    },
+    "product_ids": ["p15","p03","p04","p34","p36","p21","p25","p37","p41"],
+    "product_note": "Mélange FR : recurvé compétition et débutant pour clubs et stands, flèches carbone précises, ligne jeunesse pour la relève. Pas de ligne chasse — le tir à l'arc de chasse n'est pas un marché régulier en France.",
+    "hidden_skus_note": "Arcs de chasse et arcs traditionnels (style chinois) sont masqués pour le marché FR.",
+    "payment": [
+      "Virement T/T — 30% d'acompte, 70% avant expédition",
+      "Klarna B2B — disponible pour les entreprises françaises (conditions sur examen)",
+      "Lettre de crédit pour les gros volumes"
+    ],
+    "logistics": [
+      "Le Havre / Marseille : ~28–34 jours par mer",
+      "Rotterdam + rail comme alternative",
+      "DHL / FedEx express pour échantillons : 3–4 jours ouvrés",
+      "Partenaire entrepôt UE (FR) — stock prêt à expédier pour les récurrents",
+      "Retour : articles défectueux remplacés à la livraison suivante (signalement sous 30 j avec photos)"
+    ],
+    "trust": {
+      "contact": "Desk marché FR (français, heure de Paris, lun–ven) — sales@yinuoarchery.com — réponse en français",
+      "language": "Support de vente en français — demandes en français bienvenues",
+      "certs": "CE · REACH · EN 71 (ligne jeunesse)",
+      "case": "Historique export : programmes conteneurs récurrents pour clubs, stands et revendeurs dans 30+ pays depuis 2015 (références sur demande)",
+      "badge": "CE & REACH · Livraisons dans 30+ pays"
+    },
+    "compliance": {
+      "gdpr": true,
+      "privacy": "RGPD : les données de demande sont stockées sur serveurs UE, utilisées uniquement pour répondre à votre requête, et supprimées sur demande. Pas de marketing sans consentement.",
+      "invoices": "Facture : conditions FOB ; TVA à l'importation et droits de douane à la charge de l'acheteur.",
+      "certs_note": "Déclarations de conformité CE et REACH disponibles par produit ; ligne jeunesse testée EN 71."
+    },
+    "lang_tag": "fr"
+  },
+  "es": {
+    "enabled": true,
+    "code": "es",
+    "country": "España",
+    "lang": "es",
+    "lang_name": "Español",
+    "market_title": "Yinuo Archery — Mercado España | Arcos Recurvo & Caza, Flechas de Carbono, OEM/ODM",
+    "market_desc": "Arcos recurvo, de caza y juveniles + flechas de carbono para clubes, campos y distribuidores en España. Certificación UE (CE/REACH), precios en EUR, directo de fábrica Linyi.",
+    "currency": "EUR",
+    "symbol": "€",
+    "price_note": "Rangos FOB indicativos en EUR. Precio fijo según especificación y cantidad.",
+    "hero_eyebrow": "Directo de fábrica · Diseñado para España",
+    "hero_title": "ARCOS RECURVO Y CAZA, <em>LISTOS PARA ESPAÑA.</em>",
+    "hero_sub": "Arcos recurvo, de caza y juveniles más flechas de carbono para clubes, campos y comercio en España. Equipo de mercado en español, precios en EUR, CE y REACH. OEM/ODM desde 2015.",
+    "promo": {
+      "active": "Black Friday 2026 · Pedidos de muestra al precio de fábrica reducido — plazas limitadas",
+      "calendar": [
+        "Black Friday / Cyber Monday (nov) — muestras al precio de fábrica",
+        "Navidad (dic) — packs regalo: arcos juveniles + estuches de flechas",
+        "Temporada (mar–jun) — reposición de clubes antes de temporada exterior"
+      ]
+    },
+    "product_ids": ["p15","p03","p04","p10","p34","p36","p21","p23","p41"],
+    "product_note": "Mezcla ES: recurvo competición y caza para clubes y campos, flechas de carbono, línea juvenil para escuelas. Sin arco tradicional (estilo chino) — no encaja con el mercado español.",
+    "hidden_skus_note": "Arcos tradicionales (estilo chino) no se muestran para el mercado ES.",
+    "payment": [
+      "Transferencia T/T — 30% anticipo, 70% antes del envío",
+      "Klarna B2B — disponible para empresas españolas (condiciones según revisión)",
+      "L/C para pedidos de gran volumen"
+    ],
+    "logistics": [
+      "Barcelona / Valencia: ~26–32 días por mar",
+      "Rotterdam + conexión ferroviaria como alternativa",
+      "DHL / FedEx express para muestras: 3–4 días laborables",
+      "Socio de almacén UE (ES) — stock listo para envío para compradores recurrentes",
+      "Devolución: unidades defectuosas se reemplazan en el siguiente envío (notificado en 30 días con fotos)"
+    ],
+    "trust": {
+      "contact": "Equipo de mercado ES (español, hora de Madrid, lun–vie) — sales@yinuoarchery.com — respuesta en español",
+      "language": "Soporte de ventas en español — consultas en español bienvenidas",
+      "certs": "CE · REACH · EN 71 (línea juvenil)",
+      "case": "Historial de exportación: programas de contenedores recurrentes para clubes, campos y distribuidores en 30+ países desde 2015 (referencias bajo solicitud)",
+      "badge": "CE y REACH · Envíos a 30+ países"
+    },
+    "compliance": {
+      "gdpr": true,
+      "privacy": "RGPD: los datos de consulta se almacenan en servidores UE, se usan solo para responder a su solicitud, y se eliminan bajo petición. Sin marketing sin consentimiento.",
+      "invoices": "Factura: condiciones FOB; IVA de importación y aranceles a cargo del comprador.",
+      "certs_note": "Declaraciones de conformidad CE y REACH disponibles por producto; línea juvenil probada EN 71."
+    },
+    "lang_tag": "es"
+  },
+  "jp": {
+    "enabled": true,
+    "code": "jp",
+    "country": "日本",
+    "lang": "ja",
+    "lang_name": "日本語",
+    "market_title": "Yinuo Archery — 日本市場 |  recurve・ターゲット・和弓風 弓, カーボン矢, OEM/ODM",
+    "market_desc": "recurve・ターゲット・和弓風弓とカーボン矢を日本のアーチェリーショップ、道場、小売店向けに。CE/REACH準拠、日本円建てFOB価格、リンイー工場直送。",
+    "currency": "JPY",
+    "symbol": "¥",
+    "price_note": "参考FOB価格帯（日本円）。確定価格は仕様・数量によりお見積りします。",
+    "hero_eyebrow": "工場直送 · 日本市場向けに設計",
+    "hero_title": "RECURVEと和弓風弓、<em>日本に届けています。</em>",
+    "hero_sub": "日本アーチェリーショップ・道場・小売店向けに、recurve・ターゲット・和弓風弓とカーボン矢。日本語マーケットデスク、日本円建てFOB価格、CE・REACH準拠。OEM/ODMは2015年から。",
+    "promo": {
+      "active": "Black Friday 2026 · サンプル注文は工場特別価格 — 枠に限りあり",
+      "calendar": [
+        "Black Friday / Cyber Monday (11月) — サンプル工場特別価格",
+        "年末年始 (12月–1月) — 弓道・アーチェリー入門セット",
+        "春季大会シーズン (3月–5月) — 道場・ショップ補給"
+      ]
+    },
+    "product_ids": ["p15","p03","p04","p17","p18","p19","p34","p36","p37"],
+    "product_note": "日本向け：recurve競技弓と和弓風伝統弓（道場向け）、精密カーボン矢。ハンティングラインは非表示 — 日本では狩猟用アーチェリーは一般市場ではありません。",
+    "hidden_skus_note": "ハンティング用弓とジュニアラインは日本市場から除外しています。",
+    "payment": [
+      "T/T 銀行振込 — 30%前金、70%出荷前",
+      "L/C (信用状) — 大口注文向け",
+      "日本国内決済代行業者経由（要相談）"
+    ],
+    "logistics": [
+      "東京港 / 名古屋港: 海上で約22–28日",
+      "DHL / FedEx 国際スピード便（サンプル）: 3–5営業日",
+      "日本国内配送パートナー（関東）— 再注文時の即時出荷在庫",
+      "返品: 不具合品は30日以内に写真を添えて報告いただければ次回出荷時に交換"
+    ],
+    "trust": {
+      "contact": "日本マーケットデスク（日本語、日本時間、月–金）— sales@yinuoarchery.com — 日本語で応答",
+      "language": "日本語サポート対応 — 日本語での問い合わせ大歓迎",
+      "certs": "CE · REACH · PSC（日本消費者安全法）対応",
+      "case": "輸出実績：2015年より30以上の国での道場・ショップ向けコンテナ定期プログラム（実績資料お渡し可能）",
+      "badge": "CE・REACH · 30カ国以上に輸出"
+    },
+    "compliance": {
+      "gdpr": false,
+      "privacy": "個人情報保護：お問い合わせ情報は回答目的のみで使用し、日本国内サーバーに保存。本人のご希望により削除します。同意なしにマーケティングは行いません。",
+      "invoices": "請求書：FOB条件。輸入消費税・関税は購入者負担。",
+      "certs_note": "製品ごとのCE・REACH適合声明書をご用意。"
+    },
+    "lang_tag": "ja"
+  },
+  "au": {
+    "enabled": true,
+    "code": "au",
+    "country": "Australia",
+    "lang": "en",
+    "lang_name": "English (Australian)",
+    "market_title": "Yinuo Archery — Australian Market | Hunting & Recurve Bows, Carbon Arrows, OEM/ODM",
+    "market_desc": "Hunting recurve, target and youth bows plus carbon arrows for Australian archery shops, range operators and brands. AUD FOB pricing, AU logistics, factory-direct from Linyi.",
+    "currency": "AUD",
+    "symbol": "A$",
+    "price_note": "Indicative FOB ranges in AUD. Firm quotes per spec & quantity.",
+    "hero_eyebrow": "Factory-direct · Built for Aussie outback & ranges",
+    "hero_title": "HUNTING & TARGET BOWS, <em>MADE FOR AUSSIE RANGES.</em>",
+    "hero_sub": "Hunting recurve, target and youth bows plus carbon arrows for Australian shops, ranges and private label. AU market desk, AUD FOB pricing, factory-direct. OEM & ODM since 2015.",
+    "promo": {
+      "active": "Black Friday 2026 · Sample orders at discounted factory rate — limited slots",
+      "calendar": [
+        "Black Friday (late Nov) — sample & restock window",
+        "Summer season (Dec–Feb) — range & club opening orders",
+        "Bowhunting season (Apr–Aug) — hunting line focus"
+      ]
+    },
+    "product_ids": ["p10","p11","p12","p08","p03","p34","p36","p40","p41"],
+    "product_note": "AU mix: hunting recurves up front (bowhunting is a big AU market), beginner target line for clubs, youth for schools. Traditional Chinese-style bows excluded — not the AU fit.",
+    "hidden_skus_note": "Traditional (Chinese-style) bows are excluded from the AU market page.",
+    "payment": [
+      "T/T wire — 30% deposit, 70% before shipment",
+      "Klarna B2B invoicing — available for AU companies (terms on approval)",
+      "L/C for large orders"
+    ],
+    "logistics": [
+      "Sydney / Melbourne: ~25–32 days by sea",
+      "Brisbane (QLD): ~22–28 days by sea",
+      "DHL / FedEx express for samples: 3–5 working days",
+      "AU warehousing (Melbourne) — ready-to-ship stock for repeat buyers",
+      "Returns: defective units replaced at next shipment when reported within 30 days with photos"
+    ],
+    "trust": {
+      "contact": "AU market desk (AEST, Mon–Fri) — sales@yinuoarchery.com — replies in English",
+      "language": "Local English (Australian) sales support",
+      "certs": "AS/NZS compliance · ACEG (Australian Consumer Equipment Guide) ready",
+      "case": "OEM/ODM export track record: recurring container programs for shops, ranges and brands in 30+ countries since 2015 (references available on request)",
+      "badge": "Factory-direct · Ships to 30+ countries"
+    },
+    "compliance": {
+      "gdpr": false,
+      "privacy": "Australian Privacy Act: we collect only what your inquiry needs; no sale of personal data; opt-out anytime. Data stored on AU/SG-region servers.",
+      "invoices": "AU invoices: FOB terms; import duties & GST apply on the buyer's side at entry.",
+      "certs_note": "AS/NZS compliance declarations available per product."
+    },
+    "lang_tag": "en-au"
   }
 }

@@ -24,7 +24,7 @@
     if(/bot|crawl|spider|slurp|preview|lighthouse/i.test(ua))return;           // 爬虫/预览不跳
     if(sessionStorage.getItem("geo_done"))return;                               // 本次会话已判定过，不再跳
     sessionStorage.setItem("geo_done","1");
-    var m={US:"/us",GB:"/uk",DE:"/de"};
+    var m={US:"/us",GB:"/uk",DE:"/de",FR:"/fr",ES:"/es",JP:"/jp",AU:"/au"};
     function go(c){var t=m[c];if(t&&location.pathname!==t)location.replace(t+"?utm_geo="+c.toLowerCase());}
     function d(c){setTimeout(function(){go(c);},120);}
     // ?geo_sim=XX 调试参数：手动模拟某国买家视角（如 /?geo_sim=de）
@@ -224,6 +224,10 @@
           <li><a href="/us">United States (USD)</a></li>
           <li><a href="/uk">United Kingdom (GBP)</a></li>
           <li><a href="/de">Deutschland (EUR)</a></li>
+          <li><a href="/fr">France (EUR)</a></li>
+          <li><a href="/es">España (EUR)</a></li>
+          <li><a href="/jp">日本 (JPY)</a></li>
+          <li><a href="/au">Australia (AUD)</a></li>
         </ul>
       </div>
           <div class="footer-edm">

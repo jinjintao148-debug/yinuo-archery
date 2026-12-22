@@ -1,0 +1,144 @@
+/* Yinuo Archery — Australia Theme: Outback Rugged */
+
+/* ---- Palette & tokens ---- */
+:root {
+  --ink: #2a1c14;
+  --ink-2: #352418;
+  --ink-3: #402d1e;
+  --cream: #f5efe6;
+  --paper: #faf6f0;
+  --line: #e0d5c5;
+  --text: #2a2218;
+  --muted: #8a7a68;
+  --accent: #b84c1e;
+  --accent-dark: #963c14;
+  --rad: 10px;
+  --shadow: 0 8px 24px rgba(42,28,20,.10);
+  --shadow-lift: 0 18px 40px rgba(42,28,20,.16);
+  --font: "Trebuchet MS", "Verdana", "Segoe UI", sans-serif;
+}
+
+/* ---- Base ---- */
+body {
+  background: var(--cream);
+}
+
+/* ---- Hero texture: eucalyptus wood grain + outback sunset + amber depth + vignette ---- */
+.texture-dark {
+  background-color: var(--ink);
+  background-image:
+    repeating-linear-gradient(170deg, rgba(255,235,210,.025) 0 1px, transparent 1px 10px),
+    radial-gradient(1200px 520px at 88% -10%, rgba(184,76,30,.20), transparent 60%),
+    radial-gradient(950px 460px at 6% 112%, rgba(64,45,30,.92), transparent 66%),
+    radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.28) 100%);
+}
+
+/* ---- Header ---- */
+.site-header {
+  background: rgba(42,28,20,.92);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+/* ---- Footer ---- */
+.site-footer {
+  background: var(--ink);
+  color: rgba(255,255,255,.72);
+}
+
+/* ---- Hero badge ---- */
+.hero-badge {
+  background: rgba(42,28,20,.88);
+  border: 1px solid rgba(184,76,30,.25);
+  border-radius: 8px;
+}
+
+.count-line {
+  color: rgba(255,255,255,.55);
+  letter-spacing: .2em;
+}
+
+/* ---- Typography: bold Aussie, uppercase ---- */
+.hero-title {
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+
+.hero-eyebrow {
+  letter-spacing: .28em;
+}
+
+.section-title {
+  font-weight: 800;
+}
+
+/* ---- Buttons: rounded, friendly, lifting on hover ---- */
+.btn {
+  border-radius: 8px;
+  transition: transform .25s ease, box-shadow .25s ease, background .25s ease, border-color .25s ease;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  border-radius: 8px;
+  font-weight: 700;
+  letter-spacing: .03em;
+  box-shadow: 0 8px 20px rgba(184,76,30,.35);
+}
+
+.btn-primary:hover {
+  background: var(--accent-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(184,76,30,.42);
+}
+
+.btn-ghost {
+  border: 1px solid #fff;
+  border-color: rgba(255,255,255,.6);
+  background: transparent;
+  color: #fff;
+  border-radius: 8px;
+  letter-spacing: .03em;
+}
+
+.btn-ghost:hover {
+  background: rgba(255,255,255,.10);
+  transform: translateY(-2px);
+}
+
+/* ---- Product cards: rounded, bordered, warm sand thumbs ---- */
+.product-card {
+  border-radius: 10px;
+  border: 1px solid var(--line);
+}
+
+.product-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lift);
+  border-color: var(--accent);
+}
+
+.product-thumb {
+  background: #f5efe6;
+}
+
+/* ---- Section / grid rhythm ---- */
+.section {
+  background: var(--paper);
+}
+
+/* ---- Nav polish ---- */
+.main-nav a {
+  transition: color .2s ease;
+}
+
+.main-nav a:hover {
+  color: var(--accent);
+}
+
+.logo {
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}

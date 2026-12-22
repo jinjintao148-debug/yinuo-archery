@@ -1,0 +1,154 @@
+/* Yinuo Archery — Japan Theme: Wabi-Sabi Minimalism */
+
+/* ---- Palette & tokens: sumi black, washi paper, shu vermillion ---- */
+:root {
+  --ink: #1a1a1a;
+  --ink-2: #252525;
+  --ink-3: #2e2e2e;
+  --cream: #f5f0e8;
+  --paper: #faf7f2;
+  --line: #e0d8cc;
+  --text: #1c1c1c;
+  --muted: #8a8580;
+  --accent: #c8402a;
+  --accent-dark: #a32e1c;
+  --rad: 2px;
+  --shadow: 0 4px 14px rgba(26,26,26,.06);
+  --shadow-lift: 0 10px 30px rgba(26,26,26,.10);
+  --font: "Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo","Noto Sans JP","Segoe UI",sans-serif;
+}
+
+/* ---- Base: generous line-height for Japanese readability ---- */
+body {
+  background: var(--cream);
+  color: var(--text);
+  line-height: 1.8;
+}
+
+/* ---- Hero texture: sumi ink — faint vertical brush strokes, enso glow ---- */
+.texture-dark {
+  background-color: var(--ink);
+  background-image:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.018) 0 1px, transparent 1px 24px),
+    radial-gradient(1100px 620px at 50% -18%, rgba(200,64,42,.06), transparent 62%);
+}
+
+/* ---- Header: sumi black, near-opaque ---- */
+.site-header {
+  background: rgba(26,26,26,.94);
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+
+/* ---- Footer ---- */
+.site-footer {
+  background: var(--ink);
+}
+
+/* ---- Hero badge: shu-tinted hairline ---- */
+.hero-badge {
+  background: rgba(26,26,26,.9);
+  border: 1px solid rgba(200,64,42,.3);
+  border-radius: 2px;
+}
+
+.count-line {
+  color: rgba(255,255,255,.5);
+  letter-spacing: .3em;
+}
+
+/* ---- Typography: lighter, wider, refined — no uppercase ---- */
+.hero-title {
+  font-weight: 600;
+  letter-spacing: .02em;
+  line-height: 1.15;
+  margin-bottom: 22px;
+}
+
+.hero-eyebrow {
+  font-size: 11px;
+  letter-spacing: .4em;
+  color: var(--accent);
+}
+
+.section-title {
+  font-weight: 600;
+  letter-spacing: .02em;
+  line-height: 1.2;
+}
+
+/* ---- Buttons: shu vermillion, sharp 2px corners, restraint on hover ---- */
+.btn {
+  border-radius: 2px;
+  text-transform: none;
+  transition: background .25s ease, border-color .25s ease, opacity .25s ease, box-shadow .25s ease;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  border-radius: 2px;
+  font-weight: 600;
+  text-transform: none;
+  box-shadow: none;
+}
+
+.btn-primary:hover {
+  background: var(--accent-dark);
+  opacity: .92;
+  box-shadow: none;
+}
+
+.btn-ghost {
+  border: 1px solid rgba(255,255,255,.4);
+  background: transparent;
+  color: #fff;
+  border-radius: 2px;
+  text-transform: none;
+}
+
+.btn-ghost:hover {
+  background: rgba(255,255,255,.08);
+  opacity: .88;
+}
+
+/* ---- Product cards: sharp corners, washi thumbs, shadow-only hover ---- */
+.product-card {
+  border-radius: 2px;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.product-card:hover {
+  transform: none;
+  box-shadow: var(--shadow-lift);
+}
+
+.product-thumb {
+  background: #f5f0e8;
+}
+
+/* ---- Section rhythm: white space is the Japanese aesthetic ---- */
+.section {
+  padding: 80px 0;
+  background: var(--paper);
+}
+
+/* ---- Hero: taller, more dramatic ---- */
+.hero-home {
+  min-height: 90vh;
+}
+
+/* ---- Nav polish ---- */
+.main-nav a {
+  transition: color .2s ease;
+}
+
+.main-nav a:hover {
+  color: var(--accent);
+}
+
+.logo {
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: .12em;
+}

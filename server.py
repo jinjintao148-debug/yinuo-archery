@@ -104,6 +104,11 @@ def render_region_page(code):
     html = (tpl.replace("@@DATA_REGION@@", region_json)
                 .replace("@@DATA_PRODUCTS@@", products_json)
                 .replace("@@DATA_MARKETS@@", markets_json))
+    # 地区视觉主题: assets/css/regions/{code}.css 存在才注入 (文件缺失不 404, 不改动主站 style.css)
+    _theme_css = os.path.join(BASE, "assets", "css", "regions", code + ".css")
+    if os.path.exists(_theme_css):
+        html = html.replace('<link rel="stylesheet" href="/assets/css/style.css">',
+                            '<link rel="stylesheet" href="/assets/css/style.css">\n<link rel="stylesheet" href="/assets/css/regions/' + code + '.css">', 1)
     # 每个地区独立 title/description/canonical (SEO: 地区页互不为重复内容)
     html = html.replace("<title>Yinuo Archery</title>",
                         "<title>%s</title>" % r.get("market_title", "Yinuo Archery"))
@@ -982,6 +987,11 @@ class Handler(SimpleHTTPRequestHandler):
             items.sort(key=lambda x: x.get("ts") or "", reverse=True)
             self._json({"ok": True, "count": len(items), "items": items[:300]})
         else:
+            # 地区前缀静态页: /jp/products.html, /jp/products/foo.html, /jp/assets/... →
+            # 剥离地区前缀服务根目录对应文件 (首段为地区码即剥离, 任意深度)
+            _r = path.lstrip("/").split("/", 1)
+            if _r[0] in _load_regions() and len(_r) > 1:
+                path = "/" + _r[1]
             fpath = os.path.join(BASE, path.lstrip("/"))
             is_dir = os.path.isdir(fpath)
             if is_dir:
@@ -1005,6 +1015,22 @@ class Handler(SimpleHTTPRequestHandler):
                 else:
                     self._send(404, b"<h1>404 Not Found</h1>", "text/html; charset=utf-8")
             else:
+                # 地区前缀 HTML 页: 注入该地区主题 CSS
+                _r2 = self.path.split("?")[0].lstrip("/").split("/", 1)
+                if len(_r2) == 2 and _r2[0] in _load_regions() and fpath.lower().endswith(".html"):
+                    _rc = _r2[0]
+                    _tc = os.path.join(BASE, "assets", "css", "regions", _rc + ".css")
+                    if os.path.exists(_tc):
+                        try:
+                            _html = open(fpath, encoding="utf-8").read()
+                            if "style.css" in _html and "regions/" + _rc + ".css" not in _html:
+                                _link = '<link rel="stylesheet" href="/assets/css/regions/%s.css">' % _rc
+                                _html = _html.replace('</head>', _link + '\n</head>', 1)
+                        except Exception:
+                            pass
+                        data = _html.encode("utf-8")
+                        self._send(200, data, "text/html; charset=utf-8")
+                        return
                 self._serve_static(fpath)
 
     def _serve_static(self, fpath):

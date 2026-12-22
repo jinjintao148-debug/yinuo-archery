@@ -1,0 +1,82 @@
+/* Yinuo Archery — DE Theme: Präzision (Precision Engineering) */
+/* Steel blue & graphite, German engineering minimalism, technical grid.
+   Loads after style.css. */
+
+/* ---- Palette & tokens ---- */
+:root {
+  --ink: #101c28;
+  --ink-2: #16242f;
+  --ink-3: #1e3040;
+  --cream: #f2f4f6;
+  --paper: #fbfcfd;
+  --line: #d8dde2;
+  --text: #17202a;
+  --muted: #68727c;
+  --accent: #2f7fb5;
+  --accent-dark: #22628d;
+  --rad: 8px;
+  --shadow: 0 6px 18px rgba(16,28,40,.10);
+  --shadow-lift: 0 14px 34px rgba(16,28,40,.16);
+  --font: "Segoe UI","Helvetica Neue",Arial,sans-serif;
+}
+
+/* ---- Base ---- */
+body { background: var(--cream); }
+
+/* ---- Hero texture: technical blueprint grid + steel glow ---- */
+.texture-dark {
+  background-color: var(--ink);
+  background-image:
+    linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px),
+    radial-gradient(1100px 460px at 84% -10%, rgba(47,127,181,.18), transparent 60%),
+    radial-gradient(900px 420px at 8% 112%, rgba(30,48,64,.92), transparent 65%);
+  background-size: 44px 44px, 44px 44px, auto, auto;
+}
+
+/* ---- Header / footer / badge ---- */
+.site-header {
+  background: rgba(16,28,40,.94);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.site-footer { background: var(--ink); }
+.hero-badge {
+  background: rgba(16,28,40,.9);
+  border: 1px solid rgba(47,127,181,.35);
+  border-radius: 6px;
+}
+
+/* ---- Typography: crisp, engineered, tighter tracking ---- */
+.hero-title {
+  font-weight: 700;
+  letter-spacing: -.015em;
+  line-height: 1.0;
+}
+.section-title { font-weight: 700; letter-spacing: -.012em; }
+.hero-eyebrow { letter-spacing: .3em; }
+.count-line { letter-spacing: .22em; }
+
+/* ---- Buttons: squared, precise ---- */
+.btn-primary {
+  background: var(--accent);
+  border-radius: 6px;
+  box-shadow: 0 6px 16px rgba(47,127,181,.28);
+  transition: background .2s ease, transform .2s ease;
+}
+.btn-primary:hover { background: var(--accent-dark); transform: translateY(-1px); }
+.btn-ghost {
+  border-color: rgba(255,255,255,.4);
+  border-radius: 6px;
+  transition: background .2s ease;
+}
+.btn-ghost:hover { background: rgba(255,255,255,.08); }
+
+/* ---- Cards: sharp, technical ---- */
+.product-card {
+  border: 1px solid var(--line);
+  border-radius: var(--rad);
+  box-shadow: var(--shadow);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.product-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); }
+.product-thumb { background: #eef1f4; }

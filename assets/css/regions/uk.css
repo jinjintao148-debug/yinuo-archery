@@ -1,0 +1,86 @@
+/* Yinuo Archery — UK Theme: Heritage Club */
+/* Oxblood & parchment, traditional British archery club heritage.
+   System serif display + clean sans body. Loads after style.css. */
+
+/* ---- Palette & tokens ---- */
+:root {
+  --ink: #241417;
+  --ink-2: #2f1b1f;
+  --ink-3: #3a2328;
+  --cream: #f4efe7;
+  --paper: #fbf8f3;
+  --line: #dcd2c4;
+  --text: #221a1c;
+  --muted: #7d716d;
+  --accent: #8e2f3c;
+  --accent-dark: #72222d;
+  --rad: 10px;
+  --shadow: 0 8px 24px rgba(36,20,23,.10);
+  --shadow-lift: 0 16px 40px rgba(36,20,23,.16);
+  --font: "Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif;
+}
+
+/* ---- Base ---- */
+body { background: var(--cream); }
+
+/* ---- Hero texture: subtle diamond weave + oxblood candlelight glow ---- */
+.texture-dark {
+  background-color: var(--ink);
+  background-image:
+    repeating-linear-gradient(45deg, rgba(255,255,255,.022) 0 1px, transparent 1px 14px),
+    repeating-linear-gradient(-45deg, rgba(255,255,255,.022) 0 1px, transparent 1px 14px),
+    radial-gradient(1100px 480px at 82% -8%, rgba(142,47,60,.20), transparent 62%),
+    radial-gradient(850px 400px at 10% 112%, rgba(58,35,40,.9), transparent 64%);
+}
+
+/* ---- Header / footer / badge ---- */
+.site-header {
+  background: rgba(36,20,23,.92);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.site-footer { background: var(--ink); }
+.hero-badge {
+  background: rgba(36,20,23,.88);
+  border: 1px solid rgba(142,47,60,.35);
+  border-radius: 8px;
+}
+
+/* ---- Typography: serif display, heritage feel ---- */
+.hero-title {
+  font-family: Georgia,"Times New Roman","Palatino Linotype",serif;
+  font-weight: 700;
+  letter-spacing: -.012em;
+  line-height: 1.02;
+}
+.section-title {
+  font-family: Georgia,"Times New Roman","Palatino Linotype",serif;
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+.hero-eyebrow { letter-spacing: .34em; }
+.count-line { letter-spacing: .24em; }
+
+/* ---- Buttons ---- */
+.btn-primary {
+  background: var(--accent);
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(142,47,60,.30);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(142,47,60,.42); }
+.btn-ghost {
+  border-color: rgba(255,255,255,.45);
+  border-radius: 8px;
+  transition: background .25s ease, transform .25s ease;
+}
+.btn-ghost:hover { background: rgba(255,255,255,.08); transform: translateY(-2px); }
+
+/* ---- Cards ---- */
+.product-card {
+  border: 1px solid var(--line);
+  border-radius: var(--rad);
+  box-shadow: var(--shadow);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.product-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
+.product-thumb { background: #f6f1e9; }

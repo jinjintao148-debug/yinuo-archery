@@ -29,6 +29,9 @@ SITE_URL = "https://yinuo-archery-production.up.railway.app"
 
 EXCLUDE_DIRS = {"ru", "dist", "docs", "_blog_recycle", "assets", "__pycache__", ".git"}
 
+# 不应被 Google 收录的内部/错误页
+EXCLUDE_FILES = {"404.html", "_chatbot_test.html"}
+
 
 def collect_html(base):
     found = []
@@ -41,6 +44,8 @@ def collect_html(base):
             rel = os.path.relpath(full, base).replace(os.sep, "/")
             # exclude admin pages just in case
             if "admin" in rel.lower():
+                continue
+            if f in EXCLUDE_FILES:
                 continue
             found.append(rel)
     return sorted(found)

@@ -1,0 +1,19 @@
+# Railway 部署忽略 (2026-12-23 加, 减 200M 无关文件)
+.git/
+dist/
+docs/
+seo/
+data/
+_*.py
+hb_*.py
+_*.md
+nul
+logs/
+_check/
+_blog_recycle/
+heartbeat-notes/
+*.bak
+*.bak*
+*.log
+__pycache__/
+site_health_report.json

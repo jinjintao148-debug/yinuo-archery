@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://yinuo-archery-production.up.railway.app/404.html</loc></url>
-  <url><loc>https://yinuo-archery-production.up.railway.app/_chatbot_test.html</loc></url>
   <url><loc>https://yinuo-archery-production.up.railway.app/about.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/blog/3d-archery-target-course-setup-guide.html</loc></url>
   <url><loc>https://yinuo-archery-production.up.railway.app/blog/3d-archery-targets-range-equipment.html</loc></url>
   <url><loc>https://yinuo-archery-production.up.railway.app/blog/arrow-spine-chart-selector.html</loc></url>
   <url><loc>https://yinuo-archery-production.up.railway.app/blog/best-recurve-bows-beginners-2026.html</loc></url>
   <url><loc>https://yinuo-archery-production.up.railway.app/blog/compound-bow-accessories-oem.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/blog/compound-bow-accessories-wholesale-china.html</loc></url>
   <url><loc>https://yinuo-archery-production.up.railway.app/blog/compound-bow-packages-wholesale-draw-weight.html</loc></url>
   <url><loc>https://yinuo-archery-production.up.railway.app/blog/compound-bow-vs-recurve-bow.html</loc></url>
   <url><loc>https://yinuo-archery-production.up.railway.app/blog/essential-archery-equipment-list.html</loc></url>
@@ -25,6 +25,7 @@
   <url><loc>https://yinuo-archery-production.up.railway.app/products/flying-cow.html</loc></url>
   <url><loc>https://yinuo-archery-production.up.railway.app/products/flying-dragon-recurved.html</loc></url>
   <url><loc>https://yinuo-archery-production.up.railway.app/products/flying-dragon.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/products/flying-elephant-recurved.html</loc></url>
   <url><loc>https://yinuo-archery-production.up.railway.app/products/flying-elephant.html</loc></url>
   <url><loc>https://yinuo-archery-production.up.railway.app/products/like-a-shadow.html</loc></url>
   <url><loc>https://yinuo-archery-production.up.railway.app/products/like-wind.html</loc></url>
@@ -45,7 +46,11 @@
   <url><loc>https://yinuo-archery-production.up.railway.app/products/true-feathers-solid-carbon-series.html</loc></url>
   <url><loc>https://yinuo-archery-production.up.railway.app/products/zhuofeng.html</loc></url>
   <url><loc>https://yinuo-archery-production.up.railway.app/templates/region.html</loc></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/au</loc><priority>0.8</priority></url>
   <url><loc>https://yinuo-archery-production.up.railway.app/de</loc><priority>0.8</priority></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/es</loc><priority>0.8</priority></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/fr</loc><priority>0.8</priority></url>
+  <url><loc>https://yinuo-archery-production.up.railway.app/jp</loc><priority>0.8</priority></url>
   <url><loc>https://yinuo-archery-production.up.railway.app/uk</loc><priority>0.8</priority></url>
   <url><loc>https://yinuo-archery-production.up.railway.app/us</loc><priority>0.8</priority></url>
 </urlset>

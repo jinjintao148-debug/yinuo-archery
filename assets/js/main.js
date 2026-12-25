@@ -413,3 +413,25 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initMotion);
   else initMotion();
 })();
+
+/* ===== YouTube 嵌入初始化：data-yt-id 有值则加载 iframe，无值保留占位 ===== */
+(function () {
+  function initYtEmbeds() {
+    document.querySelectorAll(".yt-embed").forEach(function (el) {
+      var id = (el.getAttribute("data-yt-id") || "").trim();
+      var title = el.getAttribute("data-yt-title") || "Video";
+      if (!id) return; /* 占位状态，不动 */
+      el.setAttribute("data-yt-id", ""); /* 防重 */
+      el.innerHTML = "";
+      var f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?rel=0&modestbranding=1";
+      f.title = title;
+      f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      f.allowFullscreen = true;
+      f.loading = "lazy";
+      el.appendChild(f);
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initYtEmbeds);
+  else initYtEmbeds();
+})();

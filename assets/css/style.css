@@ -546,3 +546,24 @@ html { scroll-behavior: smooth; }
 .rel-name { font-size: .92rem; }
 .rel-all { display: inline-block; margin-top: 6px; color: #2e6fd8; font-weight: 700; text-decoration: none; }
 .rel-all:hover { text-decoration: underline; }
+
+/* ===== YouTube 嵌入区（视频发布后填 data-yt-id 即自动生效） ===== */
+.video-section { padding-block: 4rem; }
+.video-section .section-sub { max-width: 640px; }
+.yt-embed {
+  position: relative; width: 100%; max-width: 960px;
+  aspect-ratio: 16/9; border-radius: var(--rad); overflow: hidden;
+  background: #0d1117; box-shadow: 0 20px 50px rgba(0,0,0,.25);
+}
+.yt-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.yt-embed .yt-placeholder {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: .5rem;
+  color: #9aa4b2; text-align: center; padding: 1rem; margin: 0;
+}
+.yt-embed .yt-placeholder::before {
+  content: ""; width: 56px; height: 56px; border-radius: 50%;
+  background: #e53935;
+  clip-path: polygon(30% 22%, 30% 78%, 84% 50%);
+}
+@media (max-width: 640px) { .yt-embed { border-radius: 12px; } }

@@ -59,6 +59,14 @@
       "owner": "调度总控",
       "alert": "非200或不可达=P0"
     },
+    "google_source_status": {
+      "name": "Google流量源",
+      "formula": "读 data/google_metrics.json (GSC 回流), 按 updated_at 距今判断: <=36h=正常, >36h=数据过期, 文件不存在/损坏=数据源缺失",
+      "source": "data/google_metrics.json",
+      "owner": "调度总控",
+      "freshness_hours": 36,
+      "note": "卡片显示: 状态(正常/数据过期/数据源缺失) + 最近更新时间 + 36小时过期判断结果; 只读, 该文件由 GSC 回流任务写入, 大屏不可写"
+    },
     "ad_spend": {
       "name": "广告花费",
       "formula": "广告侧回流花费合计(待接入)",

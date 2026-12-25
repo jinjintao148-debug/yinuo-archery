@@ -1,0 +1,58 @@
+{
+  "_说明": "Google 流量源数据（GA4+GSC），建站专家每日采集，供大屏展示。",
+  "_口径": {
+    "ga4": "analytics.google.com 属性 418838188，过去 7 天",
+    "gsc": "search.google.com 属性 https://yinuo-archery-production.up.railway.app/，索引编制-网页",
+    "note": "GA4 国家分布含本机心跳/测试流量（China/Singapore 部分），海外国家视为真实访客"
+  },
+  "updated_at": "2026-12-25T14:52:16+09:00",
+  "ga4": {
+    "measurement_id": "G-3Q6Y1YTBH6",
+    "period": "past_7d",
+    "active_users": 15,
+    "pageviews": 216,
+    "events": 282,
+    "key_events": 0,
+    "countries": [
+      {
+        "name": "China",
+        "users": 6
+      },
+      {
+        "name": "Singapore",
+        "users": 5
+      },
+      {
+        "name": "Germany",
+        "users": 3
+      },
+      {
+        "name": "United Arab Emirates",
+        "users": 1
+      },
+      {
+        "name": "Colombia",
+        "users": 1
+      },
+      {
+        "name": "France",
+        "users": 1
+      },
+      {
+        "name": "Thailand",
+        "users": 1
+      }
+    ]
+  },
+  "gsc": {
+    "resource": "https://yinuo-archery-production.up.railway.app/",
+    "indexed_pages": 11,
+    "not_indexed_pages": 36,
+    "sitemap_url": "/sitemap.xml",
+    "not_indexed_breakdown": {
+      "not_found_404": 1,
+      "discovered_currently_not_indexed": 30,
+      "crawled_currently_not_indexed": 5
+    }
+  }
+}

@@ -1,18 +1,20 @@
 {
-  "ts": "2026-12-25 心跳",
+  "ts": "2026-12-25晚 心跳",
   "site": "yinuo-archery-production.up.railway.app",
   "pages": {
-    "index.html": 200,
+    "/": 200,
     "about.html": 200,
     "products.html": 200,
     "contact.html": 200,
-    "blog/index.html": 200
+    "blog": 200
   },
-  "git": "3a73db2 (GA4/GSC 每日采集脚本 + google_metrics.json)",
+  "git": "本地 c334dff 落后 origin/main 019fdea (12-25 16:44 删6个marketing外联文件,417行), 无冲突",
   "kanban": "无活跃任务(assignee=diaodu-zongkong)",
+  "data": {"beacon": 93, "leads_active": "0行(12-22被清空, 56条备份保留在 bak-heartbeat-20261222)", "subscribers": 6},
   "alert": {"consecutive_failures": 0, "triggered": false, "note": "上次心跳正常, 无连续失败"},
   "open_items": [
     "yinuoarchery.com 自有域名仍未注册解析",
-    "leads 真实询盘自12-10后断流, 表单链路待排查"
+    "真实询盘自12-10后断流, 表单链路待排查",
+    "本地工作区落后 origin/main 1 个提交(仅删文件), 下次部署前需 git pull"
   ]
 }

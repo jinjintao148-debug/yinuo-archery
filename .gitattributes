@@ -1,0 +1,2 @@
+text=auto
+data/data/*.jsonl text eol=lf

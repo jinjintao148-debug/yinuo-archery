@@ -997,6 +997,12 @@ class Handler(SimpleHTTPRequestHandler):
             if is_dir:
                 fpath = os.path.join(fpath, "index.html")
             exists = os.path.exists(fpath)
+            if not exists and path != "/" and "." not in path.rsplit("/", 1)[-1]:
+                # 干净短路径兜底: /blog/xxx 或 /about → 尝试对应 .html 文件
+                _clean = os.path.join(BASE, path.lstrip("/") + ".html")
+                if os.path.isfile(_clean):
+                    fpath = _clean
+                    exists = True
             if not exists and path.split("/")[-1] == "analytics.js":
                 # deep pages reference assets/js/analytics.js relative to /products/
                 for cand in (

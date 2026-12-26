@@ -5,13 +5,13 @@
     "gsc": "search.google.com 属性 https://yinuo-archery-production.up.railway.app/，索引编制-网页",
     "note": "GA4 国家分布含本机心跳/测试流量（China/Singapore 部分），海外国家视为真实访客"
   },
-  "updated_at": "2026-12-25T14:52:16+09:00",
+  "updated_at": "2026-12-26T08:56:26+08:00",
   "ga4": {
     "measurement_id": "G-3Q6Y1YTBH6",
     "period": "past_7d",
     "active_users": 15,
-    "pageviews": 216,
-    "events": 282,
+    "pageviews": 295,
+    "events": 385,
     "key_events": 0,
     "countries": [
       {
@@ -27,6 +27,10 @@
         "users": 3
       },
       {
+        "name": "Japan",
+        "users": 3
+      },
+      {
         "name": "United Arab Emirates",
         "users": 1
       },
@@ -36,10 +40,6 @@
       },
       {
         "name": "France",
-        "users": 1
-      },
-      {
-        "name": "Thailand",
         "users": 1
       }
     ]

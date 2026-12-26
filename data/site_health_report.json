@@ -1,20 +1,63 @@
 {
-  "ts": "2026-12-25晚 心跳",
-  "site": "yinuo-archery-production.up.railway.app",
-  "pages": {
-    "/": 200,
-    "about.html": 200,
-    "products.html": 200,
-    "contact.html": 200,
-    "blog": 200
+ "ts": "2026-12-26T23:45+09:00 heartbeat",
+ "online": {
+  "domain": "yinuo-archery-production.up.railway.app",
+  "core_pages_200": [
+   "/",
+   "/index.html",
+   "/about.html",
+   "/products.html",
+   "/contact.html",
+   "/blog",
+   "/sitemap.xml"
+  ],
+  "note": "核心页+sitemap 全200; 本地8000未启动(000), 线上正常",
+  "latest_blog_online": {
+   "/blog/bowstring-wax-maintenance-guide.html": "200",
+   "/blog/youth-kids-bow-and-arrow-sets.html": "200"
   },
-  "git": "本地 c334dff 落后 origin/main 019fdea (12-25 16:44 删6个marketing外联文件,417行), 无冲突",
-  "kanban": "无活跃任务(assignee=diaodu-zongkong)",
-  "data": {"beacon": 93, "leads_active": "0行(12-22被清空, 56条备份保留在 bak-heartbeat-20261222)", "subscribers": 6},
-  "alert": {"consecutive_failures": 0, "triggered": false, "note": "上次心跳正常, 无连续失败"},
-  "open_items": [
-    "yinuoarchery.com 自有域名仍未注册解析",
-    "真实询盘自12-10后断流, 表单链路待排查",
-    "本地工作区落后 origin/main 1 个提交(仅删文件), 下次部署前需 git pull"
-  ]
+  "sitemap_locs": 57
+ },
+ "traffic": {
+  "beacon_total": 93,
+  "beacon_1226": 0,
+  "last_real_traffic": "2026-12-25 (geo-sim测试流量); GA4 7天海外真实访客: DE 3 / UAE 1 / Colombia 1 / France 1 / Thailand 1",
+  "ga4_7d": {
+   "active_users": 15,
+   "pageviews": 216,
+   "events": 282,
+   "updated": "2026-12-25T14:52+09:00"
+  },
+  "gsc": {
+   "indexed": 11,
+   "not_indexed": 36
+  },
+  "note": "12-26无新beacon; GA4/GSC快照为12-25采集"
+ },
+ "leads": {
+  "total_rows": 1383,
+  "genuine_inquiries": 0,
+  "hot": 0,
+  "note": "全库1383条按source/邮箱/名称清洗后: site-chatbot来源1165条全为空内容机器探测(无name/email/message), heartbeat系列约210条, 真实表单询盘0条。真实询盘自12-10后断流16天。表单API链路正常(本心跳冒烟POST /lead 200成功并清理)。问题定位: 无真实表单提交流量+site-chatbot渠道大量空提交。",
+  "smoke_test": "POST /lead 200 OK -> leads.jsonl(线上) -> 已标INVALID清理"
+ },
+ "subs": 6,
+ "git": {
+  "local_main": "9486a55",
+  "origin_main": "b7e0b7d",
+  "note": "本地领先origin 1提交(第6批2篇博客), 线上已含全部16篇博客"
+ },
+ "alert": {
+  "consecutive_failures": 0,
+  "triggered": false,
+  "note": "上次心跳正常, 无连续失败"
+ },
+ "kanban": "assignee=diaodu-zongkong 无活跃任务",
+ "open_items": [
+  "yinuoarchery.com 自有域名仍未注册解析",
+  "真实询盘0条(12-10后断流16天), 根因倾向: 无付费流量+SEO索引仅11/47页, 表单链路本身正常",
+  "site-chatbot 渠道1165条空提交(无name/email/message)污染lead库, 建议前端chatbot表单加必填校验或后端拒空",
+  "本地 127.0.0.1:8000 开发服务未启动(不影响线上)",
+  "本地 main 领先 origin 1 提交未推(内容已在线上)"
+ ]
 }

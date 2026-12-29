@@ -1,0 +1,128 @@
+{
+ "updated_at": "2026-12-29T13:42:24+08:00",
+ "site_base": "https://yinuo-archery-production.up.railway.app",
+ "sites": [
+  {
+   "id": "main",
+   "name": "Yinuo Archery 主站",
+   "path": "/",
+   "desc": "英文 B2B 独立站 · 24 SKU",
+   "probe": {
+    "status": "ok",
+    "code": 200,
+    "ms": 1381,
+    "url": "https://yinuo-archery-production.up.railway.app/"
+   },
+   "light": "🟢"
+  },
+  {
+   "id": "us",
+   "name": "美国地区页",
+   "path": "/us",
+   "desc": "US 本地化落地页",
+   "probe": {
+    "status": "ok",
+    "code": 200,
+    "ms": 1285,
+    "url": "https://yinuo-archery-production.up.railway.app/us"
+   },
+   "light": "🟢"
+  },
+  {
+   "id": "uk",
+   "name": "英国地区页",
+   "path": "/uk",
+   "desc": "UK 本地化落地页",
+   "probe": {
+    "status": "ok",
+    "code": 200,
+    "ms": 1355,
+    "url": "https://yinuo-archery-production.up.railway.app/uk"
+   },
+   "light": "🟢"
+  },
+  {
+   "id": "de",
+   "name": "德国地区页",
+   "path": "/de",
+   "desc": "DE 本地化落地页（德语）",
+   "probe": {
+    "status": "ok",
+    "code": 200,
+    "ms": 1199,
+    "url": "https://yinuo-archery-production.up.railway.app/de"
+   },
+   "light": "🟢"
+  }
+ ],
+ "campaigns": [
+  {
+   "id": "tradewheel",
+   "name": "Tradewheel 上架",
+   "channel": "B2B 平台",
+   "status": "running",
+   "pct": 60,
+   "next": "继续上架剩余 SKU，补图片+详情，提交审核",
+   "detail": "账号已打通（jinjintao148@gmail.com，联系人 Jintao Jin），图片逐张串行上传中",
+   "url": "https://www.tradewheel.com/"
+  },
+  {
+   "id": "linkedin",
+   "name": "LinkedIn 建公司页",
+   "channel": "社媒",
+   "status": "running",
+   "pct": 35,
+   "next": "新号满 24h 后创建 Company Page，完善工厂档案",
+   "detail": "同邮箱已注册个人号（Tao Jin / Export Sales Manager），注册满 24h 才能建 Company Page",
+   "url": "https://www.linkedin.com/"
+  },
+  {
+   "id": "youtube",
+   "name": "YouTube 获客频道",
+   "channel": "视频营销",
+   "status": "ready",
+   "pct": 40,
+   "next": "脚本已就绪（3 条工厂视频：产线/QC/发货），待人工拍摄发布",
+   "detail": "marketing/youtube-video-scripts.md 已备好 3 条 45-75s 脚本+英文字幕+发布文案；视频线已冻结，转人工拍摄",
+   "url": "https://www.youtube.com/"
+  },
+  {
+   "id": "coldmail",
+   "name": "海外冷邮件获客",
+   "channel": "邮件",
+   "status": "todo",
+   "pct": 10,
+   "next": "锁定目标国买家名单，起草冷邮件模板，先小批量试发",
+   "detail": "待启动：需要确定目标国家与首批名单",
+   "url": ""
+  },
+  {
+   "id": "seo_content",
+   "name": "内容 SEO（博客）",
+   "channel": "SEO",
+   "status": "running",
+   "pct": 80,
+   "next": "第 2 轮词表持续出文，补第 5 批 B2B 博客",
+   "detail": "已完成 10 批 + 第 2 轮 B2B 3 篇，共 25 篇本地博客页",
+   "url": "https://yinuo-archery-production.up.railway.app/blog/"
+  },
+  {
+   "id": "google_data",
+   "name": "Google 数据回流",
+   "channel": "数据",
+   "status": "done",
+   "pct": 100,
+   "next": "每日 9 点自动采集 GA4+GSC（cron 已挂）",
+   "detail": "GA4 属性 418838188 + GSC 索引数据，写入 data/google_metrics.json，大屏已展示",
+   "url": ""
+  }
+ ],
+ "summary": {
+  "ga4_7d_users": 15,
+  "ga4_7d_pageviews": 353,
+  "gsc_indexed": 18,
+  "leads_real": 56,
+  "leads_high_intent": 7,
+  "google_updated_at": "2026-12-28T09:08:49+08:00"
+ }
+}

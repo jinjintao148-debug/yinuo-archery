@@ -1,25 +1,60 @@
 {
- "ts": "2026-12-28T(heartbeat) 调度总控",
+ "ts": "2026-12-30T14:00 默认员工心跳",
  "online": {
   "domain": "yinuo-archery-production.up.railway.app",
-  "core_pages_200": ["/", "/index.html", "/about.html", "/products.html", "/contact.html", "/blog", "/sitemap.xml"],
-  "note": "生产域全200。注意: 旧域名 foreign-site.up.railway.app 现返回 Railway 'Application not found'(404, 所有路径), 与12-27心跳(当时200)相比已失效/被回收, 所有对外链接/GA4/GSC/分享需指向 yinuo-archery-production.up.railway.app"
+  "core_pages_200": [
+   "/",
+   "/products.html",
+   "/about.html",
+   "/contact.html",
+   "/ru/",
+   "/blog/",
+   "/privacy.html"
+  ],
+  "subscribe_post_ok": true,
+  "api_auth_ok": true,
+  "b2b_blog_jsonld_valid": 12,
+  "note": "全量复核: 前台7核心页200; POST /subscribe 200 落subscribers.jsonl; /api/leads 无token 401(预期); /blog/ 下12篇B2B博客全200且JSON-LD parse通过(含3d-archery-targets-range-equipment与supplying-archery-pro-shops-bulk); 首页JSON-LD/products/blog/ru/privacy均valid。"
+ },
+ "local": {
+  "dashboard_8011": "200 (87KB)",
+  "dev_8000": "200",
+  "gateway_18080": "v1/models 200"
  },
  "traffic": {
-  "beacon_total": 93,
-  "last_beacon": "2026-12-25 本地geo-sim测试, 无新流量",
-  "ga4_7d_snapshot": {"active_users": 15, "pageviews": 295, "updated": "2026-12-26T08:56+08:00"}
+  "ga4_7d_snapshot": {
+   "active_users": 15,
+   "pageviews": 353,
+   "events": 474,
+   "key_events": 0,
+   "updated": "2026-12-28T09:08:49+08:00",
+   "overseas_users": 9
+  },
+  "gsc": {
+   "indexed": 18,
+   "not_indexed": 41,
+   "updated": "2026-12-28T09:08:49+08:00"
+  },
+  "note": "GA4/GSC 快照仍为12-28采集(采集在site-builder会话, 默认员工无账号权限, 无法刷新)"
  },
  "leads": {
   "total_rows": 56,
+  "last_lead": "2026-12-21 (region-page测试)",
   "genuine_inquiries": 0,
-  "note": "最后真实线索 2026-12-10(hb-verify), 已断流18天; 近期全部为本地/心跳测试"
+  "high_intent_score70": 0,
+  "subs": 6,
+  "note": "真实询盘断流已20天+(最后真实12-10); score字段未填充, 高意向筛选失效"
  },
- "subs": {"total": 6, "last": "2026-12-09 测试"},
- "git": {"HEAD": "07fa64e", "date": "2026-12-27"},
+ "git": {
+  "HEAD": "e0ee437",
+  "ahead_of_origin": 4,
+  "push_status": "FAIL (git-askpass缺失, HTTPS认证通道不可用, 与12-29的Connection reset同类阻塞)",
+  "commit_audit": "4 commits此前已审计安全, 线上已直推同步, 仅GitHub仓库未同步"
+ },
  "alerts": [
-  "⚠️ 旧域名 foreign-site.up.railway.app 整站404(Application not found), 需确认对外资料/监控统一切到 yinuo-archery-production.up.railway.app",
-  "真实询盘断流18天(最后12-10), 需加强SEO/GSC收录(上次快照 indexed 11 / not_indexed 36)",
-  "yinuoarchery.com 自有域名仍未注册"
+  "⚠️ GitHub推送持续不可用: 4 commit未同步(本地已审计安全, 线上已直推, 不阻塞生产)",
+  "⚠️ 真实询盘断流20天+(最后12-10), lead score字段未填充, 高意向筛选失效",
+  "⚠️ GSC 41页未索引(40 discovered), 新B2B博客待Google爬取",
+  "⚠️ yinuoarchery.com 自有域名仍未注册"
  ]
 }

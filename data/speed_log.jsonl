@@ -238,3 +238,15 @@
 {"url": "/products.html", "status": "ERR", "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of ", "ttfb_s": -1, "total_s": -1, "bytes": 0, "checked_at": "2026-12-28T15:47:20"}
 {"url": "/products/blade.html", "status": 200, "ttfb_s": 7.1, "total_s": 7.207, "bytes": 9553, "checked_at": "2026-12-28T15:47:20"}
 {"url": "/about.html", "status": "ERR", "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of ", "ttfb_s": -1, "total_s": -1, "bytes": 0, "checked_at": "2026-12-28T15:47:20"}
+{"url": "/", "status": 200, "ttfb_s": 2.026, "total_s": 2.117, "bytes": 21827, "checked_at": "2026-12-29T15:52:20"}
+{"url": "/products.html", "status": 200, "ttfb_s": 3.668, "total_s": 3.768, "bytes": 23240, "checked_at": "2026-12-29T15:52:20"}
+{"url": "/products/blade.html", "status": 200, "ttfb_s": 1.226, "total_s": 1.265, "bytes": 9553, "checked_at": "2026-12-29T15:52:20"}
+{"url": "/about.html", "status": 200, "ttfb_s": 1.354, "total_s": 1.374, "bytes": 10083, "checked_at": "2026-12-29T15:52:20"}
+{"url": "/", "status": 200, "ttfb_s": 0.966, "total_s": 1.17, "bytes": 21827, "checked_at": "2026-12-29T21:53:18"}
+{"url": "/products.html", "status": 200, "ttfb_s": 0.938, "total_s": 1.148, "bytes": 23240, "checked_at": "2026-12-29T21:53:18"}
+{"url": "/products/blade.html", "status": 200, "ttfb_s": 1.024, "total_s": 1.053, "bytes": 9553, "checked_at": "2026-12-29T21:53:18"}
+{"url": "/about.html", "status": 200, "ttfb_s": 0.914, "total_s": 0.928, "bytes": 10083, "checked_at": "2026-12-29T21:53:18"}
+{"url": "/", "status": 200, "ttfb_s": 1.049, "total_s": 1.262, "bytes": 21827, "checked_at": "2026-12-30T03:54:37"}
+{"url": "/products.html", "status": 200, "ttfb_s": 0.962, "total_s": 1.177, "bytes": 23240, "checked_at": "2026-12-30T03:54:37"}
+{"url": "/products/blade.html", "status": 200, "ttfb_s": 0.933, "total_s": 0.96, "bytes": 9553, "checked_at": "2026-12-30T03:54:37"}
+{"url": "/about.html", "status": 200, "ttfb_s": 0.954, "total_s": 0.968, "bytes": 10083, "checked_at": "2026-12-30T03:54:37"}

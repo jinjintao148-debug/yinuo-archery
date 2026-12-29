@@ -8,7 +8,7 @@ import json, time, urllib.request, datetime, os, statistics
 
 BASE = "https://yinuo-archery-production.up.railway.app"
 PAGES = ["/", "/products.html", "/products/blade.html", "/about.html"]
-LOG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "speed_log.jsonl")
+LOG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "speed_log.jsonl")
 
 
 def fetch(path):

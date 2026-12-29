@@ -1,0 +1,155 @@
+[
+ {
+  "name": "Bowtech Archery",
+  "country": "US",
+  "type": "brand",
+  "url": "https://bowtecharchery.com",
+  "contact": "info@bowtecharchery.com",
+  "note": "美国复合弓品牌（浏览器验证）",
+  "email": "info@bowtecharchery.com"
+ },
+ {
+  "name": "Diamond Archery",
+  "country": "US",
+  "type": "brand",
+  "url": "https://diamondarchery.com",
+  "contact": "info@diamondarchery.com",
+  "note": "数学弓旗下性价比品牌（浏览器验证）",
+  "email": "info@diamondarchery.com"
+ },
+ {
+  "name": "Victory Archery",
+  "country": "US",
+  "type": "brand",
+  "url": "https://victoryarchery.com",
+  "contact": "info@victoryarchery.com",
+  "note": "碳箭/弓瞄准配件（浏览器验证）",
+  "email": "info@victoryarchery.com"
+ },
+ {
+  "name": "Bergy Bowsmith",
+  "country": "US",
+  "type": "proshop",
+  "url": "https://bergybowsmith.com",
+  "contact": "jesse@bergybowsmith.com",
+  "note": "美国弓箭专业调弓店（DDG搜索）",
+  "email": "jesse@bergybowsmith.com"
+ },
+ {
+  "name": "TopArchery UK",
+  "country": "UK",
+  "type": "retail",
+  "url": "https://uk.toparchery.com",
+  "contact": "support@toparchery.com",
+  "note": "英国弓箭供应零售（DDG搜索）",
+  "email": "support@toparchery.com"
+ },
+ {
+  "name": "Eagle Archery UK",
+  "country": "UK",
+  "type": "retail",
+  "url": "https://eaglearchery.co.uk",
+  "contact": "eaglearchery@hotmail.co.uk",
+  "note": "英国弓箭零售（注意非已失效的美网eaglearchery.com）（DDG搜索）",
+  "email": "eaglearchery@hotmail.co.uk"
+ },
+ {
+  "name": "Bogensport Beier",
+  "country": "DE",
+  "type": "retail",
+  "url": "https://www.bogensport-beier.de",
+  "contact": "contact@bogensport-beier.de",
+  "note": "德国弓箭用品商（DDG搜索）",
+  "email": "contact@bogensport-beier.de"
+ },
+ {
+  "name": "Globetrotter",
+  "country": "DE",
+  "type": "retail",
+  "url": "https://www.globetrotter.de",
+  "contact": "info@globetrotter.de",
+  "note": "德国户外零售连锁（DDG搜索）",
+  "email": "info@globetrotter.de"
+ },
+ {
+  "name": "Philbows",
+  "country": "FR",
+  "type": "brand",
+  "url": "https://philbows.com",
+  "contact": "site@philbows.com",
+  "note": "法国传统弓制造商（DDG搜索）",
+  "email": "site@philbows.com"
+ },
+ {
+  "name": "Phoebus Archerie",
+  "country": "FR",
+  "type": "brand",
+  "url": "https://www.phoebus-archerie.com",
+  "contact": "contact@phoebus-archerie.com",
+  "note": "法国制弓+狩猎（DDG搜索）",
+  "email": "contact@phoebus-archerie.com"
+ },
+ {
+  "name": "Arc Bois Chasse",
+  "country": "FR",
+  "type": "brand",
+  "url": "https://www.arc-bois-chasse.fr",
+  "contact": "contact@arc-bois-chasse.fr",
+  "note": "法国木弓制造（DDG搜索）",
+  "email": "contact@arc-bois-chasse.fr"
+ },
+ {
+  "name": "Apex Hunting",
+  "country": "AU",
+  "type": "retail",
+  "url": "https://www.apexhunting.com.au",
+  "contact": "support@apexhunting.com.au",
+  "note": "澳洲弓猎装备零售（浏览器验证）",
+  "email": "support@apexhunting.com.au"
+ },
+ {
+  "name": "Benson Archery",
+  "country": "AU",
+  "type": "retail",
+  "url": "https://bensonarchery.com.au",
+  "contact": "info@bensonarchery.com.au",
+  "note": "澳洲高性能弓箭零售（浏览器验证）",
+  "email": "info@bensonarchery.com.au"
+ },
+ {
+  "name": "Archery Supplies",
+  "country": "AU",
+  "type": "retail",
+  "url": "https://www.archeryshop.com.au",
+  "contact": "archerysupplieslonsdale@gmail.com",
+  "note": "澳洲弓箭用品零售（DDG搜索）",
+  "email": "archerysupplieslonsdale@gmail.com"
+ },
+ {
+  "name": "Hart Sport",
+  "country": "AU",
+  "type": "retail",
+  "url": "https://hartsport.com.au",
+  "contact": "info@hartsport.com.au",
+  "note": "澳洲弓箭装备（DDG搜索）",
+  "email": "info@hartsport.com.au"
+ },
+ {
+  "name": "Archquick Australia",
+  "country": "AU",
+  "type": "retail",
+  "url": "https://www.archquick.com.au",
+  "contact": "info@archquick.com.au",
+  "note": "澳洲弓箭零售（DDG搜索）",
+  "email": "info@archquick.com.au"
+ },
+ {
+  "name": "Impact Point Archery",
+  "country": "AU",
+  "type": "retail",
+  "url": "https://impactpoint.com.au",
+  "contact": "sales@impactpoint.com.au",
+  "note": "澳洲弓箭零售（DDG搜索）",
+  "email": "sales@impactpoint.com.au"
+ }
+]

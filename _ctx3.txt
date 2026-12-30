@@ -1,0 +1,17 @@
+== 假号码目录分布 ==
+  blog                 34
+  ru                   30
+  products             25
+  _blog_recycle        2
+
+== 出现形式 ==
+  wa.me/8613800000000            92
+
+== blog 页 wa-float 行 ==
+   <a class="wa-float" href="https://wa.me/8613800000000" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+
+== 产品页 wa-float 行 (m122) ==
+   <a class="wa-float" href="https://wa.me/8613800000000" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+
+== 静态页 index wa-float 行 ==
+   <a class="wa-float" href="https://wa.me/8617658707328" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">

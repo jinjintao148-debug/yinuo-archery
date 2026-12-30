@@ -254,6 +254,11 @@
     if (/\bcontract\b|payment terms|special terms|custom clause|net 30|credit terms|合同|付款条款|特殊付款|账期/i.test(t)) { score += 15; tags.push("formal-docs"); }
     if (/\bimporter|wholesaler|distributor|reseller|we import|our store|our shop|our company\b|进口商|批发商|批发|经销商|代理商|分销|零售商|我们是|我们店|我们公司/i.test(t)) { score += 16; tags.push("b2b-buyer"); }
     if (/\bshipping|freight|logistics|sea|rail|air|incoterms|fob\b|物流|运费|海运|发货方式|运输|到门/i.test(t)) { score += 6; tags.push("shipping"); }
+    if (/\bwarrant|guarantee|defect|damaged|broken|return|replace|保修|质保|缺陷|损坏|退换/i.test(t)) { queueLead(a, found, lang, "warranty", null, text); var _x4 = leadAsk(lang); return phrase("warranty_answer", lang) + (_x4 ? " " + _x4 : ""); }
+    if (/\bspare|replacement part|bowstring only|limb replacement|accessor(y|ies) only|备件|配件|弓弦单|弓片单/i.test(t)) { queueLead(a, found, lang, "spare_parts", null, text); var _x5 = leadAsk(lang); return phrase("spare_answer", lang) + (_x5 ? " " + _x5 : ""); }
+    if (/\bleft[- ]?hand|lefty|左手|左利/i.test(t)) { queueLead(a, found, lang, "left_hand", null, text); var _x6 = leadAsk(lang); return phrase("lefthand_answer", lang) + (_x6 ? " " + _x6 : ""); }
+    if (/\byouth.*(draw|weight|lb)|(draw|weight|lb).*youth|kid.*draw|teen.*draw|青少年.*拉力|儿童.*拉力/i.test(t)) { queueLead(a, found, lang, "youth_draw", null, text); var _x7 = leadAsk(lang); return phrase("youthdraw_answer", lang) + (_x7 ? " " + _x7 : ""); }
+    if (/\bEN ?71\b|REACH (compliance|regulation|cert)|EU complia|\bCE mark|UKCA|compliance document|合规|认证文件|欧盟标准|欧盟认证/i.test(t)) { queueLead(a, found, lang, "eu_compliance", null, text); var _x8 = leadAsk(lang); return phrase("eucom_answer", lang) + (_x8 ? " " + _x8 : ""); }
     if (text.length > 60) score += 5;
     score = Math.min(100, score);
     if (score >= 85) tags.push("hot"); else if (score >= 70) tags.push("warm"); else if (score >= 45) tags.push("mid"); else tags.push("cold");
@@ -439,7 +444,7 @@
     }
     if (/\boem|odm|private label|customiz|logo|packag|贴牌|代工|定制|来图|来样/i.test(t)) { queueLead(a, found, lang, "oem", null, text); var _x1 = leadAsk(lang); return phrase("oem_answer", lang) + (_x1 ? " " + _x1 : ""); }
     if (/\bsample\b|样品|打样|寄样|样板/i.test(t)) { queueLead(a, found, lang, "sample", null, text); var _x2 = leadAsk(lang); return phrase("sample_answer", lang) + (_x2 ? " " + _x2 : ""); }
-    if (/\bshipping|freight|logistics|sea|rail|air|incoterms|fob\b|物流|运费|海运|发货方式|运输|到门/i.test(t)) { queueLead(a, found, lang, "shipping", null, text); var _x3 = leadAsk(lang); return phrase("shipping_answer", lang) + (_x3 ? " " + _x3 : ""); }
+    if (/\bshipping|freight|logistics|sea|rail|air|incoterms|fob|ddp|dap|cfr|customs|duty|duties|物流|运费|海运|发货方式|运输|到门|清关|关税|贸易条款/i.test(t)) { queueLead(a, found, lang, "shipping", null, text); var _x3 = leadAsk(lang); return phrase("shipping_answer", lang) + (_x3 ? " " + _x3 : ""); }
     if (/\bpayment|t\/t|western union|paypal|credit|account period|payment terms|付款|支付方式|账期/i.test(t)) {
       queueLead(a, found, lang, "payment", null, text);
       if (/special|custom|account period|net 30|credit|特殊|账期/i.test(t)) { return handoffReply(a, lang); }

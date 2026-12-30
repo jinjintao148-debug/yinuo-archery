@@ -1,5 +1,5 @@
 {
- "version": "2026-12-08-chatbot-v2",
+ "version": "2026-12-30-chatbot-v3-support",
  "company": {
   "name_en": "Linyi Yinuo Archery Co., Ltd.",
   "brand": "Yinuo Archery",
@@ -993,11 +993,11 @@
    "vi": "Có mẫu sẵn — vui lòng để lại tên và email hoặc WhatsApp, đội ngũ chúng tôi sẽ sắp xếp.\n"
   },
   "shipping_answer": {
-   "en": "We export worldwide by sea, rail or air with full English documentation. ",
-   "zh": "支持海运、铁路、空运发往全球，全套英文出口单据齐全。",
+   "en": "We export worldwide by sea, rail or air with full English documentation. Freight terms (FOB / CFR / DAP / DDP) are quoted per order by our sales team based on your destination and volume.",
+   "zh": "支持海运、铁路、空运发往全球，全套英文出口单据齐全。 贸易条款（FOB/CFR/DAP/DDP）由销售团队按目的地和数量逐单报价。",
    "es": "Exportamos a todo el mundo por mar, tren o aire con documentación completa en inglés. ",
    "fr": "Export mondial par mer, train ou avion, avec documentation complète en anglais. ",
-   "de": "Weltweiter Export per See, Bahn oder Luft mit vollständiger englischer Dokumentation. ",
+   "de": "Weltweiter Export per See, Bahn oder Luft mit vollständiger englischer Dokumentation. Versandkostenbegriffe (FOB / CFR / DAP / DDP) werden pro Bestellung basierend auf Ziel und Menge kalkuliert.",
    "ru": "Экспорт во весь мир морем, железной дорогой или авией, полный комплект документов на английском. ",
    "pt": "Exportamos para o mundo por mar, trem ou ar, com documentação completa em inglês. ",
    "ja": "海上・鉄道・空輸で世界中へ輸出、英文書類一式完備。",
@@ -1143,6 +1143,31 @@
    "ja": "問題ありません——質問にはそのままお答えします。製品・MOQ・サンプル・輸送についていつでもお尋ねください。",
    "ko": "문제없습니다 — 질문에는 그대로 답변해 드립니다. 제품, MOQ, 샘플, 배송에 대해 언제든 물어보세요.",
    "ar": "لا مشكلة — سأجيب على أسئلتك فقط. اسألني عن المنتجات أو MOQ أو العينات أو الشحن في أي وقت."
+  },
+  "warranty_answer": {
+   "en": "Every bow is inspected before shipping. Warranty terms (defect replacement process) are confirmed in writing by our sales team together with your quotation — leave your contact and we'll include them.",
+   "de": "Jeder Bogen wird vor dem Versand geprüft. Die Garantiebedingungen (Prozess bei Materialfehlern) bestätigt unser Vertriebsteam schriftlich gemeinsam mit Ihrem Angebot — hinterlassen Sie Ihre Kontaktdaten, dann fügen wir sie bei.",
+   "zh": "每支弓出厂前均经过检验。保修条款（缺陷更换流程）由销售团队随报价单书面确认——留下联系方式，我们会一并附上。"
+  },
+  "spare_answer": {
+   "en": "Spare parts such as bowstrings, limbs and accessories are available for most models. Parts availability and pricing are confirmed per order by our sales team.",
+   "de": "Ersatzteile wie Saiten, Schenkel und Zubehör sind für die meisten Modelle erhältlich. Verfügbarkeit und Preise bestätigt unser Vertriebsteam pro Bestellung.",
+   "zh": "弓弦、弓片等备件及附件多数型号均可供应，具体可用性和价格由销售团队按订单确认。"
+  },
+  "lefthand_answer": {
+   "en": "Left-hand configurations can be discussed for most recurve models — tell us your hand preference and quantity, and our sales team will confirm availability.",
+   "de": "Linkshand-Ausführungen können für die meisten Rekurvmodelle besprochen werden — nennen Sie uns Vorliebe und Menge, das Vertriebsteam bestätigt die Verfügbarkeit.",
+   "zh": "多数反曲弓型号可讨论左手配置——请告知惯用手和数量，销售团队确认供货情况。"
+  },
+  "youthdraw_answer": {
+   "en": "Youth bows typically come in low draw weights — our youth series starts at 15 lb. Tell us the archer's age and current draw, and we'll recommend the right model.",
+   "de": "Jungbogen haben meist geringes Zuggewicht — unsere Jugendserie beginnt bei 15 lb. Nennen Sie Alter und aktuelles Zuggewicht, wir empfehlen das passende Modell.",
+   "zh": "青少年弓拉力较低——青少年系列从 15 磅起。请告知射手年龄和当前拉力，我们推荐合适型号。"
+  },
+  "eucom_answer": {
+   "en": "For EU/UK imports we provide full English export documentation (invoice, packing list, bill of lading). Market-specific compliance documents are confirmed per order by our sales team — tell us your market and we'll flag it.",
+   "de": "Für EU-/UK-Importe stellen wir vollständige englische Exportdokumente (Rechnung, Packliste, Konnossement) bereit. Marktspezifische compliance-Dokumente bestätigt das Vertriebsteam pro Bestellung — nennen Sie uns Ihren Markt.",
+   "zh": "出口欧盟/英国提供全套英文单证（发票、装箱单、提单）。市场特定合规文件由销售团队按订单确认——请告知您的目标市场。"
   }
  },
  "category_names_zh": {
@@ -1152,5 +1177,32 @@
   "Traditional Bows": "传统弓",
   "Youth Bows": "儿童/青少年弓",
   "Arrows": "箭（碳素/羽毛）"
+ },
+ "support": {
+  "warranty": {
+   "en": "Every bow is inspected before shipping. Warranty terms (defect replacement process) are confirmed in writing by our sales team together with your quotation — leave your contact and we'll include them.",
+   "de": "Jeder Bogen wird vor dem Versand geprüft. Die Garantiebedingungen (Prozess bei Materialfehlern) bestätigt unser Vertriebsteam schriftlich gemeinsam mit Ihrem Angebot — hinterlassen Sie Ihre Kontaktdaten, dann fügen wir sie bei.",
+   "zh": "每支弓出厂前均经过检验。保修条款（缺陷更换流程）由销售团队随报价单书面确认——留下联系方式，我们会一并附上。"
+  },
+  "spare_parts": {
+   "en": "Spare parts such as bowstrings, limbs and accessories are available for most models. Parts availability and pricing are confirmed per order by our sales team.",
+   "de": "Ersatzteile wie Saiten, Schenkel und Zubehör sind für die meisten Modelle erhältlich. Verfügbarkeit und Preise bestätigt unser Vertriebsteam pro Bestellung.",
+   "zh": "弓弦、弓片等备件及附件多数型号均可供应，具体可用性和价格由销售团队按订单确认。"
+  },
+  "left_hand": {
+   "en": "Left-hand configurations can be discussed for most recurve models — tell us your hand preference and quantity, and our sales team will confirm availability.",
+   "de": "Linkshand-Ausführungen können für die meisten Rekurvmodelle besprochen werden — nennen Sie uns Vorliebe und Menge, das Vertriebsteam bestätigt die Verfügbarkeit.",
+   "zh": "多数反曲弓型号可讨论左手配置——请告知惯用手和数量，销售团队确认供货情况。"
+  },
+  "youth_draw": {
+   "en": "Youth bows typically come in low draw weights — our youth series starts at 15 lb. Tell us the archer's age and current draw, and we'll recommend the right model.",
+   "de": "Jungbogen haben meist geringes Zuggewicht — unsere Jugendserie beginnt bei 15 lb. Nennen Sie Alter und aktuelles Zuggewicht, wir empfehlen das passende Modell.",
+   "zh": "青少年弓拉力较低——青少年系列从 15 磅起。请告知射手年龄和当前拉力，我们推荐合适型号。"
+  },
+  "eu_compliance": {
+   "en": "For EU/UK imports we provide full English export documentation (invoice, packing list, bill of lading). Market-specific compliance documents are confirmed per order by our sales team — tell us your market and we'll flag it.",
+   "de": "Für EU-/UK-Importe stellen wir vollständige englische Exportdokumente (Rechnung, Packliste, Konnossement) bereit. Marktspezifische compliance-Dokumente bestätigt das Vertriebsteam pro Bestellung — nennen Sie uns Ihren Markt.",
+   "zh": "出口欧盟/英国提供全套英文单证（发票、装箱单、提单）。市场特定合规文件由销售团队按订单确认——请告知您的目标市场。"
+  }
  }
 }

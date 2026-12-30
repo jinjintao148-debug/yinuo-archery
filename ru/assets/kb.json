@@ -42,6 +42,7 @@
    "page": 3,
    "specs": {
     "Bow Length": "130cm",
+    "Material": "Wood",
     "Draw Distance": "15-17cm",
     "Riser": "14in/36cm",
     "Bow String": "55in/139cm",
@@ -383,7 +384,7 @@
     "Material": "High-strength nylon + silicone + fiberglass",
     "Color": "Black / red / orange / yellow / green / blue / neon green",
     "Target Users": "Youth",
-    "v_Bow Length": "113 cm (recurved) / 103 cm (longbow)"
+    "Bow Length": "113 cm (recurved) / 103 cm (longbow)"
    },
    "variants": [],
    "moq": "50 pcs (negotiable for first order)",
@@ -416,7 +417,7 @@
     "Material": "High-strength nylon + silicone + fiberglass",
     "Color": "Black / red / orange / yellow / green / blue / neon green",
     "Target Users": "Youth",
-    "v_Bow Length": "113 cm (recurved) / 103 cm (longbow)"
+    "Bow Length": "113 cm (recurved) / 103 cm (longbow)"
    },
    "variants": [],
    "moq": "50 pcs (negotiable for first order)",
@@ -537,7 +538,7 @@
     "Material": "High-strength nylon + silicone + fiberglass",
     "Color": "Black / red / orange / yellow / green / blue / neon green",
     "Target Users": "Youth",
-    "v_Bow Length": "90cm"
+    "Bow Length": "90cm"
    },
    "variants": [],
    "moq": "50 pcs (negotiable for first order)",

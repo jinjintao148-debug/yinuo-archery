@@ -1126,6 +1126,22 @@
       "nl": "Negotiable for first orders to build a long-term partnership. Which product are you looking at?",
       "th": "Negotiable for first orders to build a long-term partnership. Which product are you looking at?",
       "vi": "Negotiable for first orders to build a long-term partnership. Which product are you looking at?"
+    },
+    "refuse_ok": {
+      "en": "No problem — I'll just answer your questions. Ask me about products, MOQ, samples or shipping anytime.",
+      "de": "Kein Problem — ich beantworte einfach Ihre Fragen. Fragen Sie mich jederzeit nach Produkten, MOQ, Mustern oder Versand.",
+      "es": "No hay problema: solo responderé sus preguntas. Pregúnteme por productos, MOQ, muestras o envío cuando quiera.",
+      "fr": "Aucun souci — je réponds simplement à vos questions. Interrogez-moi sur les produits, le MOQ, les échantillons ou l'expédition à tout moment.",
+      "pt": "Sem problema — vou apenas responder às suas perguntas. Pergunte-me sobre produtos, MOQ, amostras ou frete a qualquer momento.",
+      "tr": "Sorun değil — sadece sorularınızı yanıtlayacağım. Ürünler, MOQ, numuneler veya gönderim hakkında her zaman sorabilirsiniz.",
+      "it": "Nessun problema — risponderò semplicemente alle tue domande. Chiedimi di prodotti, MOQ, campioni o spedizione in qualsiasi momento.",
+      "nl": "Geen probleem — ik beantwoord gewoon je vragen. Vraag me naar producten, MOQ, samples of verzending wanneer je wil.",
+      "vi": "Không sao — tôi chỉ trả lời câu hỏi của bạn. Hãy hỏi tôi về sản phẩm, MOQ, mẫu hoặc vận chuyển bất cứ lúc nào.",
+      "zh": "没问题——我就正常回答您的问题。产品、起订量、样品或运费，随时问我。",
+      "ru": "Проблема не велика — я просто отвечу на ваши вопросы. Спрашивайте о товарах, MOQ, образцах или доставке в любое время.",
+      "ja": "問題ありません——質問にはそのままお答えします。製品・MOQ・サンプル・輸送についていつでもお尋ねください。",
+      "ko": "문제없습니다 — 질문에는 그대로 답변해 드립니다. 제품, MOQ, 샘플, 배송에 대해 언제든 물어보세요.",
+      "ar": "لا مشكلة — سأجيب على أسئلتك فقط. اسألني عن المنتجات أو MOQ أو العينات أو الشحن في أي وقت."
     }
   },
   "category_names_zh": {

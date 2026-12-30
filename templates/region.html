@@ -108,12 +108,12 @@
       <p class="hero-sub" id="rInqSub" style="max-width:720px"></p>
       <form id="leadForm" style="display:grid;gap:12px">
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-          <input name="name" type="text" required placeholder="<span class='rq-ph-name'></span>" style="padding:12px;border:1px solid var(--border,#ccc);border-radius:8px">
-          <input name="company" type="text" placeholder="<span class='rq-ph-company'></span>" style="padding:12px;border:1px solid var(--border,#ccc);border-radius:8px">
+          <input name="name" type="text" required placeholder="Your name" style="padding:12px;border:1px solid var(--border,#ccc);border-radius:8px">
+          <input name="company" type="text" placeholder="Company" style="padding:12px;border:1px solid var(--border,#ccc);border-radius:8px">
         </div>
-        <input name="email" type="email" required placeholder="<span class='rq-ph-email'></span>" style="padding:12px;border:1px solid var(--border,#ccc);border-radius:8px">
+        <input name="email" type="email" required placeholder="Work email" style="padding:12px;border:1px solid var(--border,#ccc);border-radius:8px">
         <select name="interest" id="rInqInterest" style="padding:12px;border:1px solid var(--border,#ccc);border-radius:8px"></select>
-        <textarea name="message" rows="4" placeholder="<span class='rq-ph-msg'></span>" style="padding:12px;border:1px solid var(--border,#ccc);border-radius:8px"></textarea>
+        <textarea name="message" rows="4" placeholder="What would you like to buy? Quantity, specs, target market…" style="padding:12px;border:1px solid var(--border,#ccc);border-radius:8px"></textarea>
         <button type="submit" class="btn btn-primary" id="rInqBtn"></button>
         <p id="rInqStatus" style="font-size:.9em"></p>
       </form>
@@ -136,6 +136,7 @@
 </div>
 
 <script src="/assets/js/analytics.js"></script>
+<script src="/assets/js/chatbot.js" defer></script>
 <script>
 (function(){
   var R = window.__REGION__ || {};
@@ -205,10 +206,16 @@
     de:{name:'Name',company:'Firma',email:'Geschäftliche E-Mail',msg:'Was möchten Sie bestellen? Menge, Spezifikation, Zielmarkt…',btn:'Anfrage senden'}
   };
   var P = ph[de?'de':'en'];
-  document.querySelectorAll('.rq-ph-name').forEach(function(e){e.textContent=P.name});
-  document.querySelectorAll('.rq-ph-company').forEach(function(e){e.textContent=P.company});
-  document.querySelectorAll('.rq-ph-email').forEach(function(e){e.textContent=P.email});
-  document.querySelectorAll('.rq-ph-msg').forEach(function(e){e.textContent=P.msg});
+  // P0-4 fix: placeholders are real attributes now (no raw HTML in placeholder); set localized text via JS
+  (function(){
+    var f = document.getElementById('leadForm'); if (!f) return;
+    var map = {'rq-ph-name':'name','rq-ph-company':'company','rq-ph-email':'email','rq-ph-msg':'message'};
+    var vals = {name:P.name, company:P.company, email:P.email, message:P.msg};
+    Object.keys(map).forEach(function(cls){
+      var node = f.querySelector('[name="' + map[cls] + '"]');
+      if (node) node.placeholder = vals[map[cls]];
+    });
+  })();
   el('rInqBtn').textContent = P.btn;
   el('rInqTitle').textContent = de ? 'Anfrage stellen — ' + R.country : 'Inquiry — ' + R.country;
   el('rInqSub').textContent = de ? 'Ihre Anfrage wird mit Region ' + R.country + ' markiert — unser lokales Desk antwortet in ' + (t.language||'English') + '.' : 'Your inquiry is tagged with region ' + R.country + ' — our local desk replies in ' + (t.language||'English') + '.';

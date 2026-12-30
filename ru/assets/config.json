@@ -1,11 +1,11 @@
 {
   "whatsapp": "8613800000000",
-  "email": "sales@yinuoarchery.com",
+  "email": "jinjintao148@gmail.com",
   "crmWebhook": "https://yinuo-archery-production.up.railway.app/lead",
   "highIntentScore": 70,
   "ga4Id": "",
   "gtmId": "",
-  "siteUrl": "https://yinuoarchery.com",
+  "siteUrl": "https://yinuo-archery-production.up.railway.app",
   "defaultOgImage": "assets/images/archery/hero_factory.jpg",
   "edmForm": ""
 }

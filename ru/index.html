@@ -8,7 +8,7 @@
 <meta name="description" content="Linyi Yinuo Archery Co., Ltd. — manufacturer & exporter of recurve bows, traditional bows, carbon arrows, targets and archery gear. OEM и ODM since 2015.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="stylesheet" href="assets/css/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Yinuo Archery","url":"https://yinuoarchery.com/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Yinuo Archery","url":"https://yinuo-archery-production.up.railway.app/"}</script>
 
 
     <!-- Open Graph -->
@@ -265,7 +265,7 @@
     fetch("/subscribe", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: v, note: "exit-recovery", page: location.pathname, ts: new Date().toISOString() }) })
       .then(function (r) { return r.json(); })
       .then(function () { msg.textContent = "On its way — check your inbox in a moment. Thank you!"; msg.className = "em-msg ok"; email.value = ""; if (window.yna && window.yna.track) window.yna.track("subscribe", { page: location.pathname, source: "exit-recovery" }); setTimeout(markShown, 1400); })
-      .catch(function () { msg.textContent = "Couldn't send. Email sales@yinuoarchery.com and we'll send it manually."; msg.className = "em-msg err"; });
+      .catch(function () { msg.textContent = "Couldn't send. Email jinjintao148@gmail.com and we'll send it manually."; msg.className = "em-msg err"; });
   });
   // Desktop: mouse leaves the top edge
   var armed = false;

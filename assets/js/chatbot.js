@@ -450,7 +450,7 @@
     }
     if (/\boem|odm|private label|customiz|logo|packag|贴牌|代工|定制|来图|来样|eigenmarke/i.test(t)) { queueLead(a, found, lang, "oem", null, text); var _x1 = leadAsk(lang); return phrase("oem_answer", lang) + (_x1 ? " " + _x1 : ""); }
     if (/\bsample\b|样品|打样|寄样|样板|muster/i.test(t)) { queueLead(a, found, lang, "sample", null, text); var _x2 = leadAsk(lang); return phrase("sample_answer", lang) + (_x2 ? " " + _x2 : ""); }
-    if (/\bshipping|freight|logistics|sea|rail|air|incoterms|fob|ddp|dap|cfr|customs|duty|duties|物流|运费|海运|发货方式|运输|到门|清关|关税|贸易条款|versand|lieferung|zoll/i.test(t)) { queueLead(a, found, lang, "shipping", null, text); var _x3 = leadAsk(lang); return phrase("shipping_answer", lang) + (_x3 ? " " + _x3 : ""); }
+    if (/\bship\b|\bshipping|\bshipment|freight|logistics|sea|rail|air|incoterms|fob|ddp|dap|cfr|customs|duty|duties|物流|运费|海运|发货方式|运输|到门|清关|关税|贸易条款|versand|lieferung|zoll/i.test(t)) { queueLead(a, found, lang, "shipping", null, text); var _x3 = leadAsk(lang); return phrase("shipping_answer", lang) + (_x3 ? " " + _x3 : ""); }
     if (/\bpayment|t\/t|western union|paypal|credit|account period|payment terms|付款|支付方式|账期|zahlung|zahlungsbedingungen/i.test(t)) {
       queueLead(a, found, lang, "payment", null, text);
       if (/special|custom|account period|net 30|credit|特殊|账期/i.test(t)) { return handoffReply(a, lang); }

@@ -254,3 +254,7 @@
 {"url": "/products.html", "status": 200, "ttfb_s": 1.069, "total_s": 1.113, "bytes": 23240, "checked_at": "2026-12-30T09:58:26"}
 {"url": "/products/blade.html", "status": 200, "ttfb_s": 1.091, "total_s": 1.109, "bytes": 9553, "checked_at": "2026-12-30T09:58:26"}
 {"url": "/about.html", "status": 200, "ttfb_s": 1.041, "total_s": 1.058, "bytes": 10083, "checked_at": "2026-12-30T09:58:26"}
+{"url": "/", "status": 200, "ttfb_s": 1.574, "total_s": 1.614, "bytes": 21827, "checked_at": "2026-12-30T16:02:26"}
+{"url": "/products.html", "status": 200, "ttfb_s": 1.044, "total_s": 1.122, "bytes": 23240, "checked_at": "2026-12-30T16:02:26"}
+{"url": "/products/blade.html", "status": 200, "ttfb_s": 1.082, "total_s": 1.105, "bytes": 9553, "checked_at": "2026-12-30T16:02:26"}
+{"url": "/about.html", "status": 200, "ttfb_s": 1.086, "total_s": 1.106, "bytes": 10083, "checked_at": "2026-12-30T16:02:26"}

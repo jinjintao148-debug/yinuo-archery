@@ -13,7 +13,7 @@
   /* ---------------- config (override via assets/config.json) ---------------- */
   var CFG = {
     whatsapp: "8613800000000",
-    email: "sales@yinuoarchery.com",
+    email: "jinjintao148@gmail.com",
     crmWebhook: "",          // optional: POST lead JSON here
     highIntentScore: 70      // >= this => PUSH TO HUMAN SALES
   };

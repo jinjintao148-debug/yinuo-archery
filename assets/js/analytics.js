@@ -9,7 +9,7 @@
   "use strict";
 
   var ASSET = /\/products\/[^/]*\.html$/.test(location.pathname) ? "../assets/" : "assets/";
-  var SITE = "https://yinuoarchery.com";
+  var SITE = "https://yinuo-archery-production.up.railway.app";
   var DEFAULT_IMG = SITE + "/assets/images/archery/hero_factory.jpg?v=1797077522";
 
   function loadConfig(cb) {

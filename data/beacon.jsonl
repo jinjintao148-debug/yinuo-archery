@@ -91,3 +91,9 @@
 {"page": "/us", "ref": "http://127.0.0.1:8777/?geo_sim=us", "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)", "ts": "2026-12-25T02:50:57.995355+00:00"}
 {"page": "/uk", "ref": "http://127.0.0.1:8777/?geo_sim=gb", "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)", "ts": "2026-12-25T02:50:59.134985+00:00"}
 {"page": "/de", "ref": "http://127.0.0.1:8777/?geo_sim=de", "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)", "ts": "2026-12-25T02:51:01.127590+00:00"}
+{"page": "/de", "ref": "", "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)", "ts": "2026-12-30T06:41:38.756403+00:00"}
+{"page": "/de", "ref": "", "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)", "ts": "2026-12-30T07:29:42.842788+00:00"}
+{"page": "/de", "ref": "", "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)", "ts": "2026-12-30T07:43:49.701801+00:00"}
+{"page": "/us", "ref": "", "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)", "ts": "2026-12-30T07:43:54.509669+00:00"}
+{"page": "/uk", "ref": "", "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)", "ts": "2026-12-30T07:43:58.238152+00:00"}
+{"page": "/uk", "ref": "", "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)", "ts": "2026-12-30T07:46:15.308020+00:00"}

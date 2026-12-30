@@ -235,7 +235,7 @@
           try { if (window.yna && window.yna.track) window.yna.track("subscribe", { page: location.pathname }); } catch (er) {}
         })
         .catch(function () {
-          if (msg) { msg.textContent = "Something went wrong. Please email sales@yinuoarchery.com instead."; msg.className = "edm-msg err"; }
+          if (msg) { msg.textContent = "Something went wrong. Please email jinjintao148@gmail.com instead."; msg.className = "edm-msg err"; }
         });
     });
   }

@@ -17,3 +17,9 @@ heartbeat-notes/
 *.log
 __pycache__/
 site_health_report.json
+PROGRESS.md
+patch_*.py
+append_progress.py
+fix_branch_scope.py
+push_now.sh
+replace_contact.py
